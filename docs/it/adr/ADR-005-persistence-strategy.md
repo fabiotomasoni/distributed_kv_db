@@ -128,7 +128,7 @@ Prerequisito G irrisolto: policy approvata deve specificare generazioni eleggibi
 
 ## Emendamento H.1 proposto — retention ed eliminazione, 29 novembre 2026
 
-**PROPOSED / PENDING PROJECT-OWNER APPROVAL. Questa sezione non modifica comportamento accettato prima di approvazione esplicita.** Il [pacchetto decisionale H.1](../pre-m13-gc-policy-review.md) contiene alternative complete, predicato copertura sufficiente, protected set, contratti concorrenza/errori, otto decisioni e venti casi PLANNED/NOT RUN. Estende questo ADR esistente; nessun identificatore ADR o formato persistente nuovo assegnato.
+**ACCEPTED — 29 novembre 2026, approvazione esplicita del responsabile nell’incarico H.3 delle otto decisioni H.1. Solo design isolato; nessuna GC runtime autorizzata.** Il [pacchetto decisionale H.1](../pre-m13-gc-policy-review.md) contiene alternative complete, predicato copertura sufficiente, protected set, contratti concorrenza/errori, otto decisioni e venti casi PLANNED/NOT RUN. Estende questo ADR esistente; nessun identificatore ADR o formato persistente nuovo assegnato.
 
 Policy isolata proposta: conservare A valida selezionata da CURRENT e almeno una B precedente distinta, autonoma, coerente e verificata con tutte le dipendenze; massimo ordinale numerico solo fra candidati già verificati in recovery/copertura. Archivio precedente non è fallback automatico e può non contenere tutti i commit confermati correnti. Nessuna B qualificata: bloccare TUTTO cleanup, temporanei inclusi. Conservare ogni dipendenza pinned/writer/reader/pubblicazione/ignota; nessun TTL, eviction per spazio o eliminazione solo conteggio.
 
@@ -136,4 +136,8 @@ Prerequisiti esecuzione proposti: sessione root nuova, cooperativa, singolo proc
 
 Protocollo parziale proposto: unlink G/wal eleggibile + Sync directory, poi unlink G/snapshot + Sync directory, poi rimozione directory G stessa identità vuota + Sync root, rivalidando ogni passo. CURRENT, A, B e altri protetti invariati in ogni intermedio. Stop/quarantena a errore/incertezza; dopo crash conservare residui incompleti senza ripresa automatica. Nessun journal cleanup persistente nuovo; niente rollback a B o ricreazione file eliminati. Smaltimento riprendibile richiede decisione formato/protocollo separata rivista. Mai cancellare ignoti per nascondere corruzione.
 
-Approvazione emendamento approverebbe design per implementazione isolata e test capacità separatamente autorizzati, non esecutore, cancellazioni reali, GC runtime, gate risolti o M13 completata. H resta BLOCKED; C-02/C-03 CONDITIONALLY READY e T-015/T-016/T-026 completi aperti. Nessuna approvazione registrata.
+Approvazione emendamento approverebbe design per implementazione isolata e test capacità separatamente autorizzati, non esecutore, cancellazioni reali, GC runtime, gate risolti o M13 completata. H resta BLOCKED; C-02/C-03 CONDITIONALLY READY e T-015/T-016/T-026 completi aperti. Approvazione design registrata in H.3; evidenze implementative e gate restano separati.
+
+## Evidenze implementazione isolata H.3
+
+[H.3](../milestone-m13-gc-isolated.md) registra otto approvazioni esplicite responsabile e **ISOLATED GC PHASE COMPLETED** dopo Gate 1 senza unlink e Gate 2 su root APFS sintetiche private. Emendamento H.1 accettato autorità di design soltanto; coordinamento riferimenti reali, delete/barriere verificati ogni passo, restart processo e recovery stato completo hanno evidenze isolate. GC runtime/CLI/bootstrap/trigger ordinari restano disabilitati. M13 PARTIALLY COMPLETED; C-01 conformità esistente confermata, C-02/C-03 complessivi CONDITIONALLY READY, T-015/T-016/T-026 completi OPEN. Nessun formato, migrazione o accettazione OS/power loss nuovi.

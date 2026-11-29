@@ -22,6 +22,6 @@ All decisions are Proposed: a concrete baseline without pretending implementatio
 
 - [ADR-010: versioned session application profile](ADR-010-session-profile.md)
 
-## H.1 pending amendments
+## H.1 amendments — H.3 approval
 
-The historical register above retains its identifiers and decision history. H.1 proposes amendments to **ADR-005 and ADR-010 only**, not new ADRs; the accepted M11 profile is not rewritten. Both amendments are **PROPOSED / PENDING APPROVAL**. Review the [decision table and 20-case acceptance matrix](../pre-m13-gc-policy-review.md). Proposal readiness does not approve retention, remove H's execution block or authorize GC.
+The historical register above retains its identifiers and decision history. The owner explicitly approved all eight H.1 decisions in H.3: **only the H.1 amendments to ADR-005 and ADR-010 are ACCEPTED**. The accepted M11 profile is preserved. See the [original decision package](../pre-m13-gc-policy-review.md) and [isolated implementation evidence](../milestone-m13-gc-isolated.md). Both isolated gates passed; no runtime GC, trigger, real-data deletion or overall M13 acceptance follows.

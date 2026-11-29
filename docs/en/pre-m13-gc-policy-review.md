@@ -4,6 +4,8 @@
 
 **29 November 2026 — POLICY PROPOSAL READY FOR APPROVAL. All H.1 decisions below: PROPOSED / PENDING PROJECT-OWNER APPROVAL.** Phase H execution remains BLOCKED; M13 PARTIALLY COMPLETED; M14 NOT STARTED. Clean entry revision `11298e9`. No production change, executor, persistent-data mutation or Git commit.
 
+**Historical H.1 proposal:** superseded for approval status by the explicit H.3 owner decision; only the H.1 ADR amendments are now ACCEPTED. [H.3 evidence](milestone-m13-gc-isolated.md) records isolated execution; runtime GC remains disabled. The pending table below records the original H.1 delivery, not current approval status.
+
 ## Existing authority and exact block
 
 Reviewed both [roadmaps](implementation-roadmap.md), [ADR-005](adr/ADR-005-persistence-strategy.md), [ADR-010](adr/ADR-010-session-profile.md), storage/APFS/CURRENT and canonical contracts, both [G reports](milestone-m13-live-switch.md), both [H reports](milestone-m13-gc-preliminary.md), the GC planner, G live switch, combined recovery, F/G transfer ownership and WAL writer lifecycle. M13 owns snapshots/compaction/install/cleanup within T-015/T-016/T-026; M14 retains the general independent checker. No roadmap scope or acceptance criterion changes.
