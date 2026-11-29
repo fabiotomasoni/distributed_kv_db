@@ -12,6 +12,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M13 H.3: isolated GC completed; runtime disabled](milestone-m13-gc-isolated.md)
 - [M13 H.1: policy proposal ready for approval](pre-m13-gc-policy-review.md)
 - [M13 Phase H: planner verified, execution BLOCKED on retention](milestone-m13-gc-preliminary.md)
 - [M13 Phase G: controlled non-destructive live switch](milestone-m13-live-switch.md)
@@ -99,3 +100,7 @@ Update both languages in the same change. Keep filenames, IDs, formulas and tech
 ## M13 H.1 proposal status
 
 [H.1](pre-m13-gc-policy-review.md): **POLICY PROPOSAL READY FOR APPROVAL**. Retention, actual pins/writers, atomic revalidation and partial cleanup documented as proposed ADR-005/ADR-010 amendments; no approval, source/data change or executor. H remains BLOCKED; M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full T-015/T-016/T-026 open.
+
+## M13 H.3 current status
+
+[ISOLATED GC PHASE COMPLETED](milestone-m13-gc-isolated.md): eight H.1 decisions explicitly approved; only ADR-005/ADR-010 H.1 amendments ACCEPTED. Both isolated gates and 20-case matrix passed. Runtime GC remains BLOCKED, M13 PARTIALLY COMPLETED, M14 NOT STARTED; overall C-02/C-03 conditional and full T-015/T-016/T-026 open.

@@ -56,8 +56,9 @@ type GCPotential struct {
 }
 
 // GCPlan is an observation, never an executable deletion capability. The
-// approved documents do not yet define eligibility/minimum retention. Thus
-// AuthorizedDeletes is ALWAYS empty, including a successfully revalidated plan.
+// historical Phase H API does not acquire execution ownership. AuthorizedDeletes
+// remains ALWAYS empty, including a successfully revalidated plan. H.3 uses a
+// separate package-private synthetic sandbox capability with the accepted policy.
 type GCPlan struct {
 	Root, ObservedGeneration, IdentitySHA256, CurrentSHA256 string
 	RootDevice, RootInode                                   uint64

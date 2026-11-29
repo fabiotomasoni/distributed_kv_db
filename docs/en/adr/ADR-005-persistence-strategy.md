@@ -128,7 +128,7 @@ The G prerequisite remains unresolved: an approved policy must specify eligible 
 
 ## H.1 proposed amendment — retention and deletion, 29 November 2026
 
-**PROPOSED / PENDING PROJECT-OWNER APPROVAL. This section amends no accepted behavior until explicit approval.** The [H.1 decision package](../pre-m13-gc-policy-review.md) contains the complete alternatives, sufficient coverage predicate, protected set, concurrency/failure contracts, eight approval decisions and twenty PLANNED/NOT RUN cases. It elaborates this existing ADR; no new ADR identifier or persistent format is allocated.
+**ACCEPTED — 29 November 2026, explicit project-owner H.3 approval of all eight H.1 decisions. Isolated design only; no runtime GC authorized.** The [H.1 decision package](../pre-m13-gc-policy-review.md) contains the complete alternatives, sufficient coverage predicate, protected set, concurrency/failure contracts, eight approval decisions and twenty PLANNED/NOT RUN cases. It elaborates this existing ADR; no new ADR identifier or persistent format is allocated.
 
 Proposed isolated policy: preserve valid CURRENT-selected A and at least one distinct autonomous, coherent verified prior B with all dependencies; choose the highest numeric ordinal only among candidates already passing recovery/coverage checks. Prior archive is not automatic fallback and may not contain all current acknowledged commits. If no B qualifies, block ALL cleanup, including temporaries. Preserve every pinned/writer/reader/publication/unknown dependency; no TTL, pressure eviction or count-only deletion.
 
@@ -136,4 +136,8 @@ Proposed execution prerequisites: fresh single-process cooperative root session 
 
 Proposed partial protocol: eligible G/wal unlink + directory Sync, then G/snapshot unlink + directory Sync, then empty same-identity G directory removal + root Sync, revalidating every step. CURRENT, A, B and other protected files unchanged in every intermediate state. Stop/quarantine on any error/uncertainty; after crash preserve incomplete residues and do not resume automatically. No new persistent cleanup journal; no rollback to B or recreation of deleted files. Further resumable disposal needs a separate reviewed format/protocol decision. Unknowns are never erased to silence corruption.
 
-Approving this amendment would approve a design for a separately authorized isolated implementation and its capability tests, not an executor, actual deletions, runtime GC, gate closure or completed M13. Phase H remains BLOCKED; C-02/C-03 CONDITIONALLY READY and full T-015/T-016/T-026 open. No approval has been recorded.
+Approving this amendment would approve a design for a separately authorized isolated implementation and its capability tests, not an executor, actual deletions, runtime GC, gate closure or completed M13. Phase H remains BLOCKED; C-02/C-03 CONDITIONALLY READY and full T-015/T-016/T-026 open. Design approval recorded in H.3; implementation evidence and gates remain separate.
+
+## H.3 isolated implementation evidence
+
+[H.3](../milestone-m13-gc-isolated.md) records the explicit eight owner approvals and **ISOLATED GC PHASE COMPLETED** after Gate 1 without unlink and Gate 2 on synthetic private APFS roots. The accepted H.1 amendment is design authority only; actual reference coordination, checked per-step deletion/barriers, process-restart and full-state recovery have isolated evidence. Ordinary runtime GC/CLI/bootstrap/triggers remain disabled. M13 PARTIALLY COMPLETED; C-01 existing conformance confirmed, overall C-02/C-03 CONDITIONALLY READY, full T-015/T-016/T-026 OPEN. No new format, migration or OS/power-loss acceptance.

@@ -22,6 +22,6 @@ Tutte le decisioni sono Proposed: forniscono una baseline concreta senza fingere
 
 - [ADR-010: profilo applicativo sessioni versionato](ADR-010-session-profile.md)
 
-## Emendamenti H.1 pendenti
+## Emendamenti H.1 — approvazione H.3
 
-Registro storico sopra conserva identificatori/storia decisioni. H.1 propone emendamenti solo ad **ADR-005 e ADR-010**, non ADR nuovi; profilo M11 accettato non riscritto. Entrambi **PROPOSED / PENDING APPROVAL**. Rivedere [tabella decisioni e matrice 20 casi](../pre-m13-gc-policy-review.md). Readiness proposta non approva retention, non rimuove blocco esecuzione H o autorizza GC.
+Il registro storico sopra conserva identificatori e storia decisionale. Il responsabile ha approvato esplicitamente tutte le otto decisioni H.1 in H.3: **solo gli emendamenti H.1 ad ADR-005 e ADR-010 sono ACCEPTED**. Profilo M11 accettato conservato. Vedere [pacchetto decisionale originale](../pre-m13-gc-policy-review.md) ed [evidenze implementazione isolata](../milestone-m13-gc-isolated.md). Entrambi gate isolati superati; nessuna GC runtime, trigger, eliminazione dati reali o accettazione complessiva M13 ne discende.

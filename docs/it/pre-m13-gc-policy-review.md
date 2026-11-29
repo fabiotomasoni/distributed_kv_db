@@ -4,6 +4,8 @@
 
 **29 novembre 2026 — POLICY PROPOSAL READY FOR APPROVAL. Tutte le decisioni H.1 sotto: PROPOSED / PENDING PROJECT-OWNER APPROVAL.** Esecuzione H ancora BLOCKED; M13 PARTIALLY COMPLETED; M14 NOT STARTED. Revisione iniziale pulita `11298e9`. Nessuna modifica produzione, esecutore, mutazione dati persistenti o commit Git.
 
+**Proposta H.1 storica:** stato approvazione superato dalla decisione esplicita responsabile H.3; solo gli emendamenti ADR H.1 sono ora ACCEPTED. [Evidenze H.3](milestone-m13-gc-isolated.md) registrano esecuzione isolata; GC runtime resta disabilitata. Tabella pendente sotto registra consegna H.1 originale, non stato approvazione corrente.
+
 ## Autorità esistente e blocco esatto
 
 Rivisti entrambe le [roadmap](implementation-roadmap.md), [ADR-005](adr/ADR-005-persistence-strategy.md), [ADR-010](adr/ADR-010-session-profile.md), contratti storage/APFS/CURRENT e canonici, entrambi i [report G](milestone-m13-live-switch.md), entrambi i [report H](milestone-m13-gc-preliminary.md), planner GC, switch G, recovery combinato, proprietà trasferimenti F/G e lifecycle writer WAL. M13 comprende snapshot/compaction/install/cleanup entro T-015/T-016/T-026; M14 mantiene checker generale indipendente. Nessuna modifica scope roadmap o criterio di accettazione.
