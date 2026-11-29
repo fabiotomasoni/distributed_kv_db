@@ -12,6 +12,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M13 H.1: policy proposal ready for approval](pre-m13-gc-policy-review.md)
 - [M13 Phase H: planner verified, execution BLOCKED on retention](milestone-m13-gc-preliminary.md)
 - [M13 Phase G: controlled non-destructive live switch](milestone-m13-live-switch.md)
 - [M13 Phase F: controlled runtime InstallSnapshot](milestone-m13-installsnapshot-runtime.md)
@@ -94,3 +95,7 @@ Update both languages in the same change. Keep filenames, IDs, formulas and tech
 ## M13 Phase H current status
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
+
+## M13 H.1 proposal status
+
+[H.1](pre-m13-gc-policy-review.md): **POLICY PROPOSAL READY FOR APPROVAL**. Retention, actual pins/writers, atomic revalidation and partial cleanup documented as proposed ADR-005/ADR-010 amendments; no approval, source/data change or executor. H remains BLOCKED; M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full T-015/T-016/T-026 open.

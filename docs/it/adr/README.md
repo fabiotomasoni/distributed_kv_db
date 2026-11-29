@@ -21,3 +21,7 @@ Tutte le decisioni sono Proposed: forniscono una baseline concreta senza fingere
 | ADR-009 | [Sviluppo offline e zero spese](ADR-009-offline-first-development.md) | Proposed |
 
 - [ADR-010: profilo applicativo sessioni versionato](ADR-010-session-profile.md)
+
+## Emendamenti H.1 pendenti
+
+Registro storico sopra conserva identificatori/storia decisioni. H.1 propone emendamenti solo ad **ADR-005 e ADR-010**, non ADR nuovi; profilo M11 accettato non riscritto. Entrambi **PROPOSED / PENDING APPROVAL**. Rivedere [tabella decisioni e matrice 20 casi](../pre-m13-gc-policy-review.md). Readiness proposta non approva retention, non rimuove blocco esecuzione H o autorizza GC.

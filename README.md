@@ -33,6 +33,7 @@ Tre processi locali; maggioranza 2/3. I ruoli cambiano con le elezioni. Tutti co
 
 | Italiano | English |
 |---|---|
+| [M13 H.1: proposta retention da approvare](docs/it/pre-m13-gc-policy-review.md) | [M13 H.1: retention proposal for approval](docs/en/pre-m13-gc-policy-review.md) |
 | [M13 Fase H: planner e blocco retention](docs/it/milestone-m13-gc-preliminary.md) | [M13 Phase H: planner and retention block](docs/en/milestone-m13-gc-preliminary.md) |
 | [M13 Fase G: switch live non distruttivo](docs/it/milestone-m13-live-switch.md) | [M13 Phase G: non-destructive live switch](docs/en/milestone-m13-live-switch.md) |
 | [M13 Fase F: InstallSnapshot runtime controllato](docs/it/milestone-m13-installsnapshot-runtime.md) | [M13 Phase F: controlled runtime InstallSnapshot](docs/en/milestone-m13-installsnapshot-runtime.md) |
@@ -88,3 +89,5 @@ M11 requires new v2 cluster directories; no in-place v1 migration. See the devel
 **29 November / novembre 2026 — M13 Phase / Fase G: CONTROLLED LIVE SWITCH PHASE COMPLETED.** Explicit private temporary test startup/request only; live maps, final WAL suffix and pinned transfers preserved. Automatic triggers, WAL deletion and GC disabled. / Solo avvio/richiesta test temporanei privati espliciti; mappe live, suffisso WAL finale e trasferimenti occupati conservati. Trigger automatici, eliminazione WAL e GC disabilitati. M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full / completi T-015/T-016/T-026 open / aperti.
 
 **29 November / novembre 2026 — M13 Phase / Fase H: BLOCKED at execution / all’esecuzione.** Read-only planner verified; approved retention/eligibility still missing. No executor, deletion or runtime GC. / Planner readonly verificato; retention/eleggibilità approvate ancora mancanti. Nessun esecutore, eliminazione o GC runtime. M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full / completi T-015/T-016/T-026 open / aperti.
+
+**29 November / novembre 2026 — H.1: POLICY PROPOSAL READY FOR APPROVAL.** Proposed ADR-005/ADR-010 amendments only; no approval or GC execution. / Solo emendamenti ADR-005/ADR-010 proposti; nessuna approvazione o esecuzione GC. H BLOCKED; M13 PARTIALLY COMPLETED.

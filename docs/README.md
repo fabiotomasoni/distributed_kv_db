@@ -47,3 +47,7 @@ G enables explicit switching only in private temporary test directories / G abil
 [M13 Fase H: pianificatore GC, esecuzione bloccata](it/milestone-m13-gc-preliminary.md) · [M13 Phase H: GC planner, execution blocked](en/milestone-m13-gc-preliminary.md)
 
 H: retention policy still undefined / policy retention ancora indefinita. Only read-only planning implemented / implementata solo pianificazione readonly. No file deletion / nessuna eliminazione. M13 PARTIALLY COMPLETED.
+
+[H.1: proposta retention italiana](it/pre-m13-gc-policy-review.md) · [H.1: English retention proposal](en/pre-m13-gc-policy-review.md)
+
+POLICY PROPOSAL READY FOR APPROVAL; ADR amendments PROPOSED / emendamenti ADR PROPOSED. No deletion or code change / nessuna eliminazione o modifica codice. H BLOCKED; M13 PARTIALLY COMPLETED.
