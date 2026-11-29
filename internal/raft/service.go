@@ -40,17 +40,19 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
-	InstallSnapshot  SnapshotFactory // explicit controlled mode; nil keeps ordinary paths unchanged.
-	SnapshotRecovery bool            // explicit v2 startup only; disabled by default.
-	Epoch            string
-	Draw             Draw
-	Clock            Clock
-	BatchSize        int // 0: M05 compatibility; 1..16: M06 replication.
-	Commit           bool
-	Sessions         bool // M11 requires the versioned session application profile.
-	Reads            bool // M10 logged read capability; requires Commit.
-	ApplyCapacity    int
-	MachineFactory   func() applier.Machine // optional fresh, exclusively owned dependency
+	LiveSwitchTestHook func(context.Context, string) error // trusted finite observer, G test roots only
+	LiveSwitchTestRoot string                              // explicit G; must resolve beneath a private temporary test root.
+	InstallSnapshot    SnapshotFactory                     // explicit controlled mode; nil keeps ordinary paths unchanged.
+	SnapshotRecovery   bool                                // explicit v2 startup only; disabled by default.
+	Epoch              string
+	Draw               Draw
+	Clock              Clock
+	BatchSize          int // 0: M05 compatibility; 1..16: M06 replication.
+	Commit             bool
+	Sessions           bool // M11 requires the versioned session application profile.
+	Reads              bool // M10 logged read capability; requires Commit.
+	ApplyCapacity      int
+	MachineFactory     func() applier.Machine // optional fresh, exclusively owned dependency
 }
 type requestEvent struct {
 	ctx   context.Context
@@ -106,6 +108,7 @@ func (p *peerState) complete(now uint64, err error) {
 }
 
 type Service struct {
+	liveSwitch      *liveSwitchRuntime
 	snapshots       *snapshotRuntime
 	reads           bool
 	applyCapacity   int
@@ -179,6 +182,15 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			return nil, ErrInput
 		}
 	}
+	if opt.LiveSwitchTestHook != nil && opt.LiveSwitchTestRoot == "" {
+		return nil, ErrLiveSwitch
+	}
+	if opt.LiveSwitchTestRoot != "" {
+		owned, ok := s.(interface{ Directory() string })
+		if !ok || opt.InstallSnapshot == nil || !temporarySwitchRoot(opt.LiveSwitchTestRoot, c.DataDir(), owned.Directory()) {
+			return nil, ErrLiveSwitch
+		}
+	}
 	status := s.Status()
 	if status.Closed || status.Failed {
 		return nil, ErrInput
@@ -218,6 +230,9 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 		if m.ID != c.NodeID() {
 			x.peers[m.ID] = &peerState{jobs: make(chan peerprotocol.Message, 1)}
 		}
+	}
+	if opt.LiveSwitchTestRoot != "" {
+		x.liveSwitch = &liveSwitchRuntime{starts: make(chan *switchAttempt, 1), prepared: make(chan preparedSwitch, 1), slot: make(chan struct{}, 1), cut: opt.LiveSwitchTestHook}
 	}
 	x.reads = opt.Reads
 	x.applyCapacity = opt.ApplyCapacity
@@ -438,6 +453,7 @@ func (x *Service) run() {
 		x.closed = true
 		x.mu.Unlock()
 		x.cancel()
+		x.finishSwitchLifecycle()
 		x.clock.Stop()
 		for _, p := range x.peers {
 			close(p.jobs)
@@ -458,6 +474,10 @@ func (x *Service) run() {
 		select {
 		case <-x.ctx.Done():
 			return
+		case attempt := <-x.switchStartChannel():
+			x.startSwitch(attempt)
+		case prepared := <-x.switchPreparedChannel():
+			x.publishSwitch(prepared)
 		case t := <-x.writes:
 			x.processWrite(t)
 		case f := <-x.fences:
@@ -503,7 +523,13 @@ func (x *Service) run() {
 			}
 			e, err = x.effects(e, err)
 			if err == nil && x.snapshots != nil && r.local == nil && r.msg.Kind() == peerprotocol.Snapshot && errors.Is(e.Rejected, ErrUnsupported) {
-				msg, installErr := x.receiveSnapshot(r.ctx, r.msg)
+				var msg peerprotocol.Message
+				var installErr error
+				if x.liveSwitch != nil && x.liveSwitch.active != nil {
+					installErr = ErrBusy
+				} else {
+					msg, installErr = x.receiveSnapshot(r.ctx, r.msg)
+				}
 				if installErr == nil {
 					e.Reply = &msg
 					e.Rejected = nil

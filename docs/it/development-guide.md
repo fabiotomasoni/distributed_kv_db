@@ -256,3 +256,25 @@ python3 docs/fixtures/verify_canonical_v1.py
 go list -m all
 git diff --check
 ```
+
+## M13 Fase G — 29 novembre 2026
+
+La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
+
+G è capacità solo test su directory temporanee: preparare storage v2 esplicitamente, chiamare StartAPIWithLiveSwitchForTesting, poi SwitchGenerationForTesting singolo con deadline. Nessuna attivazione HTTP/CLI, trigger automatico o eliminazione. Seconda richiesta simultanea ritorna ErrFull. Vecchio+nuovo+staging conservati contano nei cap; nessuna eliminazione per fare spazio. Cancellare attesa può lasciare pubblicazione accettata selezionata: recuperare CURRENT, mai presumere assenza effetti. Avvio solo F/C esistente disponibile. Comandi eseguiti offline:
+
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2
+export GOCACHE=/tmp/quorumkv-m13f-cache GOPATH=/tmp/quorumkv-m13f-gopath
+export CGO_ENABLED=0
+go test -p 1 -count=1 -timeout=90s ./internal/raft ./internal/snapshot ./internal/node -run 'Test(LiveSwitch|CapturedLive)'
+go test -p 1 -count=1 -coverpkg=./... -coverprofile=/tmp/quorumkv-m13g.cover -timeout=90s ./...
+CGO_ENABLED=1 go test -race -p 1 -count=1 -timeout=90s ./internal/raft ./internal/node ./internal/snapshot ./internal/snapshotinstall ./internal/wal ./internal/applier ./internal/committed ./internal/storagefs ./internal/transport
+gofmt -l cmd internal
+go vet ./...
+GOOS=darwin GOARCH=arm64 go build ./...
+python3 docs/fixtures/verify_canonical_v1.py
+go list -m all
+git diff --check
+```

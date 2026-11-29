@@ -8,7 +8,7 @@ import (
 // TransitionSnapshot is an explicitly invoked snapshot owner handoff.
 // It serializes with Append/Close and lends the SAME stable LOCK to one trusted,
 // finite, non-reentrant publication callback. The callback must not close the
-// lock or call this Store. Only isolated/explicit Phase F callers invoke it;
+// lock or call this Store. Only isolated/explicit Phase F/G callers invoke it;
 // ordinary startup does not enable installation.
 // Any callback/reopen/close failure poisons this owner; CURRENT is never rolled
 // back. All old files remain intact. Close still releases owned descriptors.

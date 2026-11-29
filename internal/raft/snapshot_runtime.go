@@ -35,9 +35,10 @@ type snapshotStorage interface {
 	TransitionSnapshot(func(string, *storagefs.Lock, wal.State) error) error
 }
 type snapshotFlight struct {
-	transfer   SnapshotTransfer
-	term       uint64
-	generation string
+	transfer         SnapshotTransfer
+	term             uint64
+	generation       string
+	activeGeneration string // approved owner switch may retain this pinned old transfer
 }
 type snapshotRuntime struct {
 	factory  SnapshotFactory
@@ -247,7 +248,7 @@ func (x *Service) snapshotSend() error {
 	}
 	for id, p := range x.peers {
 		f := x.snapshots.flights[id]
-		if f != nil && (f.term != st.Term || f.generation != x.core.generation) {
+		if f != nil && (f.term != st.Term || f.activeGeneration != x.core.generation) {
 			delete(x.snapshots.flights, id)
 			f = nil
 		}
@@ -271,10 +272,10 @@ func (x *Service) snapshotSend() error {
 			if err != nil {
 				return errors.Join(ErrSnapshotSource, err)
 			}
-			f = &snapshotFlight{transfer, st.Term, gen}
+			f = &snapshotFlight{transfer: transfer, term: st.Term, generation: gen, activeGeneration: gen}
 			x.snapshots.flights[id] = f
 		}
-		req, err := f.transfer.NextSnapshot(st.Term, x.core.generation)
+		req, err := f.transfer.NextSnapshot(st.Term, f.generation)
 		if err != nil {
 			return err
 		}
@@ -293,10 +294,10 @@ func (x *Service) snapshotResponse(r result) error {
 		return err
 	}
 	f := x.snapshots.flights[r.peer]
-	if f == nil || x.core.state.Role != Leader || f.term != x.core.state.Term || f.generation != x.core.generation {
+	if f == nil || x.core.state.Role != Leader || f.term != x.core.state.Term || f.activeGeneration != x.core.generation {
 		return nil
 	}
-	if err = f.transfer.Observe(x.core.state.Term, x.core.generation, r.response); err != nil {
+	if err = f.transfer.Observe(x.core.state.Term, f.generation, r.response); err != nil {
 		return err
 	}
 	next, match, finished := f.transfer.Coordinates()

@@ -116,6 +116,14 @@ func Capture(ctx context.Context, b *applier.Barrier, p Proof) (storageformat.Sn
 	}
 	value, err := b.Inspect(ctx, func(machine applier.Machine) (any, error) {
 		m, ok := machine.(*Machine)
+		// Only a trusted transparent owner wrapper may expose the SAME machine,
+		// and only inside this parked-worker inspection, never to a second worker.
+		if !ok {
+			if view, yes := machine.(interface{ SnapshotMachine() *Machine }); yes {
+				m = view.SnapshotMachine()
+				ok = m != nil
+			}
+		}
 		if !ok || term < m.knownTerm || index != m.applied || m.boundaryTerm != 0 && term != m.boundaryTerm || index < m.base.Index || index == m.base.Index && term != m.base.Term {
 			return nil, ErrBoundary
 		}
