@@ -350,3 +350,9 @@ func (m diagnosticMachine) Apply(c statemachine.Command) statemachine.Result {
 	defer func() { m.recorder.Observe("apply", time.Since(start).Microseconds()) }()
 	return m.machine.Apply(c)
 }
+
+// SnapshotMachine is used only by Capture inside the parked owner worker.
+func (m diagnosticMachine) SnapshotMachine() *snapshot.Machine {
+	owned, _ := m.machine.(*snapshot.Machine)
+	return owned
+}

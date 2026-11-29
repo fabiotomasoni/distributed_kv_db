@@ -12,6 +12,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M13 Fase G: switch live controllato non distruttivo](milestone-m13-live-switch.md)
 - [M13 Fase F: InstallSnapshot runtime controllato](milestone-m13-installsnapshot-runtime.md)
 - [M13 Fase E: InstallSnapshot isolato e catch-up follower](milestone-m13-installsnapshot-preliminary.md)
 - [M13 Fase D: compaction isolata ed equivalenza](milestone-m13-compaction-preliminary.md)
@@ -84,3 +85,7 @@ La [Fase E](milestone-m13-installsnapshot-preliminary.md) è **ISOLATED INSTALLS
 ## Stato corrente M13 Fase F
 
 La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
+
+## Stato corrente M13 Fase G
+
+La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.

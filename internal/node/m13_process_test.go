@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"net"
 	"os"
 	"os/exec"
 	"strings"
@@ -27,7 +28,15 @@ func TestSnapshotRecoveryChild(t *testing.T) {
 		t.Fatal(e)
 	}
 	var n *Node
-	if os.Getenv("QUORUMKV_M13F_MODE") == "1" {
+	if os.Getenv("QUORUMKV_M13G_MODE") == "1" {
+		cut := os.Getenv("QUORUMKV_M13G_CUT")
+		n, e = startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true, func(ctx context.Context, stage string) error {
+			if cut != "" && stage == cut {
+				os.Exit(77)
+			}
+			return nil
+		})
+	} else if os.Getenv("QUORUMKV_M13F_MODE") == "1" {
 		n, e = StartAPIWithInstallSnapshot(c)
 	} else {
 		n, e = StartAPIWithSnapshotRecovery(c)
@@ -46,7 +55,11 @@ func TestSnapshotRecoveryChild(t *testing.T) {
 	emit()
 	input := bufio.NewScanner(os.Stdin)
 	for input.Scan() {
-		if input.Text() != "status" {
+		if input.Text() == "switch" && os.Getenv("QUORUMKV_M13G_MODE") == "1" {
+			if _, e = n.SwitchGenerationForTesting(ctx(t)); e != nil {
+				t.Fatal(e)
+			}
+		} else if input.Text() != "status" {
 			t.Fatal("invalid private test command")
 		}
 		emit()
@@ -68,6 +81,14 @@ type snapshotProcess struct {
 }
 
 func launchSnapshot(t *testing.T, c config.Config, install ...bool) *snapshotProcess {
+	mode := "C"
+	if len(install) > 0 && install[0] {
+		mode = "F"
+	}
+	return launchSnapshotMode(t, c, mode, "")
+}
+func launchSnapshotMode(t *testing.T, c config.Config, mode, cut string) *snapshotProcess {
+
 	t.Helper()
 	m, _, _ := fixture(t)
 	h, min, max := c.Timing()
@@ -86,7 +107,10 @@ func launchSnapshot(t *testing.T, c config.Config, install ...bool) *snapshotPro
 	p := &snapshotProcess{messages: make(chan raft.Status, 1), done: make(chan struct{})}
 	p.cmd = exec.CommandContext(timeout, os.Args[0], "-test.run=^TestSnapshotRecoveryChild$")
 	p.cmd.Env = append(os.Environ(), "QUORUMKV_M13C_CONFIG="+string(encode(m)), "GOMAXPROCS=2", "GORACE=atexit_sleep_ms=0")
-	if len(install) > 0 && install[0] {
+	if mode == "G" {
+		p.cmd.Env = append(p.cmd.Env, "QUORUMKV_M13G_MODE=1", "QUORUMKV_M13G_CUT="+cut)
+	}
+	if mode == "F" {
 		p.cmd.Env = append(p.cmd.Env, "QUORUMKV_M13F_MODE=1")
 	}
 	p.cmd.Stderr = io.Discard
@@ -130,7 +154,7 @@ func launchSnapshot(t *testing.T, c config.Config, install ...bool) *snapshotPro
 		cancel()
 	})
 	boot := p.next(t)
-	if (len(install) == 0 && (boot.CommitIndex < 5 || boot.LastApplied < 5)) || boot.LastApplied > boot.CommitIndex || boot.ScheduledApplyIndex > boot.CommitIndex {
+	if (mode == "C" && (boot.CommitIndex < 5 || boot.LastApplied < 5)) || boot.LastApplied > boot.CommitIndex || boot.ScheduledApplyIndex > boot.CommitIndex {
 		t.Fatal("partial boot", boot)
 	}
 	return p

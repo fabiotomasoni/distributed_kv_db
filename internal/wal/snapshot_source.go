@@ -68,3 +68,6 @@ func (s *Store) PublishedSnapshot() (string, []byte, error) {
 }
 
 func snapshotDigest(b []byte) string { h := sha256.Sum256(b); return hex.EncodeToString(h[:]) }
+
+// Directory is immutable ownership metadata for the temporary-only G guard.
+func (s *Store) Directory() string { return s.root }

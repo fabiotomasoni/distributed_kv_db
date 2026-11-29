@@ -1,6 +1,6 @@
 # QuorumKV — Documentation / Documentazione
 
-**M01–M12 COMPLETED — 29 November / novembre 2026. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Live compaction and GC disabled / disabilitati.**
+**M01–M12 COMPLETED — 29 November / novembre 2026. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Automatic compaction and GC disabled / disabilitati.**
 
 [Italiano: documentazione completa](it/README.md) · [English: complete documentation](en/README.md)
 
@@ -39,3 +39,7 @@ Two equivalent paths with specifications, requirements, ADRs, diagrams, planned 
 [M13 Fase F: InstallSnapshot runtime controllato](it/milestone-m13-installsnapshot-runtime.md) · [M13 Phase F: controlled runtime InstallSnapshot](en/milestone-m13-installsnapshot-runtime.md)
 
 29 November / novembre 2026: explicit F RPC integration verified / integrazione RPC F esplicita verificata. Ordinary startup unchanged / avvio ordinario invariato. M13 PARTIALLY COMPLETED; live compaction, deletion and GC disabled / disabilitati.
+
+[M13 Fase G: switch live non distruttivo](it/milestone-m13-live-switch.md) · [M13 Phase G: non-destructive live switch](en/milestone-m13-live-switch.md)
+
+G enables explicit switching only in private temporary test directories / G abilita switch esplicito solo in directory test temporanee private. All previous generations retained / tutte le generazioni precedenti conservate. M13 PARTIALLY COMPLETED; deletion safety unverified / sicurezza eliminazione non verificata.

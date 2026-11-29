@@ -97,7 +97,7 @@ func startNodeRecovery(c config.Config, bootstrap bool, p transport.Processor, l
 func StartAPIWithInstallSnapshot(c config.Config) (*Node, error) {
 	return startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true)
 }
-func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install bool) (*Node, error) {
+func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install bool, live ...func(context.Context, string) error) (*Node, error) {
 
 	if !c.Valid() {
 		return nil, config.ErrConfig
@@ -136,6 +136,10 @@ func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, li
 			options.InstallSnapshot = func(c config.Config, to, gen string, image []byte, log wal.State, next, match uint64, chunk int) (raft.SnapshotTransfer, error) {
 				return snapshotinstall.NewTransfer(c, to, gen, image, log, next, match, chunk)
 			}
+		}
+		if len(live) > 0 {
+			options.LiveSwitchTestHook = live[0]
+			options.LiveSwitchTestRoot = c.DataDir()
 		}
 		election, err = raft.NewService(c, s, options)
 		if err != nil {
@@ -265,4 +269,16 @@ func (n *Node) Diagnostics() *diagnostics.Recorder {
 		return nil
 	}
 	return n.election.Diagnostics()
+}
+
+// StartAPIWithLiveSwitchForTesting restricts G to prepared private temporary v2
+// directories. It adds no trigger, HTTP endpoint, bootstrap or file deletion.
+func StartAPIWithLiveSwitchForTesting(c config.Config) (*Node, error) {
+	return startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true, nil)
+}
+func (n *Node) SwitchGenerationForTesting(ctx context.Context) (string, error) {
+	if n.election == nil {
+		return "", raft.ErrUnsupported
+	}
+	return n.election.SwitchGenerationForTesting(ctx)
 }

@@ -439,7 +439,7 @@ func (p *Persistence) publishOwned(ctx context.Context, s storageformat.Snapshot
 }
 
 // publishViewOwned is the sole generation publication protocol. The explicit
-// isolated installer supplies a revalidated follower-local retained-log view.
+// installer or G switch supplies a revalidated final local retained-log view.
 func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snapshot, view wal.State) (string, error) {
 	if err := p.admitted(ctx); err != nil {
 		return "", err
