@@ -43,3 +43,7 @@ Two equivalent paths with specifications, requirements, ADRs, diagrams, planned 
 [M13 Fase G: switch live non distruttivo](it/milestone-m13-live-switch.md) · [M13 Phase G: non-destructive live switch](en/milestone-m13-live-switch.md)
 
 G enables explicit switching only in private temporary test directories / G abilita switch esplicito solo in directory test temporanee private. All previous generations retained / tutte le generazioni precedenti conservate. M13 PARTIALLY COMPLETED; deletion safety unverified / sicurezza eliminazione non verificata.
+
+[M13 Fase H: pianificatore GC, esecuzione bloccata](it/milestone-m13-gc-preliminary.md) · [M13 Phase H: GC planner, execution blocked](en/milestone-m13-gc-preliminary.md)
+
+H: retention policy still undefined / policy retention ancora indefinita. Only read-only planning implemented / implementata solo pianificazione readonly. No file deletion / nessuna eliminazione. M13 PARTIALLY COMPLETED.

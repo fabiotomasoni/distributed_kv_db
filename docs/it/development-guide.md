@@ -278,3 +278,26 @@ python3 docs/fixtures/verify_canonical_v1.py
 go list -m all
 git diff --check
 ```
+
+## M13 Fase H — 29 novembre 2026
+
+La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
+
+InspectGC(ctx, rootTemporanea, configV2, riferimentiDichiarati) apre solo descriptor lettura e restituisce osservazione bloccata. RevalidateGC rileva cambi file/dichiarazioni; anche successo non autorizza eliminazione. Nessun comando GC, esecutore o opzione runtime disponibile. Known/Epoch del chiamante descrivono scenario test, mai barriera pin runtime fidata. API preliminare solo su dati dei test. Comandi effettivamente eseguiti offline:
+
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2
+export GOCACHE=/tmp/quorumkv-m13f-cache GOPATH=/tmp/quorumkv-m13f-gopath
+export CGO_ENABLED=0
+go test -p 1 -count=1 -timeout=90s ./internal/snapshot -run TestGCPlanner
+go test -p 1 -count=1 -coverpkg=./... -coverprofile=/tmp/quorumkv-m13h.cover -timeout=90s ./...
+go test -p 1 -count=1 -coverpkg=./... -coverprofile=/tmp/quorumkv-m13h-snapshot-final.cover -timeout=90s ./internal/snapshot
+CGO_ENABLED=1 go test -race -p 1 -count=1 -timeout=90s ./internal/snapshot -run TestGCPlanner
+gofmt -l cmd internal
+go vet ./...
+GOOS=darwin GOARCH=arm64 go build ./...
+python3 docs/fixtures/verify_canonical_v1.py
+go list -m all
+git diff --check
+```
