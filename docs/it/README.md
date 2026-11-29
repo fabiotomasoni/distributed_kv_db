@@ -12,6 +12,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M13 H.1: proposta policy pronta per approvazione](pre-m13-gc-policy-review.md)
 - [M13 Fase H: planner verificato, esecuzione BLOCKED su retention](milestone-m13-gc-preliminary.md)
 - [M13 Fase G: switch live controllato non distruttivo](milestone-m13-live-switch.md)
 - [M13 Fase F: InstallSnapshot runtime controllato](milestone-m13-installsnapshot-runtime.md)
@@ -94,3 +95,7 @@ La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMP
 ## Stato corrente M13 Fase H
 
 La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
+
+## Stato proposta M13 H.1
+
+[H.1](pre-m13-gc-policy-review.md): **POLICY PROPOSAL READY FOR APPROVAL**. Retention, pin/writer reali, rivalidazione atomica e cleanup parziale documentati come emendamenti ADR-005/ADR-010 proposti; nessuna approvazione, modifica codice/dati o esecutore. H resta BLOCKED; M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; T-015/T-016/T-026 completi aperti.

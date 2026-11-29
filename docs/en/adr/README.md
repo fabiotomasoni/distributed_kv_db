@@ -21,3 +21,7 @@ All decisions are Proposed: a concrete baseline without pretending implementatio
 | ADR-009 | [Offline development and zero additional cost](ADR-009-offline-first-development.md) | Proposed |
 
 - [ADR-010: versioned session application profile](ADR-010-session-profile.md)
+
+## H.1 pending amendments
+
+The historical register above retains its identifiers and decision history. H.1 proposes amendments to **ADR-005 and ADR-010 only**, not new ADRs; the accepted M11 profile is not rewritten. Both amendments are **PROPOSED / PENDING APPROVAL**. Review the [decision table and 20-case acceptance matrix](../pre-m13-gc-policy-review.md). Proposal readiness does not approve retention, remove H's execution block or authorize GC.
