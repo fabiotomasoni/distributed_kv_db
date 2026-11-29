@@ -1,6 +1,6 @@
 # QuorumKV — Documentation / Documentazione
 
-**M01–M12 COMPLETED — 23 November / novembre 2026. M13 PARTIALLY COMPLETED: A–E verified within their scope / A–E verificate nel rispettivo perimetro. Runtime InstallSnapshot, compaction and GC remain unactivated / non attivati.**
+**M01–M12 COMPLETED — 29 November / novembre 2026. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Live compaction and GC disabled / disabilitati.**
 
 [Italiano: documentazione completa](it/README.md) · [English: complete documentation](en/README.md)
 
@@ -35,3 +35,7 @@ Two equivalent paths with specifications, requirements, ADRs, diagrams, planned 
 [Revisione pre-M13: CONDITIONALLY READY](it/pre-m13-review.md) · [Pre-M13 review: CONDITIONALLY READY](en/pre-m13-review.md)
 
 [M13 Fase E: InstallSnapshot isolato](it/milestone-m13-installsnapshot-preliminary.md) · [M13 Phase E: isolated InstallSnapshot](en/milestone-m13-installsnapshot-preliminary.md)
+
+[M13 Fase F: InstallSnapshot runtime controllato](it/milestone-m13-installsnapshot-runtime.md) · [M13 Phase F: controlled runtime InstallSnapshot](en/milestone-m13-installsnapshot-runtime.md)
+
+29 November / novembre 2026: explicit F RPC integration verified / integrazione RPC F esplicita verificata. Ordinary startup unchanged / avvio ordinario invariato. M13 PARTIALLY COMPLETED; live compaction, deletion and GC disabled / disabilitati.

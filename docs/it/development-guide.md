@@ -234,3 +234,25 @@ python3 docs/fixtures/verify_canonical_v1.py
 go list -m all
 git diff --check
 ```
+
+## M13 Fase F — 29 novembre 2026
+
+La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
+
+Usare node.StartAPIWithInstallSnapshot solo con directory test v2 esplicitamente preparate e generazioni pubblicate conservate. Non esegue bootstrap o compaction del nodo attivo. StartAPIWithSnapshotRecovery può poi riaprire dati con trasferimento disabilitato; CLI ordinaria invariata. Test F preparano sorgenti compatte con PrepareCompaction e Publish prima dell'avvio, mai eliminando prefissi reali. Comandi eseguiti offline con Go 1.27.4 esistente e cache temporanee:
+
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2
+export GOCACHE=/tmp/quorumkv-m13f-cache GOPATH=/tmp/quorumkv-m13f-gopath
+export CGO_ENABLED=0
+go test -p 1 -count=1 -timeout=75s ./internal/raft ./internal/node -run 'Test(RuntimeInstall|ControlledCore|ControlledInstall|PublishedTransfer|SnapshotSource)'
+go test -p 1 -count=1 -coverpkg=./... -coverprofile=/tmp/quorumkv-m13f.cover -timeout=75s ./...
+CGO_ENABLED=1 go test -race -p 1 -count=1 -timeout=75s ./internal/raft ./internal/node ./internal/snapshotinstall ./internal/snapshot ./internal/wal ./internal/transport ./internal/applier ./internal/committed ./internal/storagefs
+gofmt -l cmd internal
+go vet ./...
+GOOS=darwin GOARCH=arm64 go build ./...
+python3 docs/fixtures/verify_canonical_v1.py
+go list -m all
+git diff --check
+```

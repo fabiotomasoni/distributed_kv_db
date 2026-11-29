@@ -5,10 +5,11 @@ import (
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 )
 
-// TransitionSnapshot is a dormant, explicitly invoked isolated owner handoff.
+// TransitionSnapshot is an explicitly invoked snapshot owner handoff.
 // It serializes with Append/Close and lends the SAME stable LOCK to one trusted,
 // finite, non-reentrant publication callback. The callback must not close the
-// lock or call this Store. No ordinary node/service path invokes this method.
+// lock or call this Store. Only isolated/explicit Phase F callers invoke it;
+// ordinary startup does not enable installation.
 // Any callback/reopen/close failure poisons this owner; CURRENT is never rolled
 // back. All old files remain intact. Close still releases owned descriptors.
 func (s *Store) TransitionSnapshot(publish func(string, *storagefs.Lock, State) error) error {

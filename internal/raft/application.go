@@ -32,6 +32,7 @@ type applyCompletion struct {
 	err         error
 }
 type applicationRuntime struct {
+	version       uint64
 	applier       *applier.Applier
 	tickets       chan applyTicket
 	completions   chan applyCompletion
@@ -208,10 +209,10 @@ func (x *Service) scheduleApply() error {
 }
 func (x *Service) applyCompleted(c applyCompletion) {
 	a := x.application
-	a.inflight--
 	if c.epoch != x.core.state.ApplyEpoch {
 		return
 	}
+	a.inflight--
 	if x.core.state.Failure == nil {
 		result, original, decodeErr := committed.DecodeSessionResult(c.outcome.Result, c.outcome.Index)
 		if c.err == nil {
@@ -276,8 +277,15 @@ func (x *Service) WaitApplied(ctx context.Context, receipt LocalAppend) (Applied
 	if a == nil {
 		return AppliedResult{}, ErrUnsupported
 	}
+	a.mu.Lock()
+	version := a.version
+	a.mu.Unlock()
 	for {
 		a.mu.Lock()
+		if a.version != version {
+			a.mu.Unlock()
+			return AppliedResult{}, ErrSuperseded
+		}
 		if receipt.Index <= a.last {
 			r := a.results[receipt.Index%64]
 			a.mu.Unlock()

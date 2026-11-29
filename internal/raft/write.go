@@ -47,7 +47,7 @@ func (x *Service) Write(ctx context.Context, kind string, command json.RawMessag
 // Read proposes one new current-term read entry. It shares bounded admission,
 // durable quorum, exact apply and the owner completion fence with mutations.
 func (x *Service) Read(ctx context.Context, command json.RawMessage) (WriteOutcome, error) {
-	if !x.core.readsEnabled {
+	if !x.reads {
 		return WriteOutcome{Outcome: NotAdmitted}, ErrUnsupported
 	}
 	return x.operate(ctx, "read", command, true)

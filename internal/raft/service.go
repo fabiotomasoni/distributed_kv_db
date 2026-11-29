@@ -40,7 +40,8 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
-	SnapshotRecovery bool // explicit v2 startup only; disabled by default.
+	InstallSnapshot  SnapshotFactory // explicit controlled mode; nil keeps ordinary paths unchanged.
+	SnapshotRecovery bool            // explicit v2 startup only; disabled by default.
 	Epoch            string
 	Draw             Draw
 	Clock            Clock
@@ -105,6 +106,9 @@ func (p *peerState) complete(now uint64, err error) {
 }
 
 type Service struct {
+	snapshots       *snapshotRuntime
+	reads           bool
+	applyCapacity   int
 	core            *Core
 	diagnostic      *diagnostics.Recorder
 	observed        Status
@@ -167,6 +171,14 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 	if s == nil {
 		return nil, ErrInput
 	}
+	if opt.InstallSnapshot != nil {
+		if !opt.SnapshotRecovery {
+			return nil, ErrInput
+		}
+		if _, ok := s.(snapshotStorage); !ok {
+			return nil, ErrInput
+		}
+	}
 	status := s.Status()
 	if status.Closed || status.Failed {
 		return nil, ErrInput
@@ -206,6 +218,15 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 		if m.ID != c.NodeID() {
 			x.peers[m.ID] = &peerState{jobs: make(chan peerprotocol.Message, 1)}
 		}
+	}
+	x.reads = opt.Reads
+	x.applyCapacity = opt.ApplyCapacity
+	if x.applyCapacity == 0 {
+		x.applyCapacity = 64
+	}
+	if opt.InstallSnapshot != nil {
+		x.snapshots = &snapshotRuntime{factory: opt.InstallSnapshot, flights: map[string]*snapshotFlight{}}
+		core.snapshotEnabled = true
 	}
 	x.publish()
 	if err = x.initApplication(opt); err != nil {
@@ -396,7 +417,7 @@ func (x *Service) effects(e Effects, err error) (Effects, error) {
 	for _, msg := range e.Send {
 		p := x.peers[msg.Envelope().To]
 		now := x.clock.Now()
-		if p == nil || !p.admit(now) {
+		if p == nil || x.snapshots != nil && x.snapshots.flights[msg.Envelope().To] != nil || !p.admit(now) {
 			continue
 		}
 		if err := x.core.Sent(msg); err != nil {
@@ -409,6 +430,10 @@ func (x *Service) effects(e Effects, err error) (Effects, error) {
 }
 func (x *Service) run() {
 	defer func() {
+		if x.snapshots != nil {
+			x.snapshots.incoming.Reset()
+			x.snapshots.flights = nil
+		}
 		x.mu.Lock()
 		x.closed = true
 		x.mu.Unlock()
@@ -451,7 +476,11 @@ func (x *Service) run() {
 			p := x.peers[r.peer]
 			now := x.clock.Now()
 			p.complete(now, r.err)
-			if r.err == nil {
+			if r.err == nil && x.snapshots != nil && r.request.Kind() == peerprotocol.Snapshot {
+				if err := x.snapshotResponse(r); err != nil {
+					_, _ = x.core.fail(err)
+				}
+			} else if r.err == nil {
 				e, err := x.core.Response(now, r.request, r.response)
 				if err != nil {
 					x.core.Failed(r.request)
@@ -473,6 +502,15 @@ func (x *Service) run() {
 				e, err = x.core.Request(x.clock.Now(), r.msg)
 			}
 			e, err = x.effects(e, err)
+			if err == nil && x.snapshots != nil && r.local == nil && r.msg.Kind() == peerprotocol.Snapshot && errors.Is(e.Rejected, ErrUnsupported) {
+				msg, installErr := x.receiveSnapshot(r.ctx, r.msg)
+				if installErr == nil {
+					e.Reply = &msg
+					e.Rejected = nil
+				} else {
+					err = installErr
+				}
+			}
 			if err == nil {
 				err = e.Rejected
 			}
@@ -488,6 +526,11 @@ func (x *Service) run() {
 				result.local = *e.Local
 			}
 			r.reply <- result
+		}
+		if x.snapshots != nil {
+			if err := x.snapshotSend(); err != nil {
+				_, _ = x.core.fail(err)
+			}
 		}
 		_ = x.scheduleApply()
 		x.publish()
