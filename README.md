@@ -33,6 +33,7 @@ Tre processi locali; maggioranza 2/3. I ruoli cambiano con le elezioni. Tutti co
 
 | Italiano | English |
 |---|---|
+| [M13 Fase H: planner e blocco retention](docs/it/milestone-m13-gc-preliminary.md) | [M13 Phase H: planner and retention block](docs/en/milestone-m13-gc-preliminary.md) |
 | [M13 Fase G: switch live non distruttivo](docs/it/milestone-m13-live-switch.md) | [M13 Phase G: non-destructive live switch](docs/en/milestone-m13-live-switch.md) |
 | [M13 Fase F: InstallSnapshot runtime controllato](docs/it/milestone-m13-installsnapshot-runtime.md) | [M13 Phase F: controlled runtime InstallSnapshot](docs/en/milestone-m13-installsnapshot-runtime.md) |
 | [M13 Fase E: InstallSnapshot isolato](docs/it/milestone-m13-installsnapshot-preliminary.md) | [M13 Phase E: isolated InstallSnapshot](docs/en/milestone-m13-installsnapshot-preliminary.md) |
@@ -85,3 +86,5 @@ M11 requires new v2 cluster directories; no in-place v1 migration. See the devel
 **29 November / novembre 2026 — M13 Phase / Fase F: CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED.** Explicit node.StartAPIWithInstallSnapshot(v2) enables tested RPC catch-up; ordinary startup/CLI unchanged. M13 PARTIALLY COMPLETED; C-02/C-03 conditional, full T-015/T-016/T-026 open. No live compaction, prefix deletion or GC. / Avvio esplicito node.StartAPIWithInstallSnapshot(v2) abilita catch-up RPC verificato; avvio/CLI ordinari invariati. M13 PARTIALLY COMPLETED; C-02/C-03 condizionali, T-015/T-016/T-026 completi aperti. Nessuna compaction live, eliminazione prefissi o GC.
 
 **29 November / novembre 2026 — M13 Phase / Fase G: CONTROLLED LIVE SWITCH PHASE COMPLETED.** Explicit private temporary test startup/request only; live maps, final WAL suffix and pinned transfers preserved. Automatic triggers, WAL deletion and GC disabled. / Solo avvio/richiesta test temporanei privati espliciti; mappe live, suffisso WAL finale e trasferimenti occupati conservati. Trigger automatici, eliminazione WAL e GC disabilitati. M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full / completi T-015/T-016/T-026 open / aperti.
+
+**29 November / novembre 2026 — M13 Phase / Fase H: BLOCKED at execution / all’esecuzione.** Read-only planner verified; approved retention/eligibility still missing. No executor, deletion or runtime GC. / Planner readonly verificato; retention/eleggibilità approvate ancora mancanti. Nessun esecutore, eliminazione o GC runtime. M13 PARTIALLY COMPLETED; C-02/C-03 CONDITIONALLY READY; full / completi T-015/T-016/T-026 open / aperti.
