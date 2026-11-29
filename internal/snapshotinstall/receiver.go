@@ -1,5 +1,6 @@
-// Package snapshotinstall is a dormant M13 isolated protocol harness. No node,
-// service, HTTP handler, automatic transfer or compaction trigger imports it.
+// Package snapshotinstall contains the M13 isolated receiver and bounded
+// transfer controller. Only explicit Phase F startup injects that controller
+// into the real service. Ordinary startup and compaction remain disabled.
 package snapshotinstall
 
 import (
@@ -67,6 +68,7 @@ type Receiver struct {
 	core       *raft.Core
 	app        *applier.Applier
 	pending    *pendingApply
+	chunks     snapshot.Chunks
 	stage      *stream
 	epoch, now uint64
 	last       Applied
@@ -145,12 +147,15 @@ func (r *Receiver) admit(ctx context.Context, now uint64) error {
 		return ErrInput
 	}
 	r.now = now
+	st := r.core.Status()
+	r.chunks.Fence(now, st.Term, r.epoch, st.Leader)
 	if r.stage != nil && now-r.stage.last >= 5000 {
 		r.stage = nil
+		r.chunks.Reset()
 	}
 	return nil
 }
-func (r *Receiver) failed(e error) error { r.failure = e; r.stage = nil; return e }
+func (r *Receiver) failed(e error) error { r.failure = e; r.stage = nil; r.chunks.Reset(); return e }
 func (r *Receiver) hook(stage string) error {
 	if r.cut != nil {
 		return r.cut(stage)
@@ -267,6 +272,7 @@ func (r *Receiver) obsolete(req peerprotocol.Message, index uint64) (peerprotoco
 		return peerprotocol.Message{}, r.failed(ErrInput)
 	}
 	r.stage = nil
+	r.chunks.Reset()
 	return r.reply(req, map[string]any{"accepted": false, "next_offset": "0", "reason": "obsolete", "resume_index": fmt.Sprint(index), "resume_term": fmt.Sprint(term)})
 }
 
@@ -288,8 +294,10 @@ func (r *Receiver) Handle(ctx context.Context, now uint64, msg peerprotocol.Mess
 		return peerprotocol.Message{}, e
 	}
 	st := r.core.Status()
+	r.chunks.Fence(now, st.Term, r.epoch, st.Leader)
 	if r.stage != nil && (r.stage.term != st.Term || r.stage.leader != st.Leader || r.stage.epoch != r.epoch) {
 		r.stage = nil
+		r.chunks.Reset()
 	}
 	if checked.Kind() != peerprotocol.Snapshot {
 		if e = r.scheduleOne(); e != nil {
@@ -307,61 +315,20 @@ func (r *Receiver) Handle(ctx context.Context, now uint64, msg peerprotocol.Mess
 		return r.reject(checked, 0)
 	}
 	var body struct {
-		ID     string `json:"snapshot_id"`
-		Index  string `json:"last_included_index"`
-		Term   string `json:"last_included_term"`
-		Offset string `json:"offset"`
-		Data   []byte `json:"data_b64"`
-		Done   bool   `json:"done"`
-		Total  string `json:"total_bytes"`
+		Index string `json:"last_included_index"`
 	}
-	if e = json.Unmarshal(checked.Bytes(), &body); e != nil {
-		return peerprotocol.Message{}, e
-	}
+	_ = json.Unmarshal(checked.Bytes(), &body)
 	index, _ := parseUint(body.Index)
-	term, _ := parseUint(body.Term)
-	offset, _ := parseUint(body.Offset)
-	total, _ := parseUint(body.Total)
 	if index <= st.LastApplied {
 		return r.obsolete(checked, index)
 	}
-	if r.stage == nil {
-		if offset != 0 {
-			return r.reject(checked, 0)
-		}
-		r.stage = &stream{id: body.ID, leader: st.Leader, term: st.Term, index: index, boundaryTerm: term, total: total, last: now, epoch: r.epoch}
+	r.chunks.Fence(now, st.Term, r.epoch, st.Leader)
+	receipt := r.chunks.Offer(r.cfg, checked, now, r.epoch)
+	if !receipt.Ready {
+		return r.reply(checked, map[string]any{"accepted": receipt.Accepted, "next_offset": fmt.Sprint(receipt.Next)})
 	}
-	s := r.stage
-	if s.id != body.ID {
-		return r.reject(checked, 0)
-	}
-	if s.index != index || s.boundaryTerm != term || s.total != total {
-		r.stage = nil
-		return r.reject(checked, 0)
-	}
-	end := offset + uint64(len(body.Data))
-	next := uint64(len(s.data))
-	if offset > next {
-		return r.reject(checked, next)
-	}
-	if offset < next {
-		if end > next || !bytes.Equal(s.data[int(offset):int(end)], body.Data) {
-			r.stage = nil
-			return r.reject(checked, 0)
-		}
-	} else {
-		s.data = append(s.data, body.Data...)
-	}
-	s.last = now
-	if !body.Done {
-		return r.reply(checked, map[string]any{"accepted": true, "next_offset": fmt.Sprint(len(s.data))})
-	}
-	sum := sha256.Sum256(s.data)
-	image, e := storageformat.DecodeSnapshot(s.data)
-	if e != nil || hex.EncodeToString(sum[:]) != s.id || image.Index != s.index || image.Term != s.boundaryTerm || image.ClusterID != r.cfg.ClusterID() || image.ConfigHash != r.cfg.Hash() {
-		r.stage = nil
-		return r.reject(checked, 0)
-	}
+	s := &stream{id: receipt.ID, leader: st.Leader, term: st.Term, index: receipt.Index, boundaryTerm: receipt.Term, total: receipt.Total, last: now, epoch: r.epoch, data: receipt.Image}
+	r.stage = s
 	if e = r.hook("image.validated"); e != nil {
 		return peerprotocol.Message{}, r.failed(e)
 	}
@@ -386,10 +353,12 @@ func (r *Receiver) install(ctx context.Context, req peerprotocol.Message, s *str
 	plan, e := snapshot.PlanInstallation(r.cfg, s.data, r.store.State(), st.LastApplied, s.term)
 	if e != nil {
 		r.stage = nil
+		r.chunks.Reset()
 		return peerprotocol.Message{}, e
 	}
 	if plan.LastIndex() == math.MaxUint64 || r.epoch == math.MaxUint64 {
 		r.stage = nil
+		r.chunks.Reset()
 		return r.reject(req, 0)
 	}
 	if e = b.Release(context.Background()); e != nil {
@@ -431,13 +400,11 @@ func (r *Receiver) install(ctx context.Context, req peerprotocol.Message, s *str
 		return peerprotocol.Message{}, e
 	}
 	r.stage = nil
+	r.chunks.Reset()
 	return r.reply(req, map[string]any{"accepted": true, "next_offset": fmt.Sprint(s.total), "installed_index": fmt.Sprint(s.index)})
 }
 func (r *Receiver) status() Status {
-	buffered := 0
-	if r.stage != nil {
-		buffered = len(r.stage.data)
-	}
+	buffered := r.chunks.Bytes()
 	return Status{r.core.Status(), r.store.Status().Generation, buffered, r.epoch, r.closed, r.failure != nil}
 }
 func (r *Receiver) Status() Status { r.mu.Lock(); defer r.mu.Unlock(); return r.status() }
@@ -482,6 +449,7 @@ func (r *Receiver) Close() error {
 	}
 	r.closed = true
 	r.stage = nil
+	r.chunks.Reset()
 	e := r.settle()
 	e = errors.Join(e, r.app.Shutdown(context.Background()), r.store.Close())
 	r.core.Stop()

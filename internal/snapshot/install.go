@@ -65,9 +65,9 @@ func PlanInstallation(c config.Config, image []byte, local wal.State, applied, l
 	return replay.State, nil
 }
 
-// PublishReceived is dormant and called only within Store.TransitionSnapshot by
-// the isolated receiver. It borrows the already-held lock; it NEVER closes it.
-// No public server handler, trigger, automatic GC or file deletion is added.
+// PublishReceived runs within Store.TransitionSnapshot, in the isolated
+// receiver or explicit Phase F service capability. It borrows the already-held
+// lock and NEVER closes it. It never triggers capture, GC or file deletion.
 func PublishReceived(ctx context.Context, c config.Config, root string, owner *storagefs.Lock, local wal.State, image []byte, applied, leaderTerm uint64) (string, error) {
 	if owner == nil {
 		return "", ErrBoundary

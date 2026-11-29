@@ -13,6 +13,7 @@ import (
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/diagnostics"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/raft"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/snapshotinstall"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/transport"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
 )
@@ -88,6 +89,16 @@ func startNode(c config.Config, bootstrap bool, p transport.Processor, listen fu
 	return startNodeRecovery(c, bootstrap, p, listen, elections, batch, commit, api, false)
 }
 func startNodeRecovery(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots bool) (*Node, error) {
+	return startNodeInstall(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, false)
+}
+
+// StartAPIWithInstallSnapshot explicitly enables Phase F only on prepared v2
+// directories. Default startup, CLI and Phase C recovery stay unchanged.
+func StartAPIWithInstallSnapshot(c config.Config) (*Node, error) {
+	return startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true)
+}
+func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install bool) (*Node, error) {
+
 	if !c.Valid() {
 		return nil, config.ErrConfig
 	}
@@ -120,7 +131,13 @@ func startNodeRecovery(c config.Config, bootstrap bool, p transport.Processor, l
 	}
 	var election *raft.Service
 	if elections {
-		election, err = raft.NewService(c, s, raft.Options{SnapshotRecovery: snapshots, BatchSize: batch, Commit: commit, Reads: api, Sessions: c.Sessions()})
+		options := raft.Options{SnapshotRecovery: snapshots, BatchSize: batch, Commit: commit, Reads: api, Sessions: c.Sessions()}
+		if install {
+			options.InstallSnapshot = func(c config.Config, to, gen string, image []byte, log wal.State, next, match uint64, chunk int) (raft.SnapshotTransfer, error) {
+				return snapshotinstall.NewTransfer(c, to, gen, image, log, next, match, chunk)
+			}
+		}
+		election, err = raft.NewService(c, s, options)
 		if err != nil {
 			return nil, errors.Join(err, s.Close())
 		}

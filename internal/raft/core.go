@@ -83,6 +83,7 @@ type Core struct {
 	stepped                bool
 	commitEnabled          bool
 	readsEnabled           bool
+	snapshotEnabled        bool
 }
 
 // New recovers log metadata, never application state. The supplied WAL view must
@@ -269,6 +270,9 @@ func (x *Core) broadcast() (Effects, error) {
 		if x.state.Role == Leader {
 			if x.batchSize > 0 {
 				if x.active[m.ID].Envelope().RPCID != "" {
+					continue
+				}
+				if x.snapshotEnabled && x.progress[m.ID].NextIndex <= x.baseIndex {
 					continue
 				}
 				msg, err := x.appendRequest(m.ID)

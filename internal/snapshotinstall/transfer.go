@@ -30,8 +30,9 @@ type Progress struct {
 	Finished, AwaitAppend         bool
 }
 
-// Transfer is a single-owner, bounded isolated leader controller, never a
-// network worker or ordinary replication fallback. Its view is immutable. Every
+// Transfer is a single-owner, bounded leader controller shared by isolated
+// tests and explicit Phase F service integration. It owns no network worker.
+// Its view is immutable. Every
 // observation requires the owner's CURRENT term/generation. HigherTerm is an
 // action for the real M05 core, not permission to alter term without persistence.
 type Transfer struct {
@@ -193,4 +194,9 @@ func (t *Transfer) Observe(term uint64, generation string, res peerprotocol.Mess
 	t.progress.Offset = next
 	t.pending = peerprotocol.Message{}
 	return nil
+}
+
+// Coordinates exposes detached progress to the controlled service adapter.
+func (t *Transfer) Coordinates() (next, match uint64, finished bool) {
+	return t.progress.NextIndex, t.progress.MatchIndex, t.progress.Finished
 }

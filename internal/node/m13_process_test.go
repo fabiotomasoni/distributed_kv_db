@@ -26,7 +26,12 @@ func TestSnapshotRecoveryChild(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	n, e := StartAPIWithSnapshotRecovery(c)
+	var n *Node
+	if os.Getenv("QUORUMKV_M13F_MODE") == "1" {
+		n, e = StartAPIWithInstallSnapshot(c)
+	} else {
+		n, e = StartAPIWithSnapshotRecovery(c)
+	}
 	if e != nil {
 		t.Fatal(e)
 	}
@@ -62,7 +67,7 @@ type snapshotProcess struct {
 	err      error
 }
 
-func launchSnapshot(t *testing.T, c config.Config) *snapshotProcess {
+func launchSnapshot(t *testing.T, c config.Config, install ...bool) *snapshotProcess {
 	t.Helper()
 	m, _, _ := fixture(t)
 	h, min, max := c.Timing()
@@ -81,6 +86,9 @@ func launchSnapshot(t *testing.T, c config.Config) *snapshotProcess {
 	p := &snapshotProcess{messages: make(chan raft.Status, 1), done: make(chan struct{})}
 	p.cmd = exec.CommandContext(timeout, os.Args[0], "-test.run=^TestSnapshotRecoveryChild$")
 	p.cmd.Env = append(os.Environ(), "QUORUMKV_M13C_CONFIG="+string(encode(m)), "GOMAXPROCS=2", "GORACE=atexit_sleep_ms=0")
+	if len(install) > 0 && install[0] {
+		p.cmd.Env = append(p.cmd.Env, "QUORUMKV_M13F_MODE=1")
+	}
 	p.cmd.Stderr = io.Discard
 	out, e := p.cmd.StdoutPipe()
 	if e != nil {
@@ -122,7 +130,7 @@ func launchSnapshot(t *testing.T, c config.Config) *snapshotProcess {
 		cancel()
 	})
 	boot := p.next(t)
-	if boot.CommitIndex < 5 || boot.LastApplied < 5 || boot.LastApplied > boot.CommitIndex || boot.ScheduledApplyIndex > boot.CommitIndex {
+	if (len(install) == 0 && (boot.CommitIndex < 5 || boot.LastApplied < 5)) || boot.LastApplied > boot.CommitIndex || boot.ScheduledApplyIndex > boot.CommitIndex {
 		t.Fatal("partial boot", boot)
 	}
 	return p

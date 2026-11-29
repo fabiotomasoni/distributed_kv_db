@@ -22,7 +22,8 @@ func (x *Service) publish() {
 			x.diagnostic.Inc("leader_changes")
 		}
 	}
-	if !x.electionStart.IsZero() && s.Role == Leader && s.CommitIndex > 0 && x.core.entry(s.CommitIndex).Term == s.Term {
+	commitTerm, hasCommitTerm := x.core.term(s.CommitIndex)
+	if !x.electionStart.IsZero() && s.Role == Leader && s.CommitIndex > 0 && hasCommitTerm && commitTerm == s.Term {
 		x.diagnostic.Observe("election", time.Since(x.electionStart).Microseconds())
 		x.electionStart = time.Time{}
 	}

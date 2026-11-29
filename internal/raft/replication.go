@@ -237,7 +237,7 @@ func (x *Core) replicationResponse(req, res peerprotocol.Message) (Effects, erro
 			next = p.NextIndex - 1
 		}
 		lower := p.MatchIndex + 1
-		if lower < x.baseIndex+1 {
+		if !x.snapshotEnabled && lower < x.baseIndex+1 {
 			lower = x.baseIndex + 1
 		}
 		if next < lower {
