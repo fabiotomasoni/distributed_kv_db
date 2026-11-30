@@ -25,3 +25,7 @@ All decisions are Proposed: a concrete baseline without pretending implementatio
 ## H.1 amendments — H.3 approval
 
 The historical register above retains its identifiers and decision history. The owner explicitly approved all eight H.1 decisions in H.3: **only the H.1 amendments to ADR-005 and ADR-010 are ACCEPTED**. The accepted M11 profile is preserved. See the [original decision package](../pre-m13-gc-policy-review.md) and [isolated implementation evidence](../milestone-m13-gc-isolated.md). Both isolated gates passed; no runtime GC, trigger, real-data deletion or overall M13 acceptance follows.
+
+## Phase I proposals
+
+Separate runtime-boundary amendments to ADR-005/ADR-010 are **PROPOSED / PENDING APPROVAL**; H.1 ACCEPTED scope is unchanged. [Readiness evidence and alternatives](../milestone-m13-gc-runtime-readiness.md) recommend offline-only as a design option, without authorizing real-data maintenance or runtime deletion.

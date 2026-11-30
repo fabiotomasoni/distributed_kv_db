@@ -98,6 +98,9 @@ func StartAPIWithInstallSnapshot(c config.Config) (*Node, error) {
 	return startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true)
 }
 func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install bool, live ...func(context.Context, string) error) (*Node, error) {
+	return startNodeInstallObserved(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, false, live...)
+}
+func startNodeInstallObserved(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install, observe bool, live ...func(context.Context, string) error) (*Node, error) {
 
 	if !c.Valid() {
 		return nil, config.ErrConfig
@@ -140,6 +143,9 @@ func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, li
 		if len(live) > 0 {
 			options.LiveSwitchTestHook = live[0]
 			options.LiveSwitchTestRoot = c.DataDir()
+		}
+		if observe {
+			options.GCReadinessTestRoot = c.DataDir()
 		}
 		election, err = raft.NewService(c, s, options)
 		if err != nil {
@@ -281,4 +287,16 @@ func (n *Node) SwitchGenerationForTesting(ctx context.Context) (string, error) {
 		return "", raft.ErrUnsupported
 	}
 	return n.election.SwitchGenerationForTesting(ctx)
+}
+
+// StartAPIWithGCReadinessForTesting enables ONLY Phase I observation plus the
+// pre-existing explicit G test capability. No GC executor is reachable here.
+func StartAPIWithGCReadinessForTesting(c config.Config) (*Node, error) {
+	return startNodeInstallObserved(c, false, nil, net.Listen, true, 16, true, true, true, true, true, nil)
+}
+func (n *Node) ObserveGCForTesting(ctx context.Context) (raft.GCReadiness, error) {
+	if n.election == nil {
+		return raft.GCReadiness{}, raft.ErrGCReadiness
+	}
+	return n.election.ObserveGCForTesting(ctx)
 }

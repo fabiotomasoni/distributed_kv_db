@@ -25,3 +25,7 @@ Tutte le decisioni sono Proposed: forniscono una baseline concreta senza fingere
 ## Emendamenti H.1 — approvazione H.3
 
 Il registro storico sopra conserva identificatori e storia decisionale. Il responsabile ha approvato esplicitamente tutte le otto decisioni H.1 in H.3: **solo gli emendamenti H.1 ad ADR-005 e ADR-010 sono ACCEPTED**. Profilo M11 accettato conservato. Vedere [pacchetto decisionale originale](../pre-m13-gc-policy-review.md) ed [evidenze implementazione isolata](../milestone-m13-gc-isolated.md). Entrambi gate isolati superati; nessuna GC runtime, trigger, eliminazione dati reali o accettazione complessiva M13 ne discende.
+
+## Proposte Fase I
+
+Emendamenti confine runtime separati ADR-005/ADR-010 **PROPOSED / PENDING APPROVAL**; scope H.1 ACCEPTED invariato. [Readiness e alternative](../milestone-m13-gc-runtime-readiness.md) raccomandano solo offline come opzione design, senza autorizzare manutenzione dati reali o eliminazione runtime.
