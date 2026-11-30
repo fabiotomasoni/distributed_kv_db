@@ -29,3 +29,7 @@ The historical register above retains its identifiers and decision history. The 
 ## Phase I proposals
 
 Separate runtime-boundary amendments to ADR-005/ADR-010 are **PROPOSED / PENDING APPROVAL**; H.1 ACCEPTED scope is unchanged. [Readiness evidence and alternatives](../milestone-m13-gc-runtime-readiness.md) recommend offline-only as a design option, without authorizing real-data maintenance or runtime deletion.
+
+## Phase J offline proposals
+
+[Offline lifecycle decisions](../pre-m13-offline-gc-review.md) add separate **PROPOSED** appendices to ADR-005/ADR-010; accepted H.1 text and I proposals remain unchanged. OFFLINE PARTIALLY COMPATIBLE; first proposed interface C uses all three stopped controlled nodes, not arbitrary real directories. Seven decisions pending; no implementation/approval or M13 completion.

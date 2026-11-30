@@ -12,6 +12,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M13 Phase J: offline GC decision package, partial compatibility](pre-m13-offline-gc-review.md)
 - [M13 Phase I: read-only runtime GC readiness](milestone-m13-gc-runtime-readiness.md)
 - [M13 H.3: isolated GC completed; runtime disabled](milestone-m13-gc-isolated.md)
 - [M13 H.1: policy proposal ready for approval](pre-m13-gc-policy-review.md)
@@ -109,3 +110,7 @@ Update both languages in the same change. Keep filenames, IDs, formulas and tech
 ## M13 Phase I current status
 
 [RUNTIME GC READINESS PHASE COMPLETED](milestone-m13-gc-runtime-readiness.md): explicit temporary-only diagnostic observes writer, generations and transfer references without runtime pins/retirement/deletion. Runtime proposals remain PROPOSED; H.1 stays ACCEPTED. M13 PARTIALLY COMPLETED, runtime GC BLOCKED, M14 NOT STARTED; C-02/C-03 conditional and full T-015/T-016/T-026 open.
+
+## M13 Phase J current proposal
+
+[OFFLINE GC PROPOSAL READY FOR APPROVAL](pre-m13-offline-gc-review.md), OFFLINE PARTIALLY COMPATIBLE. Proposed first lifecycle integration: interface C, three stopped supervised synthetic nodes and three existing locks; seven pending decisions. No offline implementation, runtime unlink, CLI or accepted J decision. M13 PARTIALLY COMPLETED; C-02/C-03 conditional; full T-015/T-016/T-026 open; M14 not started.
