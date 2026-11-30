@@ -77,3 +77,7 @@ Policy approval and future isolated tests must precede any removal; no session T
 ## H.3 isolated implementation evidence
 
 [H.3](../milestone-m13-gc-isolated.md) records the explicit eight owner approvals and **ISOLATED GC PHASE COMPLETED** after Gate 1 without unlink and Gate 2 on synthetic private APFS roots. The accepted H.1 amendment is design authority only; actual reference coordination, checked per-step deletion/barriers, process-restart and full-state recovery have isolated evidence. Ordinary runtime GC/CLI/bootstrap/triggers remain disabled. M13 PARTIALLY COMPLETED; C-01 existing conformance confirmed, overall C-02/C-03 CONDITIONALLY READY, full T-015/T-016/T-026 OPEN. No new format, migration or OS/power-loss acceptance.
+
+## Phase I runtime preservation amendment — PROPOSED, 30 November 2026
+
+**PROPOSED / PENDING APPROVAL; ACCEPTED M11 and H.1 text above unchanged.** The [Phase I proposal](../milestone-m13-gc-runtime-readiness.md) keeps original cached successful/failed CAS results, sequence/digest/kind/index, fresh GET slots and existing client not_admitted/unknown/completed fences through any future maintenance. Runtime references/copies are not automatically H.3 pins. No rollback to B, session eviction, new format or runtime deletion is accepted. Review the separate ADR-005 runtime alternative and evidence gates before implementing quiescence or retirement.

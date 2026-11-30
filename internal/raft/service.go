@@ -40,19 +40,20 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
-	LiveSwitchTestHook func(context.Context, string) error // trusted finite observer, G test roots only
-	LiveSwitchTestRoot string                              // explicit G; must resolve beneath a private temporary test root.
-	InstallSnapshot    SnapshotFactory                     // explicit controlled mode; nil keeps ordinary paths unchanged.
-	SnapshotRecovery   bool                                // explicit v2 startup only; disabled by default.
-	Epoch              string
-	Draw               Draw
-	Clock              Clock
-	BatchSize          int // 0: M05 compatibility; 1..16: M06 replication.
-	Commit             bool
-	Sessions           bool // M11 requires the versioned session application profile.
-	Reads              bool // M10 logged read capability; requires Commit.
-	ApplyCapacity      int
-	MachineFactory     func() applier.Machine // optional fresh, exclusively owned dependency
+	GCReadinessTestRoot string                              // I: read-only, explicit private temporary v2 test roots only
+	LiveSwitchTestHook  func(context.Context, string) error // trusted finite observer, G test roots only
+	LiveSwitchTestRoot  string                              // explicit G; must resolve beneath a private temporary test root.
+	InstallSnapshot     SnapshotFactory                     // explicit controlled mode; nil keeps ordinary paths unchanged.
+	SnapshotRecovery    bool                                // explicit v2 startup only; disabled by default.
+	Epoch               string
+	Draw                Draw
+	Clock               Clock
+	BatchSize           int // 0: M05 compatibility; 1..16: M06 replication.
+	Commit              bool
+	Sessions            bool // M11 requires the versioned session application profile.
+	Reads               bool // M10 logged read capability; requires Commit.
+	ApplyCapacity       int
+	MachineFactory      func() applier.Machine // optional fresh, exclusively owned dependency
 }
 type requestEvent struct {
 	ctx   context.Context
@@ -108,6 +109,7 @@ func (p *peerState) complete(now uint64, err error) {
 }
 
 type Service struct {
+	gcReadiness     *gcReadinessRuntime
 	liveSwitch      *liveSwitchRuntime
 	snapshots       *snapshotRuntime
 	reads           bool
@@ -191,6 +193,12 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			return nil, ErrLiveSwitch
 		}
 	}
+	if opt.GCReadinessTestRoot != "" {
+		owned, ok := s.(interface{ Directory() string })
+		if !ok || opt.LiveSwitchTestRoot == "" || opt.InstallSnapshot == nil || !temporarySwitchRoot(opt.GCReadinessTestRoot, c.DataDir(), owned.Directory()) {
+			return nil, ErrGCReadiness
+		}
+	}
 	status := s.Status()
 	if status.Closed || status.Failed {
 		return nil, ErrInput
@@ -233,6 +241,9 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 	}
 	if opt.LiveSwitchTestRoot != "" {
 		x.liveSwitch = &liveSwitchRuntime{starts: make(chan *switchAttempt, 1), prepared: make(chan preparedSwitch, 1), slot: make(chan struct{}, 1), cut: opt.LiveSwitchTestHook}
+	}
+	if opt.GCReadinessTestRoot != "" {
+		x.gcReadiness = &gcReadinessRuntime{root: opt.GCReadinessTestRoot, requests: make(chan gcReadinessRequest, 1), slot: make(chan struct{}, 1)}
 	}
 	x.reads = opt.Reads
 	x.applyCapacity = opt.ApplyCapacity
@@ -474,6 +485,11 @@ func (x *Service) run() {
 		select {
 		case <-x.ctx.Done():
 			return
+		case request := <-x.gcReadinessChannel():
+			if request.ctx.Err() == nil {
+				request.reply <- x.gcOwnerObservation()
+			}
+			continue // diagnostic events never drive snapshotSend/apply/effects
 		case attempt := <-x.switchStartChannel():
 			x.startSwitch(attempt)
 		case prepared := <-x.switchPreparedChannel():
@@ -552,6 +568,13 @@ func (x *Service) run() {
 				result.local = *e.Local
 			}
 			r.reply <- result
+		}
+		if x.gcReadiness != nil {
+			if x.gcReadiness.version == ^uint64(0) {
+				x.gcReadiness.exhausted = true
+			} else {
+				x.gcReadiness.version++
+			}
 		}
 		if x.snapshots != nil {
 			if err := x.snapshotSend(); err != nil {

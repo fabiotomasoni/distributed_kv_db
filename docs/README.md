@@ -53,3 +53,5 @@ H: retention policy still undefined / policy retention ancora indefinita. Only r
 POLICY PROPOSAL READY FOR APPROVAL; ADR amendments PROPOSED / emendamenti ADR PROPOSED. No deletion or code change / nessuna eliminazione o modifica codice. H BLOCKED; M13 PARTIALLY COMPLETED.
 
 **H.3 — ISOLATED GC PHASE COMPLETED:** [Italiano](it/milestone-m13-gc-isolated.md) · [English](en/milestone-m13-gc-isolated.md). H.1 amendments explicitly approved; runtime GC BLOCKED, M13 PARTIALLY COMPLETED. / Emendamenti H.1 approvati esplicitamente; GC runtime BLOCKED, M13 PARTIALLY COMPLETED.
+
+**Phase / Fase I — RUNTIME GC READINESS PHASE COMPLETED:** [Italiano](it/milestone-m13-gc-runtime-readiness.md) · [English](en/milestone-m13-gc-runtime-readiness.md). Diagnostic only; runtime deletion BLOCKED, M13 PARTIALLY COMPLETED. / Solo diagnostica; eliminazione runtime BLOCKED, M13 PARTIALLY COMPLETED.

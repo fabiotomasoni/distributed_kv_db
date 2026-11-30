@@ -12,6 +12,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M13 Fase I: readiness GC runtime readonly](milestone-m13-gc-runtime-readiness.md)
 - [M13 H.3: GC isolata completata; runtime disabilitato](milestone-m13-gc-isolated.md)
 - [M13 H.1: proposta policy pronta per approvazione](pre-m13-gc-policy-review.md)
 - [M13 Fase H: planner verificato, esecuzione BLOCKED su retention](milestone-m13-gc-preliminary.md)
@@ -104,3 +105,7 @@ La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianif
 ## Stato corrente M13 H.3
 
 [ISOLATED GC PHASE COMPLETED](milestone-m13-gc-isolated.md): otto decisioni H.1 approvate esplicitamente; solo emendamenti H.1 ADR-005/ADR-010 ACCEPTED. Entrambi gate isolati e matrice 20 casi superati. GC runtime ancora BLOCKED, M13 PARTIALLY COMPLETED, M14 NOT STARTED; C-02/C-03 complessivi condizionali e T-015/T-016/T-026 completi aperti.
+
+## Stato corrente M13 Fase I
+
+[RUNTIME GC READINESS PHASE COMPLETED](milestone-m13-gc-runtime-readiness.md): diagnostico esplicito solo temporanei osserva writer, generazioni e riferimenti transfer senza pin/retirement/eliminazione runtime. Proposte runtime restano PROPOSED; H.1 ACCEPTED. M13 PARTIALLY COMPLETED, GC runtime BLOCKED, M14 NOT STARTED; C-02/C-03 condizionali e T-015/T-016/T-026 completi aperti.
