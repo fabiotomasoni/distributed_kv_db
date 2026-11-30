@@ -33,6 +33,7 @@ Tre processi locali; maggioranza 2/3. I ruoli cambiano con le elezioni. Tutti co
 
 | Italiano | English |
 |---|---|
+| [M13 J: proposta GC offline](docs/it/pre-m13-offline-gc-review.md) | [M13 J: offline GC proposal](docs/en/pre-m13-offline-gc-review.md) |
 | [M13 I: readiness GC runtime readonly](docs/it/milestone-m13-gc-runtime-readiness.md) | [M13 I: read-only runtime GC readiness](docs/en/milestone-m13-gc-runtime-readiness.md) |
 | [M13 H.3: GC isolata completata](docs/it/milestone-m13-gc-isolated.md) | [M13 H.3: isolated GC completed](docs/en/milestone-m13-gc-isolated.md) |
 | [M13 H.1: proposta retention da approvare](docs/it/pre-m13-gc-policy-review.md) | [M13 H.1: retention proposal for approval](docs/en/pre-m13-gc-policy-review.md) |
@@ -97,3 +98,5 @@ M11 requires new v2 cluster directories; no in-place v1 migration. See the devel
 **29 November / novembre 2026 — H.3: ISOLATED GC PHASE COMPLETED.** Explicit H.1 design approval, both isolated gates and 20-case matrix passed. / Design H.1 approvato esplicitamente, entrambi gate isolati e matrice 20 casi superati. Runtime GC BLOCKED; M13 PARTIALLY COMPLETED; C-02/C-03 conditional / condizionali; full / completi T-015/T-016/T-026 OPEN. No real-data deletion or Git commit. / Nessuna eliminazione dati reali o commit Git.
 
 **30 November / novembre 2026 — Phase / Fase I: RUNTIME GC READINESS PHASE COMPLETED.** Read-only observation/refusal verified; no runtime pins/retirement/deletion authorized. / Osservazione/rifiuto readonly verificati; nessun pin/retirement/eliminazione runtime autorizzato. H.1 ACCEPTED unchanged / invariato; runtime proposals PROPOSED / proposte runtime PROPOSED. M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED.
+
+**30 November / novembre 2026 — Phase / Fase J: OFFLINE GC PROPOSAL READY FOR APPROVAL; OFFLINE PARTIALLY COMPATIBLE.** Seven proposed decisions, no approval/implementation; first scope is a controlled stopped-cluster test adapter. / Sette decisioni proposte, nessuna approvazione/implementazione; primo scope adattatore test cluster controllato fermo. H.1 ACCEPTED unchanged / invariato. M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED.

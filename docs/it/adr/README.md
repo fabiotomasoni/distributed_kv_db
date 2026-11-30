@@ -29,3 +29,7 @@ Il registro storico sopra conserva identificatori e storia decisionale. Il respo
 ## Proposte Fase I
 
 Emendamenti confine runtime separati ADR-005/ADR-010 **PROPOSED / PENDING APPROVAL**; scope H.1 ACCEPTED invariato. [Readiness e alternative](../milestone-m13-gc-runtime-readiness.md) raccomandano solo offline come opzione design, senza autorizzare manutenzione dati reali o eliminazione runtime.
+
+## Proposte offline Fase J
+
+[Decisioni lifecycle offline](../pre-m13-offline-gc-review.md) aggiungono appendici **PROPOSED** separate ADR-005/ADR-010; testo H.1 accettato e proposte I invariati. OFFLINE PARTIALLY COMPATIBLE; prima interfaccia C proposta usa tre nodi controllati fermi, non directory reali arbitrarie. Sette decisioni pendenti; nessuna implementazione/approvazione o completamento M13.
