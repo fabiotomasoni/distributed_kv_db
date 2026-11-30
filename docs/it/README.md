@@ -12,6 +12,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M13 Fase L: matrice residui](milestone-m13-completion-gap-matrix.md) · [trigger PROPOSED, approvazione richiesta](milestone-m13-compaction-trigger.md)
 - [M13 Fase K: integrazione controllata GC offline](milestone-m13-offline-gc-integration.md)
 - [M13 Fase J: pacchetto decisionale GC offline, compatibilità parziale](pre-m13-offline-gc-review.md)
 - [M13 Fase I: readiness GC runtime readonly](milestone-m13-gc-runtime-readiness.md)
