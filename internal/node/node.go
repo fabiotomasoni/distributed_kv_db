@@ -97,6 +97,16 @@ func startNodeRecovery(c config.Config, bootstrap bool, p transport.Processor, l
 func StartAPIWithInstallSnapshot(c config.Config) (*Node, error) {
 	return startNodeInstall(c, false, nil, net.Listen, true, 16, true, true, true, true)
 }
+
+// StartAPIWithInstallSnapshotTransportForTesting uses the existing Phase F
+// startup and an owned listener factory for bounded transport fault tests.
+// It adds no GC operation, repair, bootstrap or ordinary startup behavior.
+func StartAPIWithInstallSnapshotTransportForTesting(c config.Config, listen func(string, string) (net.Listener, error)) (*Node, error) {
+	if listen == nil {
+		return nil, config.ErrConfig
+	}
+	return startNodeInstall(c, false, nil, listen, true, 16, true, true, true, true)
+}
 func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install bool, live ...func(context.Context, string) error) (*Node, error) {
 	return startNodeInstallObserved(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, false, live...)
 }

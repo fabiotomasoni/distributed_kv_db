@@ -2,6 +2,8 @@
 
 [Indice](README.md) · [English](../en/pre-m13-offline-gc-review.md)
 
+> Nota storica Fase K, 30 novembre 2026: il responsabile ha ratificato tutte le sette decisioni J. Le appendici J ADR-005/ADR-010 sono ora ACCEPTED. Le diciture PROPOSED/NOT RUN sotto descrivono lo stato al termine di J; per implementazione ed evidenze successive vedere la [relazione K](milestone-m13-offline-gc-integration.md). H.1 invariata; proposte I ancora PROPOSED.
+
 **30 novembre 2026 — OFFLINE PARTIALLY COMPATIBLE. OFFLINE GC PROPOSAL READY FOR APPROVAL entro la prima integrazione limitata sotto. Tutte le decisioni nuove PROPOSED / PENDING APPROVAL.** M13 PARTIALLY COMPLETED; GC runtime BLOCKED; M14 NOT STARTED. Nessuna implementazione, mutazione storage, esecuzione test con storage o commit Git.
 
 ## Stato iniziale, autorità e perimetro

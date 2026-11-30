@@ -12,6 +12,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M13 Phase K: controlled offline GC integration](milestone-m13-offline-gc-integration.md)
 - [M13 Phase J: offline GC decision package, partial compatibility](pre-m13-offline-gc-review.md)
 - [M13 Phase I: read-only runtime GC readiness](milestone-m13-gc-runtime-readiness.md)
 - [M13 H.3: isolated GC completed; runtime disabled](milestone-m13-gc-isolated.md)
