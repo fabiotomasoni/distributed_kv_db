@@ -15,7 +15,7 @@ import (
 // PublishCaptured uses the sole B writer under a borrowed stable LOCK. Capture
 // is an owner-proven detached image at S; local is the FINAL synchronized view,
 // including every later append/commit/term/vote. No live maps are restored.
-func PublishCaptured(ctx context.Context, c config.Config, root string, owner *storagefs.Lock, local wal.State, image []byte) (string, error) {
+func PublishCaptured(ctx context.Context, c config.Config, root string, owner *storagefs.Lock, local wal.State, image []byte, testCut ...func(string) error) (string, error) {
 	if owner == nil {
 		return "", ErrBoundary
 	}
@@ -24,6 +24,9 @@ func PublishCaptured(ctx context.Context, c config.Config, root string, owner *s
 		return "", e
 	}
 	p := &Persistence{root: root, cfg: c, lock: owner, ops: diskOps{create: func(path string) (durableFile, error) { return storagefs.OpenRegular(path, true) }, rename: os.Rename, syncDir: storagefs.SyncDirectory, usage: diskUsage}}
+	if len(testCut) > 0 {
+		p.ops.cut = testCut[0]
+	}
 	return p.publishCapturedOwned(ctx, s, local)
 }
 func (p *Persistence) publishCapturedOwned(ctx context.Context, s storageformat.Snapshot, local wal.State) (string, error) {

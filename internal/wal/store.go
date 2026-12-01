@@ -41,6 +41,7 @@ type Store struct {
 	usage               func(string) (int64, error)
 	state               State
 	bytes, repairedTail int64
+	compactionReserve   int64
 	failure             error
 	closed              bool
 }
@@ -102,7 +103,7 @@ func (s *Store) append(payload []byte, proposal bool) (Token, error) {
 		s.failure = err
 		return Token{}, errors.Join(ErrFailed, err)
 	}
-	if int64(len(frame))+ControlReserve > MaxDirectoryBytes-used {
+	if used < 0 || used > MaxDirectoryBytes || int64(len(frame))+ControlReserve+s.compactionReserve > MaxDirectoryBytes-used {
 		return Token{}, ErrLimit
 	}
 	if err = storagefs.WriteAll(s.file, frame); err == nil {

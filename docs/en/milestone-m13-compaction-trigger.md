@@ -2,6 +2,8 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-compaction-trigger.md) · [Remaining-requirements matrix](milestone-m13-completion-gap-matrix.md)
 
+**L.3 ratification — 1 December 2026: ACCEPTED.** The owner individually approves all eight decisions, N/P/W/R/D/X, all 24 transitions, timer/pending, Evaluate/Rearm, A–H classes and V01–V24 exactly within verified L.2 scope against this baseline. PROPOSED/PENDING APPROVAL wording below preserves L/L.2 history and is superseded only in status by this ratification. Design approval is distinct from outcomes: subsequent implementation/checks are in the [L.3 report](milestone-m13-compaction-trigger-implementation.md). H.1/J ACCEPTED and I PROPOSED unchanged.
+
 **L.2 revision — 1 December 2026: TRIGGER PROPOSAL READY FOR HUMAN APPROVAL.** All eight decisions remain PROPOSED / PENDING APPROVAL. Phase L text/checks below are retained as historical baseline; the final L.2 section completes scheduling rules, without implementation.
 
 30 November 2026. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED.** **PROPOSED** decision document, not an ACCEPTED amendment. It provides a concrete proposal to resolve ambiguities in the existing contract; none of the new rules below is implemented or automatically approved by assignment L.

@@ -26,6 +26,12 @@ func (s *Store) PublishedSnapshot() (string, []byte, error) {
 	if s.applicationVersion != 2 || s.state.BaseIndex == 0 {
 		return "", nil, ErrSnapshot
 	}
+	return s.selectedSnapshotOwned()
+}
+
+// selectedSnapshotOwned also supports base zero for readonly admission.
+// Caller holds Store.mu; it never repairs, creates or selects another authority.
+func (s *Store) selectedSnapshotOwned() (string, []byte, error) {
 	current, e := storagefs.ReadPrivate(filepath.Join(s.root, "CURRENT"), storageformat.MaxManifest)
 	if e != nil {
 		return "", nil, e
