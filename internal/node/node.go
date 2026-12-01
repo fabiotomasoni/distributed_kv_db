@@ -111,6 +111,9 @@ func startNodeInstall(c config.Config, bootstrap bool, p transport.Processor, li
 	return startNodeInstallObserved(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, false, live...)
 }
 func startNodeInstallObserved(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install, observe bool, live ...func(context.Context, string) error) (*Node, error) {
+	return startNodeTrigger(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, observe, nil, live...)
+}
+func startNodeTrigger(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install, observe bool, trigger *raft.CompactionTriggerTesting, live ...func(context.Context, string) error) (*Node, error) {
 
 	if !c.Valid() {
 		return nil, config.ErrConfig
@@ -153,6 +156,11 @@ func startNodeInstallObserved(c config.Config, bootstrap bool, p transport.Proce
 		if len(live) > 0 {
 			options.LiveSwitchTestHook = live[0]
 			options.LiveSwitchTestRoot = c.DataDir()
+		}
+		if trigger != nil {
+			options.CompactionTriggerForTesting = trigger
+			options.LiveSwitchTestRoot = c.DataDir()
+			options.LiveSwitchTestHook = trigger.SwitchHook
 		}
 		if observe {
 			options.GCReadinessTestRoot = c.DataDir()
@@ -309,4 +317,28 @@ func (n *Node) ObserveGCForTesting(ctx context.Context) (raft.GCReadiness, error
 		return raft.GCReadiness{}, raft.ErrGCReadiness
 	}
 	return n.election.ObserveGCForTesting(ctx)
+}
+
+// StartAPIWithCompactionTriggerForTesting enables L.3 ONLY on prepared private
+// temporary v2 G storage. No ordinary startup, HTTP/CLI, bootstrap or GC changes.
+func StartAPIWithCompactionTriggerForTesting(c config.Config, opt raft.CompactionTriggerTesting) (*Node, error) {
+	return startNodeTrigger(c, false, nil, net.Listen, true, 16, true, true, true, true, false, &opt)
+}
+func (n *Node) ObserveCompactionTriggerForTesting(ctx context.Context) (raft.CompactionTriggerViewForTesting, error) {
+	if n.election == nil {
+		return raft.CompactionTriggerViewForTesting{}, raft.ErrCompactionTrigger
+	}
+	return n.election.ObserveCompactionTriggerForTesting(ctx)
+}
+func (n *Node) EvaluateCompactionTriggerForTesting(ctx context.Context, inc string) (raft.CompactionTriggerViewForTesting, error) {
+	if n.election == nil {
+		return raft.CompactionTriggerViewForTesting{}, raft.ErrCompactionTrigger
+	}
+	return n.election.EvaluateCompactionTriggerForTesting(ctx, inc)
+}
+func (n *Node) RearmCompactionTriggerForTesting(ctx context.Context, inc string, version uint64) (raft.CompactionTriggerViewForTesting, error) {
+	if n.election == nil {
+		return raft.CompactionTriggerViewForTesting{}, raft.ErrCompactionTrigger
+	}
+	return n.election.RearmCompactionTriggerForTesting(ctx, inc, version)
 }

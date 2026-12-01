@@ -394,12 +394,18 @@ func (p *Persistence) write(path, name string, data []byte) error {
 	if err != nil {
 		return err
 	}
-	err = storagefs.WriteAll(f, data)
+	err = p.cut(name + ".before-write")
+	if err == nil {
+		err = storagefs.WriteAll(f, data)
+	}
 	if err == nil {
 		err = p.cut(name + ".written")
 	}
 	if err == nil {
-		err = f.Sync()
+		err = p.cut(name + ".before-sync")
+		if err == nil {
+			err = f.Sync()
+		}
 	}
 	if err == nil {
 		err = p.cut(name + ".synced")
@@ -450,6 +456,9 @@ func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snap
 	}
 	if s.ClusterID != p.cfg.ClusterID() || s.ConfigHash != p.cfg.Hash() {
 		return "", ErrProfile
+	}
+	if err := p.cut("wal.before-prepare"); err != nil {
+		return "", err
 	}
 	log, err := generationWAL(view, s)
 	if err != nil {
@@ -515,6 +524,9 @@ func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snap
 	if err != nil || r.TailBytes != 0 {
 		return fail(errors.Join(ErrGeneration, err))
 	}
+	if err = p.cut("generation.before-sync"); err != nil {
+		return fail(err)
+	}
 	if err = p.ops.syncDir(staging); err != nil {
 		return fail(err)
 	}
@@ -529,6 +541,9 @@ func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snap
 		return fail(err)
 	}
 	if err = p.cut("generation.renamed"); err != nil {
+		return fail(err)
+	}
+	if err = p.cut("generation.before-root-sync"); err != nil {
 		return fail(err)
 	}
 	if err = p.ops.syncDir(p.root); err != nil {
@@ -557,6 +572,9 @@ func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snap
 		return fail(errors.Join(storagefs.ErrUncertain, err))
 	}
 	if err = p.cut("current.renamed"); err != nil {
+		return fail(errors.Join(storagefs.ErrUncertain, err))
+	}
+	if err = p.cut("current.before-directory-sync"); err != nil {
 		return fail(errors.Join(storagefs.ErrUncertain, err))
 	}
 	if err = p.ops.syncDir(p.root); err != nil {

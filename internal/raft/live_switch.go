@@ -23,6 +23,9 @@ type switchResult struct {
 	err        error
 }
 type switchAttempt struct {
+	triggerID  uint64
+	triggerInc string
+
 	ctx                context.Context
 	reply              chan switchResult
 	epoch, index, term uint64
@@ -81,6 +84,9 @@ func (x *Service) SwitchGenerationForTesting(ctx context.Context) (string, error
 	if x.liveSwitch == nil {
 		return "", ErrLiveSwitch
 	}
+	if x.compactionTrigger != nil {
+		return "", ErrCompactionTrigger
+	} // Evaluate is the shared serial admission in this opt-in mode.
 	if err := ctx.Err(); err != nil {
 		return "", err
 	}
@@ -108,9 +114,11 @@ func (x *Service) SwitchGenerationForTesting(ctx context.Context) (string, error
 	}
 }
 func (x *Service) finishSwitch(a *switchAttempt, generation string, err error) {
-	a.reply <- switchResult{generation, err}
+	x.liveSwitch.workers.Wait() // prepared worker must actually terminate before slot/cooldown release
 	x.liveSwitch.active = nil
 	<-x.liveSwitch.slot
+	x.triggerTerminal(a, generation, err)
+	a.reply <- switchResult{generation, err}
 }
 func (x *Service) switchStartChannel() <-chan *switchAttempt {
 	if x.liveSwitch == nil {
@@ -205,6 +213,10 @@ func (x *Service) startSwitch(a *switchAttempt) {
 }
 func (x *Service) publishSwitch(result preparedSwitch) {
 	a := result.attempt
+	if x.liveSwitch.active != a {
+		return
+	}
+	x.liveSwitch.workers.Wait()
 	if result.err != nil {
 		x.finishSwitch(a, "", result.err)
 		return
@@ -238,11 +250,23 @@ func (x *Service) publishSwitch(result preparedSwitch) {
 	// and later persist to the new writer. The SAME live worker/maps keep running.
 	store := x.storage.(snapshotStorage)
 	var generation string
-	err = store.TransitionSnapshot(func(root string, owner *storagefs.Lock, local wal.State) error {
+	publish := func(root string, owner *storagefs.Lock, local wal.State) error {
 		var e error
-		generation, e = snapshot.PublishCaptured(context.Background(), x.cfg, root, owner, local, result.image)
+		generation, e = snapshot.PublishCaptured(context.Background(), x.cfg, root, owner, local, result.image, func(stage string) error { return x.switchCut(context.Background(), "publish."+stage) })
 		return e
-	})
+	}
+	if x.compactionTrigger != nil {
+		observed, ok := x.storage.(interface {
+			TransitionSnapshotForTesting(func(string, *storagefs.Lock, wal.State) error, func(string) error) error
+		})
+		if !ok {
+			err = ErrCompactionTrigger
+		} else {
+			err = observed.TransitionSnapshotForTesting(publish, func(stage string) error { return x.switchCut(context.Background(), "handoff."+stage) })
+		}
+	} else {
+		err = store.TransitionSnapshot(publish)
+	}
 	fatal := func(e error) { _, _ = x.core.fail(e); x.publish(); x.finishSwitch(a, "", e) }
 	if err != nil {
 		x.storageFailed.Store(true)

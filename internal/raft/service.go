@@ -40,6 +40,8 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
+	CompactionTriggerForTesting *CompactionTriggerTesting // explicit private temporary v2 G mode only
+
 	GCReadinessTestRoot string                              // I: read-only, explicit private temporary v2 test roots only
 	LiveSwitchTestHook  func(context.Context, string) error // trusted finite observer, G test roots only
 	LiveSwitchTestRoot  string                              // explicit G; must resolve beneath a private temporary test root.
@@ -109,6 +111,8 @@ func (p *peerState) complete(now uint64, err error) {
 }
 
 type Service struct {
+	compactionTrigger *compactionTriggerRuntime
+
 	gcReadiness     *gcReadinessRuntime
 	liveSwitch      *liveSwitchRuntime
 	snapshots       *snapshotRuntime
@@ -193,6 +197,17 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			return nil, ErrLiveSwitch
 		}
 	}
+	if opt.CompactionTriggerForTesting != nil {
+		if opt.LiveSwitchTestRoot == "" || !opt.SnapshotRecovery || !opt.Sessions || opt.InstallSnapshot == nil {
+			return nil, ErrCompactionTrigger
+		}
+		if _, ok := s.(compactionStorage); !ok {
+			return nil, ErrCompactionTrigger
+		}
+		if _, e := triggerSettings(*opt.CompactionTriggerForTesting); e != nil {
+			return nil, e
+		}
+	}
 	if opt.GCReadinessTestRoot != "" {
 		owned, ok := s.(interface{ Directory() string })
 		if !ok || opt.LiveSwitchTestRoot == "" || opt.InstallSnapshot == nil || !temporarySwitchRoot(opt.GCReadinessTestRoot, c.DataDir(), owned.Directory()) {
@@ -244,6 +259,10 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 	}
 	if opt.GCReadinessTestRoot != "" {
 		x.gcReadiness = &gcReadinessRuntime{root: opt.GCReadinessTestRoot, requests: make(chan gcReadinessRequest, 1), slot: make(chan struct{}, 1)}
+	}
+	if opt.CompactionTriggerForTesting != nil {
+		settings, _ := triggerSettings(*opt.CompactionTriggerForTesting)
+		x.compactionTrigger = &compactionTriggerRuntime{opt: settings, requests: make(chan triggerRequest, 1), slot: make(chan struct{}, 1)}
 	}
 	x.reads = opt.Reads
 	x.applyCapacity = opt.ApplyCapacity
@@ -455,6 +474,7 @@ func (x *Service) effects(e Effects, err error) (Effects, error) {
 	return e, nil
 }
 func (x *Service) run() {
+	x.triggerBoot()
 	defer func() {
 		if x.snapshots != nil {
 			x.snapshots.incoming.Reset()
@@ -464,6 +484,10 @@ func (x *Service) run() {
 		x.closed = true
 		x.mu.Unlock()
 		x.cancel()
+		if t := x.compactionTrigger; t != nil && t.machine != nil {
+			t.machine.stop("Stopping")
+			x.triggerSyncTimer()
+		}
 		x.finishSwitchLifecycle()
 		x.clock.Stop()
 		for _, p := range x.peers {
@@ -479,12 +503,24 @@ func (x *Service) run() {
 		close(x.done)
 	}()
 	for {
-		if x.ctx.Err() != nil {
+		if x.ctx.Err() != nil || x.core.state.Failure != nil {
 			return
 		}
 		select {
 		case <-x.ctx.Done():
 			return
+		case request := <-x.triggerRequestChannel():
+			x.triggerHandle(request)
+			continue
+		case <-x.triggerWakeChannel():
+			t := x.compactionTrigger
+			w := t.armed
+			// A fired timer has no future event. Invalidate the handle before syncing.
+			t.timer = nil
+			if t.machine.wakeup(w, t.clock.Now(), x.triggerSample()) {
+				x.triggerStart()
+			}
+			x.triggerSyncTimer()
 		case request := <-x.gcReadinessChannel():
 			if request.ctx.Err() == nil {
 				request.reply <- x.gcOwnerObservation()
@@ -582,6 +618,7 @@ func (x *Service) run() {
 			}
 		}
 		_ = x.scheduleApply()
+		x.triggerObserve()
 		x.publish()
 		if x.core.Status().Failure != nil {
 			return
