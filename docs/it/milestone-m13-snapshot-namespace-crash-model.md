@@ -2,6 +2,8 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-snapshot-namespace-crash-model.md) · [Evidenze L.3](milestone-m13-compaction-trigger-implementation.md)
 
+**Ratifica M.2 — 1 dicembre 2026: ACCEPTED.** Il responsabile approva individualmente M-NS-01, M-NS-02, M-NS-03 e MNS-COMMON-v1/MNS-A-v1/MNS-B-v1 esattamente nella revisione M.1a verificata. Le diciture PROPOSED/PENDING APPROVAL seguenti restano storiche. Gate 1 sul codice: **MODEL CONTRACT VERIFIED**; relazioni byte/namespace, primitive composte, dipendenze e oracle sono implementabili come estensione versionata di internal/faultsim, senza nuovi formati nodo. Gate 2 autorizzato nel solo simulatore di test. Approvazione design distinta dagli esiti implementativi; nessuna garanzia hardware o modifica H.1/J/L.3/ADR ACCEPTED. [Relazione M.2 e limiti delle verifiche](milestone-m13-snapshot-namespace-model-implementation.md).
+
 **Aggiornamento M.1a — 1 dicembre 2026: MODEL PROPOSAL READY FOR HUMAN APPROVAL.** Le tre decisioni restano **PROPOSED / PENDING APPROVAL**. La revisione M.1a in fondo chiude le lacune della proposta M-NS-02/M-NS-03 e dell'oracolo; prevale sulle precedenti descrizioni incomplete di quelle proposte, senza cambiare ADR ACCEPTED o M-NS-01. Gate 1 della Fase M resta **MODEL SPECIFICATION APPROVAL REQUIRED** in attesa di approvazione umana; Gate 2 **NOT STARTED**. Il resoconto M seguente è storico.
 
 1 dicembre 2026. **MODEL SPECIFICATION APPROVAL REQUIRED.** Gate 1 non superato; **Gate 2 NOT STARTED**. Nessun modello implementato o nuova prova di crash eseguita. M13 resta **PARTIALLY COMPLETED**. Le regole candidate sotto sono **PROPOSED**, non modificano decisioni ACCEPTED e non descrivono il comportamento dimostrato di APFS.

@@ -669,8 +669,8 @@ func (r *runner) record(kind, node, detail string) {
 	t := Trace{r.now, uint64(len(r.m.Trace) + 1), kind, node, detail, digest([]any{states, queue, r.blocked, r.m.History})}
 	if r.replay != nil {
 		i := len(r.m.Trace)
-		if i >= len(r.replay.Trace) || t != r.replay.Trace[i] {
-			r.failure = fmt.Errorf("%w at event %d", ErrDivergence, i+1)
+		if err := compareTrace(r.replay.Trace, i, t); err != nil {
+			r.failure = err
 			return
 		}
 	}
