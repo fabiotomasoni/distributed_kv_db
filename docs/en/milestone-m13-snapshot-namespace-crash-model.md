@@ -2,6 +2,8 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-snapshot-namespace-crash-model.md) · [L.3 evidence](milestone-m13-compaction-trigger-implementation.md)
 
+**M.1a update — 1 December 2026: MODEL PROPOSAL READY FOR HUMAN APPROVAL.** All three decisions remain **PROPOSED / PENDING APPROVAL**. The M.1a revision below closes the M-NS-02/M-NS-03 and oracle proposal gaps; it supersedes their earlier incomplete descriptions without changing ACCEPTED ADRs or M-NS-01. Phase M Gate 1 remains **MODEL SPECIFICATION APPROVAL REQUIRED** pending human approval; Gate 2 **NOT STARTED**. The following M report is historical.
+
 1 December 2026. **MODEL SPECIFICATION APPROVAL REQUIRED.** Gate 1 has not passed; **Gate 2 NOT STARTED**. No model implemented or new crash test executed. M13 remains **PARTIALLY COMPLETED**. Candidate rules below are **PROPOSED**, do not amend ACCEPTED decisions and do not describe demonstrated APFS behavior.
 
 ## Baseline, assignment and original requirements
@@ -154,3 +156,183 @@ Properties verified now: documentary correspondence and examined code order; no 
 Before Gate 2: explicit selection on all three rows, recorded model scope/assumptions and review of any admitted authoritative failures; partial approval does not pass the entire gate. Then implementation with negative/replay tests, actual-recovery agreement and the assignment's regression/race checks; only afterward reassess T-016. M13-cycle measurements and operational lifecycle acceptance also remain. No runtime GC or CLI added as an artificial requirement.
 
 Phase changes: only the two new IT/EN reports with an embedded candidate amendment; ADRs, M01–L.3 code/tests, fixtures, dependencies, roadmap, criteria and startup remain byte-identical to baseline. Final Git HEAD `cea50ad`, working tree containing the two new documents, no commit. Additional budget **€0**; offline static work on the already-owned Mac, no paid API/cloud/download, Docker/VM/GPU, written dataset, SSD stress or leftover process. **Stopped at Gate 1 as required; M14 not started.**
+
+## M.1a revision — Complete specification for approval, 1 December 2026
+
+### Authority, baseline and revision boundaries
+
+Verified clean baseline `0e77abe`, preceded by `cea50ad`, `f6e2b05`, `abd3dcf`, `7f1a1d6`. M.1 is the conversational register: technical APPROVE for 01 and REVISE for 02/03, not owner approval. Reexamined the full IT/EN M, fault, testing and roadmap texts, ADR-005/010 with amendments, C-02/C-03, T-016/AC-016, actual adapter and publication/CURRENT/recovery/GC H.1/J/K/M12 paths. Initial-section references remain applicable; no ACCEPTED contract is changed.
+
+This appendix is the **PROPOSED revision** of M-NS-02 and M-NS-03 and oracle composition, not ratification. M-NS-01, including `n<=length<=m`, `w[0:n]`, written-byte/zero alternatives and new-file/append-only limits, remains byte-identical in the original text above. Only identity/reachability and the fact that successful barriers survive failed Close/validation are clarified here. No in-place overwrite, new primitive or physical guarantee.
+
+Local proposal versions: **MNS-COMMON-v1**, **MNS-A-v1** (conditional crash atomicity), **MNS-B-v1** (sensitivity). These are not versions of existing node formats or M12 manifests. After approval, the M12 extension must record them explicitly without changing v1 events.
+
+### Common state and image construction — MNS-COMMON-v1
+
+Each scenario has a finite domain: one already-initialized private v2 root; at most three generation identities, including the constructed one; one publication and one GC candidate in serial phases; literal control/candidate names; few records and finite bytes. Primitives may fail or be interrupted. Capture may be followed by actual append/commit/term/vote updates before the final fence; no writer or publisher runs concurrently with authorized cleanup. Objects/operations outside the trace are not invented.
+
+For each inode `i`: immutable type, declared private attributes, visible bytes/length, M-NS-01 synchronized prefix; for each directory `d`: visible name-to-inode-or-`-` map `V_d`, latest guaranteed namespace checkpoint `D_d`, ordered list of subsequent changes. File.Sync updates only guaranteed inode content; DirSync updates only the relevant directory's name checkpoint. Validation/Close/adoption are not implicit synchronization. Every actual preflight/recovery File.Sync must be recorded even when its caller is described as a reader: primitives cannot be inferred from function names.
+
+The pool contains only initial inodes or ones allocated by actually-entered create/mkdir. A post-crash reference requires survival of its inode allocation and matching type. This dependency does **not** force survival of the old source name. A synchronized inode may remain orphaned: retained bytes without a recoverable path. A name cannot reference a nonexistent inode or change its bytes through rename.
+
+Referential coherence clarified for sensitivity: directories are acyclic and each directory identity has one parent-inode; the two names in a same-parent rename may alias the same identity in B. Children belong to directory identity, not separate pathname copies: two aliases expose identical children. This makes the earlier “coherent tree” condition structurally explicit for sensitivity images. It authorizes no runtime hardlinks. For regular files, image link count derives from distinct directory entries naming the inode; violation of runtime nlink=1 is checked and may fail recovery, **not** removed from the generator. No directory nlink check absent from the reader is invented. Directory aliases are abstract objects: no claim that APFS produces them or permits creating them in a real test.
+
+Images derive from the latest `D_d` and only subsequent operations on that directory. A known-successful DirSync freezes **the entire visible map** of that directory at that point, absorbing earlier choices on its names. Later operations may change only the names they touch: no return to an older checkpoint or undoing guaranteed effects on unrelated names. Previously synchronized presence may be removed by a later actually-invoked unlink/rename: this is a new mutation rather than loss of the old barrier. No effects from never-invoked syscalls.
+
+Successful create/mkdir makes `s->u` visible. Without subsequent parent DirSync the dentry may survive or disappear; with successful DirSync it is fixed. If create entered but its result is unknown, branch between unallocated and allocated/visible, without executing the following rename before a known-successful create result. Proven failure before entry allocates/creates nothing. No extra DirSync is inserted into the real trace to simplify proof.
+
+**ProcessCrash** retains visible namespace and completed-operation bytes even without Sync. An in-progress write permits none/prefix/all; an in-progress rename branches before/after the logically atomic operation, never B fragments. **SystemCrashModel** applies M-NS-01 and the A/B relation below to unguaranteed changes. No content choice imposes global all/synced on other files. Arbitrary bit flips, type-changing inodes, symlink/mount/traversal and foreign-actor mutations are outside this cooperative model, not images discarded because recovery fails; previous security negatives remain separate.
+
+### Revised M-NS-02 — Complete name–inode relation
+
+Notation for one same-parent rename: `s` source, `t` destination, `u` source inode, `v` old destination inode or `-`. Visible before invocation: `(s,t)=(u,v)`. `u!=v` when v exists. For generations: `s=gen-N.tmp`, `t=gen-N`, `v=-`. For selection: `s=CURRENT.tmp`, `t=CURRENT`, `v` is the old manifest. The generation reference inside CURRENT bytes is a logical edge separate from the CURRENT dentry to its inode.
+
+Let `q` be source-dentry survival before rename: `q=1` if fixed in `D_d`; otherwise `q` may be 0 or 1 for the preceding create. It is not inferred merely from rename invocation. Inode u must still have been allocated; when chosen as destination its allocation survives even if the create's dentry does not.
+
+**MNS-A-v1.** If rename never entered, no rename effect. If it entered without a subsequent known-successful DirSync, choose `r=0` or `r=1`: r=0 yields `(q?u:-,v)`, r=1 yields `(-,u)`. The two-name transformation is indivisible **as an abstract assumption**. This also applies to an interrupted invocation or uncertain result; no kernel branch is presumed. After successful return ordinary visible namespace is always `(-,u)`, but SystemCrash survival remains optional until the barrier.
+
+**MNS-B-v1.** If rename never entered, none of its effects. If entered without a subsequent known-successful DirSync, choose three independent survival effects `a,b,c`: source removal a; old-destination removal b (b=0 when v is absent); installation of u at destination c. The relation is:
+
+```text
+src = u if q=1 and a=0 else -
+dst = u if c=1 else (- if b=1 else v)
+```
+
+c=1 replaces any v binding regardless; it does not write u's bytes. The c=1 branch requires surviving u allocation, not q=1. These choices are abstract survival effects, **not three new syscalls or visible runtime intermediates**. Ordinary rename remains atomically before/after. B is a declared sensitivity envelope, not a claim that every state is reachable on APFS.
+
+| Previous destination | Post-crash A pairs before barrier | Post-crash B pairs before barrier |
+|---|---|---|
+| `v=-`, q not guaranteed | `(u,-)`, `(-,-)`, `(-,u)` | `(u,-)`, `(-,-)`, `(-,u)`, `(u,u)` |
+| `v=-`, guaranteed q=1 | `(u,-)`, `(-,u)` | The same four B pairs: source removal may survive without installation |
+| `v` present, q not guaranteed | `(u,v)`, `(-,v)`, `(-,u)` | `(u,v)`, `(-,v)`, `(u,-)`, `(-,-)`, `(u,u)`, `(-,u)` |
+| `v` present, guaranteed q=1 | `(u,v)`, `(-,u)` | The same six B pairs |
+| Known-successful parent DirSync after successful rename return | Only `(-,u)` | Only `(-,u)` |
+
+When q=0 in a branch, no pair in that branch can have src=u. Tables show branch unions; the trace retains q/a/b/c/r and dependencies rather than only the final pair. `(u,u)` aliases one inode rather than two independently varying contents; retaining it avoids silently assuming that only name loss, never duplication, can survive without crash atomicity.
+
+Exactly excluded: pairs outside the tables for the chosen branch; src referring to an inode other than u; dst outside v/u/-; extra names; references to unallocated inodes, wrong type, cycle or different parent; rename-caused byte mutation; any regression beyond the latest checkpoint not justified by a subsequent actually-invoked operation. Reasons are the chosen relation, name/inode domain and common dependencies, **never** favorable oracle outcomes. Coherent table combinations causing rejection remain admitted.
+
+A proven uninvoked rename uses r=a=b=c=0. Entered but unfinished rename, or uncertain return, uses the entire relevant relation; no later barrier is invented. A compound error after known-successful rename does not undo its visible effect or itself make it durable. After known-successful DirSync, failed Close/validation retains guaranteed `(-,u)`. Unknown Sync outcome branches as specified in M-NS-03 while retaining previous checkpoints.
+
+### Create/rename/Sync matrix: bindings and dependencies
+
+`O` is old CURRENT referencing the previous authoritative generation; `T->v` its binding; `x/y` generation u's two files. All unnamed maps remain unchanged. Every row requires before/after cuts rather than only compound-operation return.
+
+| # / operation | Previous durable / visible namespace and preconditions | Completed syscall / barrier | Uncertain effects | Admitted post-SystemCrash bindings | Exclusions and reason |
+|---|---|---|---|---|---|
+| 1 mkdir staging | D: s/t absent; V same; fresh N, owned root | Successful create; parent not Sync | Dentry s | s=u or absent; t absent; T->v unchanged | t=u before an uninvoked rename excluded |
+| 2 nondurable source create | D: s absent; V: s=u; u actually allocated | No parent Sync | q=0/1 | Dentry retention/loss independent of u bytes | Visible u does not force q=1 |
+| 3 staging Sync | Root D: s still unguaranteed; V s=u with x/y; files already Sync | Successful directory u DirSync | Only root dentry s | If u reachable, x/y guaranteed; s may be absent | DirSync u does not synchronize u's root name or unsynchronized content |
+| 4 staging→final rename | Root D s/t absent; V s=u,t=-; complete u | Entered/successful rename; root not Sync | r or q/a/c | Table relations with v=- | No unknown inode or rewritten bytes |
+| 5 crash before root Sync | After success V s=-,t=u; earlier root D | Root Sync not yet entered | Same alternatives as row4 | A three pairs for uncertain q; B four; old T->v | Do not presume durable s merely because rename entered |
+| 6 root Sync after generation rename | V s=-,t=u and T->v; files and u Sync | Known-successful root DirSync | None on these names until a new mutation | s=-,t=u; guaranteed x/y | Lost final name excluded by barrier, not N |
+| 7 create CURRENT.tmp | Root D: tmp absent,T->v,t=u; V same | Successful create; parent not Sync | tmp dentry and unsynchronized bytes | tmp=z or absent; T->v,t=u unchanged | Creating tmp does not change CURRENT |
+| 8 CURRENT.tmp File.Sync | V tmp=z with new bytes; root D tmp absent | Successful z File.Sync, separate Close | Only tmp name, not z bytes | If present, z has synchronized bytes; T->v remains | File.Sync does not force tmp into root |
+| 9 tmp→CURRENT rename | D: tmp absent,T->v; V tmp=z,T->v; new G ready | Rename entered; root not Sync | q/r or q/a/b/c | A/B with u=z and v old manifest | New CURRENT cannot reference G never built/synchronized in trace |
+| 10 crash before CURRENT-parent Sync | After success V tmp=-,T=z; D T->v | No new successful root Sync | Same as row9 | A T=v/z; B T=v/z/absent, with exact pairs above | CURRENT.tmp never alternative selector; B aliases not discarded |
+| 11 CURRENT-parent Sync | V tmp=-,T=z; D new G already ready | Known-successful root DirSync | None on published binding | tmp=-,T=z, complete G | Old T or absent T excluded by barrier |
+| 12 interrupted rename | Visible before (u,v), entry recorded; no known return | No subsequent parent Sync | A r; B a/b/c; create q | Entire relevant relation; ordinary pre/post visibility separate | No entry means no rename effect |
+| 13 uncertain-result rename | Same preconditions; stop without new work | No extra barrier attributed | Same as row12 | Same pairs; retained bytes/earlier checkpoints | Error forces neither total loss nor durable completion |
+| 14 error after successful barrier | V/D include published rename | Successful fsync then failed Close/validation | Negative operational outcome, not synchronized binding | Guaranteed map remains, writer may not be adopted | RAM adoption is not a condition for rename survival |
+
+### Revised M-NS-03 — Primitives, observations and compound result
+
+Every compound operation separately records Sync entry, Sync return (success/failure/unknown), Close entry, Close return, any readonly validation and aggregate result. Missing entry produces no corresponding primitive. Close of already-open resources may run for release after error: this does not authorize further unlink/publication. No invented Flush event: WriteAll writes directly to files; any actual Sync is its own event.
+
+Known-successful Sync updates n=m or D_d=V_d even if later Close/validation fails. Known-failed Sync **adds no guarantee**: pending effects retain survival choices compatible with earlier barriers, including complete survival; it is not declared certainly completed. For an unknown Sync outcome replay retains completed/not-completed branches: the former applies that primitive's checkpoint only as a conditional branch fact, not caller-held proof; the latter retains pending alternatives. Neither is forced by aggregate error alone. While the kernel still operates, no later event treats the resource as released.
+
+This distinction matches the code: syncDirectoryFile combines syscall.Fsync and Close through errors.Join; Persistence.write combines File.Sync, any later hook and Close; GC combines root fsync and Close. Wrapper errors cannot rewrite primitive history. These sources and their fail-closed behavior are unchanged.
+
+| Case | Sync / Close / validation | Model guarantees | Compound result and continuation |
+|---|---|---|---|
+| A | Sync success, Close success, validation absent/success | New checkpoint guaranteed | Compound success; proceed only if all other preconditions hold |
+| B | Sync success, Close failure/unknown | Successful checkpoint retained | Failure/unknown, required stop/quarantine; not Sync failure |
+| C | Sync failure; Close may run for release | No new guaranteed checkpoint; pending effects may survive | Failure; successful Close neither heals Sync nor authorizes new unlink |
+| D | Sync entered, outcome unknown | Union of completed/not-completed branches and dependencies | Unknown, stop/join; no ack or blind retry |
+| E | Proven error before Sync entry | No effect attributed to that Sync; earlier syscalls' pending effects remain variable | Failure; no invented Sync; Close only if resource already open |
+| F | Unlink success, error before Sync entry | Visible removal, both SystemCrash presence/absence admitted | Failure; no second unlink |
+| G | DirSync success then error | Synchronized absences remain guaranteed | Failure; no rollback or complete success |
+| H | Sync and Close success, validation failure | Checkpoint retained; Sync alone does not declare valid data/identity | Failure; refusal, no new publication/deletion |
+
+The same distinction between known-successful primitive and subsequent error applies to rename/WriteAll. Compound result is success only if all required primitives/validations are known successful; failure for a known error, unknown for a missing necessary outcome. It may contain a known error **and** uncertain effects: the uncertainty field is not erased by failure classification. First error retained, completed/durable operations recorded separately. Durable publication precedes Store adoption/old Close/core; failures there do not change CURRENT but prevent operational success.
+
+### Cleanup: complete G/root composition
+
+H.1/J preconditions unchanged: valid selected A, qualified archive B and complete dependencies, one covered/unprotected candidate G, checked identities, no incompatible pin/writer/publication, retirement under exclusion. K additionally requires three stopped/joined nodes, three existing LOCKs and one target root. Protected set, CURRENT, IDENTITY and LOCK untouched. G starts complete and synchronized. Notation `W=wal`, `S=snapshot`, `G` directory binding in root.
+
+| Reached step | Visible namespace | Guaranteed namespace | Admitted SystemCrash images / error |
+|---|---|---|---|
+| Verified candidate, plan, revalidation, retirement | G with W,S | G with W,S; protected A/B | No namespace effect; tickets/pins volatile only |
+| Successful W unlink before G Sync | G with S | Baseline still G with W,S | W present or absent, S present; error stops here |
+| Known-successful first G Sync | G with S | G with S, absent W | W cannot reappear even if later Close/check fails |
+| Successful S unlink before second G Sync | Empty G | W absent; S still in checkpoint | S present or absent, W always absent |
+| Known-successful second G Sync | Empty G | Empty G, absent W/S | Both absent; no reconstruction of valid generation G |
+| Successful G rmdir before root Sync | G absent | Root G binding still in previous checkpoint; guaranteed empty contents | G absent or same-identity empty G; never resurrected children |
+| Known-successful root Sync | G absent | Guaranteed absent G | G cannot reappear after failed Close/validation |
+| Uncertain unlink/rmdir outcome | Before or after the single entered operation | Every earlier checkpoint retained | That step's before/after union; never uninvoked later steps |
+| Failed/unknown Sync | V of reached step | Failure adds no guarantee; explicit branches for unknown | Only relevant-row alternatives compatible with checkpoints; stop |
+
+W present with S absent is excluded: second unlink cannot be invoked before successful first G Sync. The unlink series is not a transaction. Removing G's root dentry does not retroactively destroy child checkpoints: if G reappears because an unsynchronized rmdir is lost, it is empty. After crash old handles/tickets invalid, residue retained, no automatic resume. Quarantine is volatile state/supervisor behavior; no new durable marker or universal host restart fence claim.
+
+### T-016 oracle: P1, P2 and acceptance without fallback
+
+For image I, **P1(I)** is true if at least one snapshot/WAL pair in a recognized reachable generation directory (final or complete staging, reported separately), with identity/profile dependencies, passes codecs/Replay and reconstruction at its own checkpoint. It need not be selected by CURRENT and does not prove coverage of latest successes. Unreachable orphan inodes do not suffice; incomplete pairs or full invalid CRC fail. This diagnoses existence, never authorizes startup or independently proves AC-016 passed.
+
+**P2(I)** is true only if actual CURRENT is readable/valid under real checks, selects the exact valid pair and authorized combined recovery reconstructs required committed state without losing guaranteed successes, hard state or M11 results. V2 identity/configuration, hash/base/termS, legal ordered WAL, suffix and all invariants below must pass. No other manifest is synthesized for P2. CURRENT.tmp, archive B, staging and highest ordinal are not fallbacks. P2 implies P1 by definition.
+
+The external reference retains acknowledged successes, legally established commit facts and known local barriers independently of crash choices. Expected state is evaluated at the legal recovered commit checkpoint, including any unknown operations legitimately covered, without applying C+1..N or requiring equality with pre-crash LastApplied alone. Fresh recovery has A=L=C before return; snapshot <=S is not reapplied. Guaranteed final term/vote do not regress; every client/sequence/fingerprint/kind/original CAS result/index, KV/presence/logical bytes and required raw suffix are compared. No quorum inferred from one node's files. Actual inventory/quota/permission/nlink/tail policies remain conditions, never weakened for generator aliases/fragments.
+
+| Result | Mandatory classification |
+|---|---|
+| P1=true, P2=true, invariants verified | Positive evidence for that image/profile; does not alone close T-016 |
+| P1=true, P2=false | Positive existence, authoritative recovery/durability **not passed**; correct rejection is fail-closed only |
+| P1=false, P2=false | No recoverable generation in image: literal AC-016 property unsatisfied for profile/case |
+| P1=false, P2=true | Oracle contradiction: test/adapter error, never a legitimate result |
+| Unfinished calculation/exhausted budget/unverified agreement | INCONCLUSIVE, not PASS; preserve reason/image, no undefined semantics |
+
+AC-016 is not weakened. Both profiles report the same predicates: relabeling never turns a counterexample into PASS. **Profile A:** an admitted image with false P1/P2 or violated invariant is a property counterexample under A assumptions and blocks corresponding acceptance. PASS is limited to recorded coverage/assumptions, never physical APFS. **Profile B:** counterexamples due to extra B bindings expose dependency on unproved crash atomicity; exploratory regarding hardware, but remain negative P1/P2 in the report, not positive T-016 evidence. A violation also admitted in A or violating common invariants is not downgraded to mere sensitivity.
+
+Also distinguish: generator producing an image outside relation/checkpoint → model-contract failure; oracle accepting fallback/speculation/CAS loss → oracle failure; negative test correctly detecting a violation → positive oracle test **but negative image property**. The known expected B case “missing CURRENT with valid previous generation” has P1=true/P2=false: it exposes the conditional guarantee's limit, not a demonstrated APFS fault. No future T-016 closure follows from ignoring these outcomes or summing only negative-test PASS results. Integral acceptance remains a separate review against original requirements, scope and results; no new supported physical fault is selected here.
+
+The oracle does not use r/a/b/c/q to decide validity or expected data: it reads only the image, actual recovery checks and external history. Reuse ValidateManifest/DecodeSnapshot/wal.Replay/RecoverCommitted. A read adapter must strictly preserve identity, permission, nlink, pathname enumeration and accounting semantics; walk namespace by names without silently deduplicating aliases to fit quota. Compare with actual OpenSnapshotSessions on private temporary copies for every materializable image, recording only permitted tail repair on the copy. For nonmaterializable abstract directory aliases, use the same semantics through an adapter checked against materializable cases, declaring missing real-layout evidence: no forbidden Mac construction or fabricated hardware result. Unverified agreement remains missing evidence, not exclusion from the domain.
+
+### Future test matrix and coverage — PLANNED / NOT RUN
+
+Each case records profile/version, baseline, ordered primitive entry/outcome trace, before/after cut, checkpoints, survival choices, name–inode map, observed CURRENT, P1/P2, expected/recovered state and first divergence. Replay makes no new choices. Cutpoints, considered/admitted/excluded combinations with reasons, distinct images and explored byte variants have separate counters. Aliases and compound errors are not implicit reductions.
+
+| Local case (not a new T ID) | Future procedure / required oracle |
+|---|---|
+| Data relation | M-NS-01: n/m, zero/full/prefixes/holes, retained full invalid CRC; absent name with synchronized inode |
+| Create/rename A/B | Every table pair for guaranteed/nonguaranteed q and present/absent v; unentered/interrupted/uncertain operations |
+| Namespace composition | All 14 create/rename/Sync rows; images derived from create, not isolated rename choice |
+| Compound primitives | Sync/Close/validation A–H; fsync success + Close failure retains checkpoint |
+| Cleanup | Every matrix row, before/after six actions; identical A/B/protected set; tickets/restart/stop/quarantine |
+| Missing CURRENT | P1=true/P2=false with valid previous generation, no B selection |
+| CURRENT→incomplete generation | P2=false, P1 counted independently from other valid pairs |
+| Necessary WAL removed | Rejection and negative property; no repair/fallback concealing damage |
+| Old hard state after new barrier | Missing guaranteed term/vote detected as counterexample |
+| Rename promoted without Sync | Detect missing generator alternatives, not merely permissive decoder |
+| Synchronized absence resurrected | Reject image outside relation; no PASS from generator error |
+| File.Sync confused with DirSync | Negative: name may be lost despite guaranteed bytes |
+| DirSync confused with File.Sync | Negative: unguaranteed content despite guaranteed name |
+| Close failure confused with Sync failure | Negative on acquired checkpoint, compound outcome still failed |
+| Speculative application | Detect extra KV/session beyond C; presence does not confer commit |
+| Lost CAS result | Different client/sequence/fingerprint/kind/result/index even with equal KV |
+| Automatic B fallback | Detect forbidden selection with invalid CURRENT; do not replace P2 with P1 |
+| Replay/bounds/agreement | First divergence, identical results/choices, inconclusive budget, actual reader on copies, declared abstract aliases |
+
+Finite domain does not mean cheap enumeration: M-NS-01 byte-choice product may be enormous. Reductions require justified oracle equivalence and retention of every relevant failure class; otherwise record unexplored states and partial coverage. No exhaustive claim when budget/unproved reductions leave cases. Existing M12 time/event/evidence limits retained, explicit timeouts and small data; no benchmark or SSD workload required. Prior process/file experiments remain distinct from the abstract model, all distinct from actual OS/power-loss crashes.
+
+### Updated register and final M.1a status
+
+| Decision | Revised rule / retained alternatives | Dependencies and risk | Technical judgment / status |
+|---|---|---|---|
+| M-NS-01 | Original data relation retained, not global all/synced; barriers and names separate | Explicit 02/03 composition; combinatorial cost, no hardware guarantee | APPROVE as abstract proposal; PROPOSED / PENDING APPROVAL |
+| M-NS-02 | MNS-A-v1/MNS-B-v1; finite relations/table, explicit create/in-flight/unknown/aliases/checkpoints | 01 for data/inodes, 03 for primitives; B hypothetical envelope, not certified APFS image set | Technically APPROVE revised proposal; PROPOSED / PENDING APPROVAL |
+| M-NS-03 | Separate Sync/Close/validation/aggregate result; causal cleanup without undoing successful barriers | 01/02 and H.1/J; operational failure may coexist with durable effects and blocks progress | Technically APPROVE revised proposal; PROPOSED / PENDING APPROVAL |
+
+Every combination in the domain is admitted by the relations or excluded with stated reasons; external assumptions (arbitrary filesystems, unmodeled operations, foreign corruption) are explicitly out of scope, not hidden gaps. **No UNSPECIFIED case remains within the selected scope.** The three M.1 gaps are closed in the **proposal**: name–inode sensitivity, compound primitives and distinction between model tests and P1/P2 properties. No new fallback decision or AC-016 amendment is required. Explicit approval of all three decisions and profiles remains necessary; no technical judgment is human ratification.
+
+**MODEL PROPOSAL READY FOR HUMAN APPROVAL.** M Gate 1: MODEL SPECIFICATION APPROVAL REQUIRED (pending approval, not incomplete specification); Gate 2 NOT STARTED; M13 PARTIALLY COMPLETED. C-01 existing conformity confirmed; C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/T-016/T-026 OPEN/PARTIAL; T-016 not passed, abstract remainder unimplemented. M14 not started, no runtime GC or L.3 changes.
+
+M.1a checks are documentary only: reading/semantic review, IT/EN local links/anchors/tables/fences/IDs/versions/technical literals, diff/scope and preservation of M-NS-01 text. No model code, enumeration, crash or other Go tests, build/vet/race, cluster, benchmark, unlink or intensive activity executed. All matrices PLANNED / NOT RUN. Only these two documents changed; README, ADRs, roadmap, criteria, code, fixtures and dependencies unchanged. HEAD remains `0e77abe`, no commit/reset/clean. Additional budget **€0**, offline, no paid service or leftover process. Stopped after documentation/register, without Gate 2.
