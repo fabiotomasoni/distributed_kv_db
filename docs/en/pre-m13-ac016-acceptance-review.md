@@ -2,6 +2,8 @@
 
 [Index](README.md) · [Italiano](../it/pre-m13-ac016-acceptance-review.md) · [M.3 triage](milestone-m13-crash-model-counterexample-triage.md) · [M.2 model](milestone-m13-snapshot-namespace-model-implementation.md)
 
+**M.5 ratification — 1 December 2026: ACCEPTED.** Explicit owner approval: **AC16-01** accepts Counting (C with qualified finals only for the literal clause); **AC16-02** accepts Separation (distinct P1-material, P1-final, P2-authoritative and safety); **AC16-03** accepts Outcomes and profiles (PASS/FAIL/INCONCLUSIVE by property/domain, no fail-closed or physical promotion). Original AC-016 text check passed: no express staging-counting obligation; official text and other contracts unchanged. Diagnostic clarification/reporting only, no persistent protocol change or T-016/M13 closure. Alternatives and rationale below retained as proposal history; subsequent PROPOSED/PENDING APPROVAL wording is historical. [M.5 report](milestone-m13-ac016-acceptance-reporting.md).
+
 1 December 2026. **AC-016 ACCEPTANCE PROPOSAL READY FOR HUMAN APPROVAL.** All additional acceptance rules below are **PROPOSED / PENDING APPROVAL**, not ACCEPTED. Official AC-016/T-016 text, M-NS decisions, model, oracles and recovery remain unchanged. M13 remains **PARTIALLY COMPLETED**.
 
 ## Baseline and authority of sources
