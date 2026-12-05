@@ -778,10 +778,7 @@ func TestNamespacePublicationCoverage(t *testing.T) {
 						materialized++
 					}
 				}
-				if _, e := ReplayNamespace(nsContext(t), m); e != nil {
-					return e
-				}
-				return nil
+				return nsClosureReport(t, m, "publication")
 			})
 			if e != nil {
 				t.Fatal(e)
@@ -919,8 +916,7 @@ func TestNamespaceCleanupCoverageAndRestart(t *testing.T) {
 					nsMaterialize(t, s, m)
 					materialized++
 				}
-				_, e := ReplayNamespace(nsContext(t), m)
-				return e
+				return nsClosureReport(t, m, "cleanup")
 			})
 			if e != nil {
 				t.Fatal(e)
