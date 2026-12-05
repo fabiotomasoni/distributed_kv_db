@@ -337,6 +337,7 @@ func integratedSameLogical(t *testing.T, a, b storageformat.Snapshot) {
 }
 
 func TestM13IntegratedControlledCycle(t *testing.T) {
+	finishResources := closureResources(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 25*time.Second)
 	defer cancel()
 	const seed = 73
@@ -737,4 +738,5 @@ func TestM13IntegratedControlledCycle(t *testing.T) {
 		t.Fatal(e)
 	}
 	t.Log("INTEGRATED_EVIDENCE " + string(raw))
+	finishResources()
 }
