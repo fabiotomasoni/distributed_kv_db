@@ -61,7 +61,7 @@ type runner struct {
 }
 
 func index(id string) int                                   { return int(id[1] - '1') }
-func Run(ctx context.Context, s Scenario) (Manifest, error) { return execute(ctx, s, nil) }
+func Run(ctx context.Context, s Scenario) (Manifest, error) { return execute(ctx, s, nil, nil) }
 func Replay(ctx context.Context, m Manifest) (Manifest, error) {
 	raw, e := json.Marshal(m)
 	if e != nil {
@@ -71,9 +71,9 @@ func Replay(ctx context.Context, m Manifest) (Manifest, error) {
 	if e != nil {
 		return Manifest{}, e
 	}
-	return execute(ctx, checked.Scenario, &checked)
+	return execute(ctx, checked.Scenario, &checked, nil)
 }
-func execute(ctx context.Context, s Scenario, replay *Manifest) (out Manifest, err error) {
+func execute(ctx context.Context, s Scenario, replay *Manifest, observe Observer) (out Manifest, err error) {
 	if ctx == nil || validate(s) != nil {
 		return out, ErrInput
 	}
@@ -119,6 +119,11 @@ func execute(ctx context.Context, s Scenario, replay *Manifest) (out Manifest, e
 			return r.m, e
 		}
 	}
+	if observe != nil {
+		if e := r.observe(observe, 0); e != nil {
+			return r.m, e
+		}
+	}
 	for i := range s.Events {
 		a := s.Events[i]
 		r.add(event{at: a.At, kind: "action", node: a.Node, action: &a})
@@ -128,6 +133,7 @@ func execute(ctx context.Context, s Scenario, replay *Manifest) (out Manifest, e
 			r.add(event{at: at, kind: "tick", node: fmt.Sprint("n", i+1)})
 		}
 	}
+	observationEvent := uint64(0)
 	for len(r.queue) > 0 && r.failure == nil {
 		if e := ctx.Err(); e != nil {
 			r.failure = e
@@ -147,6 +153,14 @@ func execute(ctx context.Context, s Scenario, replay *Manifest) (out Manifest, e
 		e := r.step(ev)
 		if e != nil {
 			r.failure = e
+		}
+		if observe != nil {
+			observationEvent++
+			// Collect before the legacy oracle: independent diagnostics must
+			// retain the offending state even when that oracle rejects it.
+			if err := r.observe(observe, observationEvent); err != nil && r.failure == nil {
+				r.failure = err
+			}
 		}
 		if r.failure == nil {
 			r.failure = r.invariants()

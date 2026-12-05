@@ -2,13 +2,13 @@
 
 [Index](README.md) · [Italiano](../it/implementation-roadmap.md)
 
-**Updated: 5 December 2026 — M01–M13 completed within documented scopes; M14–M16 not started.**
+**Updated: 5 December 2026 — M01–M13 completed within documented scopes; M14 partially completed; M15–M16 not started.**
 
 ## Capacity and dependencies
 
 Indicative 24-week (~6-month) plan, 6–8 hours/week for one part-time student, providing 144–192 available hours, which is not a validated estimate of required effort; this is an uncertain estimate, not a commitment. Four months requires more hours or cutting optional goals, never removing correctness gates. Recover delays by dropping optimizations first, then extending the calendar. No completion date is guaranteed.
 
-M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14–M16 are **Not started**. Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
+M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14 is **PARTIALLY COMPLETED**: [first checker increment](milestone-m14-initial-increment.md). M15–M16 are **Not started**. Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
 
 | ID / objective | Prerequisites | Weeks | Design, implementation and deliverable | Tests / completion | Risk | Complexity |
 |---|---|---|---|---|---|---|
@@ -25,7 +25,7 @@ M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [repor
 | M11 — CAS and deduplication (**COMPLETED**) | M10 | 15–16 | CAS and persisted sessions; retry matrix. | T-010/T-011/T-012 within the phase subset defined below; evidence saved. | ABA and sessions | High |
 | M12 — Fault injection and observability (**COMPLETED**) | M11 | 17–18 | Scenarios and replay, logs/metrics; reproducible manifest. | T-017/T-020/T-028 within the phase subset defined below; evidence saved. | nondeterminism | High |
 | M13 — Snapshots and compaction (**COMPLETED**) | M12 | 19–20 | Atomic generations and install; snapshot crash fixtures. | T-015/T-016/T-026 within the phase subset defined below; evidence saved. | peak space and lost dedup | High |
-| M14 — Property verification | M13 | 21–22 | Independent checker and safety suite; AC report. | T-021/T-022/T-024/T-030/T-031 within the phase subset defined below; evidence saved. | incomplete checker | High |
+| M14 — Property verification (**PARTIALLY COMPLETED**) | M13 | 21–22 | Independent checker and safety suite; AC report. | T-021/T-022/T-024/T-030/T-031 within the phase subset defined below; evidence saved. | incomplete checker | High |
 | M15 — Bounded measurements | M14 | 23 | Latency/resource baseline; sample and limitations report. | T-025/T-026 within the phase subset defined below; evidence saved. | premature optimization | Medium |
 | M16 — Demo and delivery | M15 | 24 | Experiments, bilingual review and portfolio; evidence package. | T-027/T-032 within the phase subset defined below; evidence saved. | claims beyond evidence | Medium |
 
@@ -161,3 +161,7 @@ The [L gap matrix](milestone-m13-completion-gap-matrix.md) reconstructs original
 ## M13 — Final operational closure, 5 December 2026
 
 **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Report/commands/evidence](milestone-m13-operational-closure.md): managed v2 bootstrap/recovery/L.2 C/F/G trigger/InstallSnapshot/nonzero-base failover-restart, offline H.1/J with provenance/locks/persistent fencing/supervisor crash/explicit resolution verified. T-015/T-016 and M13 T-026 subset satisfied within stated limits; full resource/report T-026 remains M15, general C-03/checker M14. M14/M15 not started. No runtime GC/arbitrary adoption/migration/fallback/new physical guarantee. Earlier dated partial outcomes are historical records, not current state.
+
+## M14 Phase A — 5 December 2026
+
+**M14 FIRST INCREMENT COMPLETED**, overall milestone **PARTIALLY COMPLETED**. [Independent checker and evidence](milestone-m14-initial-increment.md): observational NFR-001/AC-021/T-021 subset, retained committed ghost in the checker, absolute indices, diagnostic counterexamples and unchanged M12 replay. INV-06, KV/dedup and unproven snapshot prefixes remain INCONCLUSIVE. C-03 CONDITIONALLY READY; full T-021 and T-022/T-024/T-030/T-031 open. M13 COMPLETED retained; M15 not started, cost €0, no commit.
