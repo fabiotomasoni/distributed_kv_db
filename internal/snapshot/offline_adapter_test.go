@@ -6,7 +6,6 @@
 package snapshot
 
 import (
-	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
@@ -78,10 +77,6 @@ type OfflinePreviewForTesting struct {
 	Target                                                 int
 	Cluster, Root, Active, Archive, Candidate, Observation string
 	Protected, Candidates, Recheck                         []string
-}
-type offlineChain struct {
-	State   wal.State
-	Logical storageformat.Snapshot
 }
 type OfflineSessionForTesting struct {
 	result                  OfflineResultForTesting
@@ -358,29 +353,6 @@ func (h *OfflineHarnessForTesting) ReaderForTesting(i int, generation string) (i
 		return nil, e
 	}
 	return u, nil
-}
-func offlineRead(ctx context.Context, c config.Config, scan gcScan, name string) (offlineChain, error) {
-	image, e := storageformat.DecodeSnapshot(scan.Data[name+"/snapshot"])
-	if e != nil {
-		return offlineChain{}, e
-	}
-	replay, e := wal.Replay(bytes.NewReader(scan.Data[name+"/wal"]), image.Index, image.Term)
-	if e != nil || replay.TailBytes != 0 {
-		return offlineChain{}, errors.Join(errIsolatedGC, e)
-	}
-	logical, e := PrepareCompaction(ctx, c, scan.Data[name+"/snapshot"], replay.State, replay.State.CommitIndex)
-	if e != nil {
-		return offlineChain{}, e
-	}
-	return offlineChain{replay.State, logical}, nil
-}
-func offlineScan(ctx context.Context, b *gcSandbox) (gcScan, error) {
-	r, e := os.OpenRoot(b.path)
-	if e != nil {
-		return gcScan{}, e
-	}
-	scan, e := gcInventory(ctx, r)
-	return scan, errors.Join(e, r.Close())
 }
 func (h *OfflineHarnessForTesting) OpenForTesting(ctx context.Context, target int) (_ *OfflineSessionForTesting, err error) {
 	if !h.mu.TryLock() {

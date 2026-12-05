@@ -301,3 +301,7 @@ python3 docs/fixtures/verify_canonical_v1.py
 go list -m all
 git diff --check
 ```
+
+## Ingresso v2 gestito e manutenzione — 5 dicembre 2026
+
+M13 completata nel perimetro operativo approvato: [creazione e avvio managed](milestone-m13-operational-closure.md#utilizzo-operativo-v2), [manutenzione offline](milestone-m13-operational-closure.md#manutenzione-offline-e-provenienza), [fencing e risoluzione esplicita](milestone-m13-operational-closure.md#errore-quarantena-e-risoluzione-esplicita). Usare `quorumkv managed init/node/diagnose/plan/gc/resolve` solo come descritto. L'ingresso storico delle sezioni precedenti resta WAL-only per root non gestite; non migrare directory v1 e non cancellare marker per riaprirle. Nessuna GC runtime. Conservare il permesso locale restituito dopo init/GC/resolve; non esiste adozione di root arbitrarie o auto-resume.

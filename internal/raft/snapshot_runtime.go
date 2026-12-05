@@ -88,6 +88,12 @@ func (x *Service) receiveSnapshot(ctx context.Context, req peerprotocol.Message)
 	if index <= st.LastApplied {
 		return x.snapshotObsolete(req, index)
 	}
+	if managed, ok := x.storage.(interface{ ManagedGenerationRoom() error }); ok {
+		if e := managed.ManagedGenerationRoom(); e != nil {
+			x.snapshots.incoming.Reset()
+			return x.snapshotReply(req, map[string]any{"accepted": false, "next_offset": "0"})
+		}
+	}
 	receipt := x.snapshots.incoming.Offer(x.cfg, req, x.clock.Now(), st.ApplyEpoch)
 	if !receipt.Ready {
 		return x.snapshotReply(req, map[string]any{"accepted": receipt.Accepted, "next_offset": fmt.Sprint(receipt.Next)})

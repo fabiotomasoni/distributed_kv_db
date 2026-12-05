@@ -7,6 +7,7 @@ import (
 	"os"
 	"sync"
 
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 )
@@ -31,6 +32,7 @@ type Token struct {
 // here: there is no consensus integration. Do not copy Store; inputs must remain
 // immutable throughout Append. Invalid admission does not poison the writer.
 type Store struct {
+	managed             *managedfs.Permit
 	identity            Identity
 	snapshotImage       []byte
 	applicationVersion  int
@@ -128,6 +130,9 @@ func (s *Store) Close() error {
 	}
 	s.closed = true
 	err := errors.Join(s.failure, s.file.Close(), s.owner.Close())
+	if err == nil {
+		err = s.managed.Close()
+	} // uncertain writer/owner Close retains the cooperative lease until process exit
 	s.failure = err
 	return err
 }
@@ -158,3 +163,5 @@ func (s *Store) ApplicationVersion() int {
 // SnapshotImage returns owned validated bytes only for explicit snapshot opens.
 // The file is immutable for this generation; appends cannot alter this image.
 func (s *Store) SnapshotImage() []byte { return append([]byte(nil), s.snapshotImage...) }
+
+func (s *Store) ManagedPermit() *managedfs.Permit { return s.managed }

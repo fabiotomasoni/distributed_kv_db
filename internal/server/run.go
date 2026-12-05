@@ -24,6 +24,9 @@ const ShutdownTimeout = 5 * time.Second
 // and 1 on startup, runtime or shutdown failure. Diagnostics never include user
 // values, raw configuration or filesystem error contents. No implicit bootstrap.
 func Run(ctx context.Context, args []string, out, errOut io.Writer) int {
+	if len(args) > 0 && args[0] == "managed" {
+		return RunManaged(ctx, args[1:], out, errOut)
+	}
 	if ctx == nil {
 		fmt.Fprintln(errOut, "invalid_context")
 		return 2

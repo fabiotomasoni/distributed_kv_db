@@ -19,6 +19,7 @@ import (
 	"syscall"
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
@@ -122,6 +123,9 @@ func gcRoot(path string) (string, error) {
 			return root, nil
 		}
 	}
+	if managedfs.Controls(root) == nil {
+		return root, nil
+	}
 	return "", ErrGCObservation
 }
 func gcList(root *os.Root) ([]os.DirEntry, error) {
@@ -198,6 +202,12 @@ func gcInventory(ctx context.Context, root *os.Root) (gcScan, error) {
 		}
 		name := entry.Name()
 		switch name {
+		case "MANAGED", "FENCE":
+			add(name, "control", root, name, storageformat.MaxManifest)
+			if e := managedfs.ControlFile(name, result.Data[name]); e != nil {
+				result.Problems = append(result.Problems, "invalid_managed_control:"+name)
+			}
+			continue
 		case "IDENTITY", "CURRENT", "CURRENT.tmp", "LOCK":
 			add(name, "control", root, name, storageformat.MaxManifest)
 			continue
@@ -276,6 +286,11 @@ func gcInventory(ctx context.Context, root *os.Root) (gcScan, error) {
 	if len(result.Files) > gcInventoryLimit || used > wal.MaxDirectoryBytes {
 		return result, ErrGCObservation
 	}
+	if _, fenced := result.Data["FENCE"]; fenced {
+		if _, managed := result.Data["MANAGED"]; !managed {
+			result.Problems = append(result.Problems, "fence_without_managed_provenance")
+		}
+	}
 	sort.Slice(result.Files, func(i, j int) bool { return result.Files[i].Path < result.Files[j].Path })
 	sort.Strings(result.Problems)
 	return result, nil
@@ -297,6 +312,11 @@ func inspectGC(ctx context.Context, path string, c config.Config, refs GCReferen
 	resolved, e := gcRoot(path)
 	if e != nil {
 		return plan, e
+	}
+	if _, e := os.Lstat(filepath.Join(resolved, "MANAGED")); e == nil {
+		if e = managedfs.Controls(resolved); e != nil {
+			return plan, e
+		}
 	}
 	volume, e := storagefs.Inspect(resolved)
 	if e != nil || volume.Filesystem != "apfs" {

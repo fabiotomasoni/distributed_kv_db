@@ -21,6 +21,7 @@ import (
 	"syscall"
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
@@ -450,6 +451,15 @@ func (p *Persistence) publishViewOwned(ctx context.Context, s storageformat.Snap
 	if err := p.admitted(ctx); err != nil {
 		return "", err
 	}
+	if managedfs.Unmanaged(p.root) != nil {
+		if e := managedfs.GenerationRoom(p.root); e != nil {
+			if errors.Is(e, managedfs.ErrGenerationCapacity) {
+				return "", wal.ErrLimit
+			}
+			return "", e
+		}
+	}
+
 	image, err := storageformat.EncodeSnapshot(s)
 	if err != nil {
 		return "", err

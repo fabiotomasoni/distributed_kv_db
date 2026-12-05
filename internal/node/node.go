@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"net"
 	"sync"
 
@@ -114,6 +115,24 @@ func startNodeInstallObserved(c config.Config, bootstrap bool, p transport.Proce
 	return startNodeTrigger(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, observe, nil, live...)
 }
 func startNodeTrigger(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install, observe bool, trigger *raft.CompactionTriggerTesting, live ...func(context.Context, string) error) (*Node, error) {
+	return startNodeManaged(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, observe, trigger, nil, live...)
+}
+
+var managedTriggerOverride *raft.CompactionTriggerTesting // assigned only by private tests, never flags/config
+
+// StartManaged is the supported OP-M13 v2 startup, with a lifetime cluster lease.
+func StartManaged(home, id, authorization string) (*Node, error) {
+	permit, c, e := managedfs.Enter(home, id, authorization)
+	if e != nil {
+		return nil, e
+	}
+	n, e := startNodeManaged(c, false, nil, net.Listen, true, 16, true, true, true, true, false, managedTriggerOverride, permit)
+	if e != nil {
+		return nil, errors.Join(e, permit.Close())
+	}
+	return n, nil
+}
+func startNodeManaged(c config.Config, bootstrap bool, p transport.Processor, listen func(string, string) (net.Listener, error), elections bool, batch int, commit, api, snapshots, install, observe bool, trigger *raft.CompactionTriggerTesting, permission *managedfs.Permit, live ...func(context.Context, string) error) (*Node, error) {
 
 	if !c.Valid() {
 		return nil, config.ErrConfig
@@ -127,7 +146,9 @@ func startNodeTrigger(c config.Config, bootstrap bool, p transport.Processor, li
 	id := wal.Identity{ClusterID: c.ClusterID(), NodeID: c.NodeID(), ConfigHash: c.Hash()}
 	var s *wal.Store
 	var err error
-	if bootstrap {
+	if permission != nil {
+		s, err = wal.OpenManaged(c.DataDir(), id, permission)
+	} else if bootstrap {
 		if c.Sessions() {
 			s, err = wal.BootstrapSessions(c.DataDir(), id)
 		} else {
@@ -147,7 +168,7 @@ func startNodeTrigger(c config.Config, bootstrap bool, p transport.Processor, li
 	}
 	var election *raft.Service
 	if elections {
-		options := raft.Options{SnapshotRecovery: snapshots, BatchSize: batch, Commit: commit, Reads: api, Sessions: c.Sessions()}
+		options := raft.Options{Managed: permission, SnapshotRecovery: snapshots, BatchSize: batch, Commit: commit, Reads: api, Sessions: c.Sessions()}
 		if install {
 			options.InstallSnapshot = func(c config.Config, to, gen string, image []byte, log wal.State, next, match uint64, chunk int) (raft.SnapshotTransfer, error) {
 				return snapshotinstall.NewTransfer(c, to, gen, image, log, next, match, chunk)

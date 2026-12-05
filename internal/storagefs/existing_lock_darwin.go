@@ -70,3 +70,31 @@ func AcquireExisting(path string) (_ *Lock, err error) {
 	root = nil
 	return &Lock{file: f, root: path}, nil
 }
+
+// Check verifies the still-owned descriptor and stable named inode. The lock
+// constructor establishes flock; the descriptor is private and Close serialized.
+func (l *Lock) Check() error {
+	if l == nil {
+		return ErrClosed
+	}
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	if l.file == nil {
+		return ErrClosed
+	}
+	if e := privateDirectory(l.root); e != nil {
+		return e
+	}
+	if e := regular(l.file); e != nil {
+		return e
+	}
+	st, e := l.file.Stat()
+	if e != nil {
+		return e
+	}
+	named, e := os.Lstat(l.root + "/LOCK")
+	if e != nil || !os.SameFile(st, named) {
+		return ErrUnsafe
+	}
+	return nil
+}
