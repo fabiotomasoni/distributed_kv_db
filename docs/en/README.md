@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/README.md)
 
-**Current state — 5 December 2026: M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Final report/managed v2/offline GC usage](milestone-m13-operational-closure.md). M14/M15 not started, runtime GC disabled. Dated phase descriptions/links below retain history, not remaining blockers.
+**Current state — 5 December 2026: M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Final report/managed v2/offline GC usage](milestone-m13-operational-closure.md). M14 **PARTIALLY COMPLETED**: [first checker increment and limits](milestone-m14-initial-increment.md). M15 not started, runtime GC disabled. Dated phase descriptions/links below retain history, not remaining blockers.
 
 **Updated: 23 November 2026 — local M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 implemented and checked; distributed specifications remain design work.**
 
