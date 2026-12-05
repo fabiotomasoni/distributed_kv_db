@@ -21,8 +21,10 @@ import (
 
 var errIsolatedGC = errors.New("snapshot: isolated GC refused")
 
-// No exported constructor or runtime caller. The capability is minted ONLY by
-// creating a fresh synthetic sandbox, never by accepting a user storage path.
+// The original isolated constructor mints ONLY a fresh synthetic sandbox.
+// OP-M13 adds a separate ManagedMaintenance entry accepting an Admin capability
+// with verified creation provenance, cluster exclusion and all three existing
+// node locks. No executor constructor accepts an arbitrary caller path.
 // Its seed callback is a trusted, synchronous test fixture builder; after it
 // returns, all cooperative users must use the session registry/admission lock.
 // Hostile/untracked same-UID filesystem mutation is outside this approved scope.

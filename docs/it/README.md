@@ -2,6 +2,8 @@
 
 [Indice](README.md) · [English](../en/README.md)
 
+**Stato corrente — 5 dicembre 2026: M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Relazione finale e utilizzo managed v2/GC offline](milestone-m13-operational-closure.md). M14/M15 non iniziate, runtime GC disabilitata. Le descrizioni e i collegamenti delle fasi datate sotto conservano la storia; non rappresentano blocchi ancora presenti.
+
 **Aggiornamento: 23 novembre 2026 — M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 locali implementate e verificate; le specifiche distribuite restano progettuali.**
 
 ## Come leggere il progetto
@@ -110,10 +112,10 @@ La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianif
 
 [ISOLATED GC PHASE COMPLETED](milestone-m13-gc-isolated.md): otto decisioni H.1 approvate esplicitamente; solo emendamenti H.1 ADR-005/ADR-010 ACCEPTED. Entrambi gate isolati e matrice 20 casi superati. GC runtime ancora BLOCKED, M13 PARTIALLY COMPLETED, M14 NOT STARTED; C-02/C-03 complessivi condizionali e T-015/T-016/T-026 completi aperti.
 
-## Stato corrente M13 Fase I
+## Registro storico M13 Fase I
 
 [RUNTIME GC READINESS PHASE COMPLETED](milestone-m13-gc-runtime-readiness.md): diagnostico esplicito solo temporanei osserva writer, generazioni e riferimenti transfer senza pin/retirement/eliminazione runtime. Proposte runtime restano PROPOSED; H.1 ACCEPTED. M13 PARTIALLY COMPLETED, GC runtime BLOCKED, M14 NOT STARTED; C-02/C-03 condizionali e T-015/T-016/T-026 completi aperti.
 
-## Proposta corrente M13 Fase J
+## Registro storico M13 Fase J
 
 [OFFLINE GC PROPOSAL READY FOR APPROVAL](pre-m13-offline-gc-review.md), OFFLINE PARTIALLY COMPATIBLE. Prima integrazione lifecycle proposta: interfaccia C, tre nodi sintetici supervisionati fermi e tre lock esistenti; sette decisioni pendenti. Nessuna implementazione offline, unlink runtime, CLI o decisione J accettata. M13 PARTIALLY COMPLETED; C-02/C-03 condizionali; T-015/T-016/T-026 completi aperti; M14 non iniziata.

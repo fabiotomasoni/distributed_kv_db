@@ -301,3 +301,7 @@ python3 docs/fixtures/verify_canonical_v1.py
 go list -m all
 git diff --check
 ```
+
+## Managed v2 entry and maintenance — 5 December 2026
+
+M13 completed within approved operational scope: [managed creation/startup](milestone-m13-operational-closure.md#operational-v2-usage), [offline maintenance](milestone-m13-operational-closure.md#offline-maintenance-and-provenance), [fencing/explicit resolution](milestone-m13-operational-closure.md#errors-quarantine-and-explicit-resolution). Use `quorumkv managed init/node/diagnose/plan/gc/resolve` only as documented. Earlier historical entry remains WAL-only on unmanaged roots; never migrate v1 directories/remove markers to reopen them. No runtime GC. Retain local permission returned after init/GC/resolve; no arbitrary-root adoption/auto-resume.

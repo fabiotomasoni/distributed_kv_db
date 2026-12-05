@@ -270,3 +270,9 @@ Snapshot/namespace residue remains **OPEN/PARTIAL**, independent of trigger appr
 L.2 performed reading/semantic review, link/anchor, table, IT/EN parity, ID and scope-diff checks only. L-section PASS results are historical: no Go regression, compaction, deletion, new V/L test or T-016 model executed in L.2. Only the two compaction-trigger documents changed; code/core/fixtures/ADRs/roadmap and gap matrix unchanged; no new L.1 document needed.
 
 **L.2 outcome: TRIGGER PROPOSAL READY FOR HUMAN APPROVAL.** Both gaps closed in the proposal; no remaining DECISION GAP within the defined test scope, no ACCEPTED rule changed. Eight decisions still PROPOSED / PENDING APPROVAL; implementation conditional on approval/resulting authorization. M13 PARTIALLY COMPLETED; C-01 conformance confirmed, C-02/C-03 CONDITIONALLY READY, full T-015/T-016/T-026 OPEN/PARTIAL. Runtime GC inactive; M14 not started. Additional budget €0, no Git commit.
+
+## Decision 8 operational extension — 5 December 2026
+
+**OP-M13-01 ACCEPTED**, explicit FINAL OPERATIONAL CLOSURE mandate: supported managed v2 reuses L.2 without changing thresholds/states/transitions/cooldown/Evaluate-Rearm/quotas/serialization. Activation extends beyond harness only to roots created/registered by new leased/fenced OP-M13-02 lifecycle. Reduced values/faults/synthetic clocks remain test-only; CLI defaults6MiB/2000/30000ms. Compaction remains nondestructive, no runtime GC. [Evidence/usage](milestone-m13-operational-closure.md). Previous L/L.2 sections remain historical records.
+
+K's at-most-three-generations/root scope is retained as managed admission capacity: fourth publication refused before effects across compaction/InstallSnapshot/publisher. Limit selects no files for deletion and does not change H.1; absent qualified G remains conservative refusal, not progress guarantee under quota.

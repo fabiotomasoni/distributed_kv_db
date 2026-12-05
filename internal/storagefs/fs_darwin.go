@@ -104,6 +104,12 @@ func interrupted(fn func() error) error {
 }
 
 func Acquire(path string) (*Lock, error) {
+	// Managed roots require their explicit, already-existing lock capability.
+	for _, name := range []string{"MANAGED", "MANAGED.next", "FENCE", "FENCE.next"} {
+		if _, e := os.Lstat(filepath.Join(path, name)); !errors.Is(e, os.ErrNotExist) {
+			return nil, ErrUnsafe
+		}
+	}
 	root, err := filepath.Abs(path)
 	if err != nil {
 		return nil, err

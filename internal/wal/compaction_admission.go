@@ -10,6 +10,7 @@ import (
 	"strings"
 	"syscall"
 
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 )
@@ -63,6 +64,14 @@ func (s *Store) compactionAdmissionOwned() (Status, error) {
 	st, ok := actual.Sys().(*syscall.Stat_t)
 	if !ok || !os.SameFile(actual, named) || !named.Mode().IsRegular() || named.Mode().Perm()&0077 != 0 || st.Nlink != 1 || actual.Size() != s.bytes || s.bytes < 0 {
 		return status, storagefs.ErrUnsafe
+	}
+	if s.managed != nil {
+		if e := managedfs.GenerationRoom(s.root); e != nil {
+			if errors.Is(e, managedfs.ErrGenerationCapacity) {
+				return status, ErrLimit
+			}
+			return status, e
+		}
 	}
 	used, e := s.usage(s.root)
 	if e != nil {
@@ -127,6 +136,12 @@ func compactionInventory(path string) (err error) {
 	}
 	for _, row := range rows {
 		name := row.Name()
+		if name == "MANAGED" {
+			if e := managedfs.Controls(path); e != nil {
+				return e
+			}
+			continue
+		}
 		if name == "CURRENT" || name == "IDENTITY" || name == "LOCK" {
 			continue
 		}
@@ -168,4 +183,21 @@ func compactionInventory(path string) (err error) {
 		}
 	}
 	return nil
+}
+
+// ManagedGenerationRoom is checked before accepting another incoming image.
+func (s *Store) ManagedGenerationRoom() error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.managed == nil {
+		return nil
+	}
+	if e := s.managed.Validate(s.root); e != nil {
+		return e
+	}
+	e := managedfs.GenerationRoom(s.root)
+	if errors.Is(e, managedfs.ErrGenerationCapacity) {
+		return ErrLimit
+	}
+	return e
 }

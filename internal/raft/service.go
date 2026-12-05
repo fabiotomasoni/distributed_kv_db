@@ -15,6 +15,7 @@ import (
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/diagnostics"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/peerprotocol"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
@@ -40,6 +41,7 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
+	Managed                     *managedfs.Permit         // OP-M13 capability held by the owned WAL
 	CompactionTriggerForTesting *CompactionTriggerTesting // explicit private temporary v2 G mode only
 
 	GCReadinessTestRoot string                              // I: read-only, explicit private temporary v2 test roots only
@@ -188,17 +190,29 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			return nil, ErrInput
 		}
 	}
+	if opt.Managed != nil {
+		owned, ok := s.(interface {
+			Directory() string
+			ManagedPermit() *managedfs.Permit
+		})
+		if !ok || owned.ManagedPermit() != opt.Managed || opt.Managed.Validate(c.DataDir()) != nil || !opt.SnapshotRecovery || !opt.Sessions || opt.InstallSnapshot == nil {
+			return nil, ErrInput
+		}
+		if opt.CompactionTriggerForTesting != nil && !temporarySwitchRoot(c.DataDir(), c.DataDir(), owned.Directory()) {
+			return nil, ErrInput
+		}
+	}
 	if opt.LiveSwitchTestHook != nil && opt.LiveSwitchTestRoot == "" {
 		return nil, ErrLiveSwitch
 	}
 	if opt.LiveSwitchTestRoot != "" {
 		owned, ok := s.(interface{ Directory() string })
-		if !ok || opt.InstallSnapshot == nil || !temporarySwitchRoot(opt.LiveSwitchTestRoot, c.DataDir(), owned.Directory()) {
+		if !ok || opt.InstallSnapshot == nil || opt.Managed == nil && !temporarySwitchRoot(opt.LiveSwitchTestRoot, c.DataDir(), owned.Directory()) {
 			return nil, ErrLiveSwitch
 		}
 	}
 	if opt.CompactionTriggerForTesting != nil {
-		if opt.LiveSwitchTestRoot == "" || !opt.SnapshotRecovery || !opt.Sessions || opt.InstallSnapshot == nil {
+		if opt.LiveSwitchTestRoot == "" && opt.Managed == nil || !opt.SnapshotRecovery || !opt.Sessions || opt.InstallSnapshot == nil {
 			return nil, ErrCompactionTrigger
 		}
 		if _, ok := s.(compactionStorage); !ok {
@@ -254,14 +268,18 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			x.peers[m.ID] = &peerState{jobs: make(chan peerprotocol.Message, 1)}
 		}
 	}
-	if opt.LiveSwitchTestRoot != "" {
+	if opt.LiveSwitchTestRoot != "" || opt.Managed != nil {
 		x.liveSwitch = &liveSwitchRuntime{starts: make(chan *switchAttempt, 1), prepared: make(chan preparedSwitch, 1), slot: make(chan struct{}, 1), cut: opt.LiveSwitchTestHook}
 	}
 	if opt.GCReadinessTestRoot != "" {
 		x.gcReadiness = &gcReadinessRuntime{root: opt.GCReadinessTestRoot, requests: make(chan gcReadinessRequest, 1), slot: make(chan struct{}, 1)}
 	}
-	if opt.CompactionTriggerForTesting != nil {
-		settings, _ := triggerSettings(*opt.CompactionTriggerForTesting)
+	if opt.CompactionTriggerForTesting != nil || opt.Managed != nil {
+		settingsInput := CompactionTriggerTesting{}
+		if opt.CompactionTriggerForTesting != nil {
+			settingsInput = *opt.CompactionTriggerForTesting
+		}
+		settings, _ := triggerSettings(settingsInput)
 		x.compactionTrigger = &compactionTriggerRuntime{opt: settings, requests: make(chan triggerRequest, 1), slot: make(chan struct{}, 1)}
 	}
 	x.reads = opt.Reads

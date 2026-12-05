@@ -12,6 +12,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/fabiotomasoni/distributed_kv_db/internal/managedfs"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storagefs"
 )
@@ -65,6 +66,18 @@ func openVersion(root string, id Identity, version int) (*Store, error) {
 	return openSnapshotVersion(root, id, version, false)
 }
 func openSnapshotVersion(root string, id Identity, version int, snapshots bool) (*Store, error) {
+	if e := managedfs.Unmanaged(root); e != nil {
+		return nil, e
+	}
+	return openManagedVersion(root, id, version, snapshots, nil)
+}
+func OpenManaged(root string, id Identity, p *managedfs.Permit) (*Store, error) {
+	if e := p.Validate(root); e != nil {
+		return nil, e
+	}
+	return openManagedVersion(root, id, 2, true, p)
+}
+func openManagedVersion(root string, id Identity, version int, snapshots bool, p *managedfs.Permit) (*Store, error) {
 	abs, err := filepath.Abs(root)
 	if err != nil {
 		return nil, err
@@ -76,7 +89,12 @@ func openSnapshotVersion(root string, id Identity, version int, snapshots bool) 
 	if _, err := os.Lstat(filepath.Join(root, "CURRENT")); err != nil {
 		return nil, errors.Join(ErrNotInitialized, err)
 	}
-	owner, err := storagefs.Acquire(root)
+	var owner *storagefs.Lock
+	if p != nil {
+		owner, err = storagefs.AcquireExisting(root)
+	} else {
+		owner, err = storagefs.Acquire(root)
+	}
 	if err != nil {
 		return nil, err
 	}
@@ -84,6 +102,7 @@ func openSnapshotVersion(root string, id Identity, version int, snapshots bool) 
 	if err != nil {
 		return nil, errors.Join(err, owner.Close())
 	}
+	s.managed = p
 	return s, nil
 }
 
