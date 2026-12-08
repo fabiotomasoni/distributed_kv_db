@@ -1,7 +1,7 @@
 {
   "version": 1,
   "revision": "REV-015",
-  "status": "LOCAL HISTORY VERIFIED \u2014 REMOTE UPDATE PENDING",
+  "status": "QUORUMKV \u2014 PROJECT COMPLETED, FINAL RELEASE VERIFIED",
   "tool": {
     "source": "https://github.com/newren/git-filter-repo",
     "release": "v2.47.0",
@@ -50,14 +50,14 @@
   "privacy_verification": {
     "status": "PASS",
     "objects": {
-      "commit": 53,
-      "tree": 463,
-      "blob": 1628
+      "commit": 54,
+      "tree": 469,
+      "blob": 1640
     },
     "findings": [],
     "binary_blobs": [],
     "refs": [
-      "refs/heads/main 00ac640ca8b36ab4145037492b9f287be951e7e2 commit"
+      "refs/heads/main 1cc5d1a5cd2aea00af4723bcaf09fc1981902b48 commit"
     ],
     "scope": "all reachable local refs, full text blobs/commit messages/tags; standard deliberate author attribution retained"
   },
@@ -301,12 +301,60 @@
     "collaborators": "owner only",
     "protected": false
   },
-  "remote_postcheck": null,
+  "remote_postcheck": {
+    "status": "PASS",
+    "repository_id_unchanged": true,
+    "old_main": "483b57953da10189a0f8c2198437b713ff51149b",
+    "verified_main": "1cc5d1a5cd2aea00af4723bcaf09fc1981902b48",
+    "updated_refs": [
+      "refs/heads/main"
+    ],
+    "force_with_explicit_lease": true,
+    "tags_prs_forks": 0,
+    "owner_only": true,
+    "protected": false,
+    "post_refs_match": true
+  },
   "historical_namespace_race": {
     "status": "TIMEOUT",
     "seconds": 90,
     "not_rerun": true
   },
   "external_copies": "not claimed erased; platform internal objects/caches may persist",
-  "additional_euros": 0
+  "additional_euros": 0,
+  "remote_clean_checkout_verification": {
+    "status": "PASS",
+    "head": "1cc5d1a5cd2aea00af4723bcaf09fc1981902b48",
+    "clean": true,
+    "fsck": "PASS",
+    "checks": {
+      "build": {
+        "status": "PASS",
+        "seconds": 1.3605292080319487
+      },
+      "test": {
+        "status": "PASS",
+        "seconds": 0.5585635839961469
+      },
+      "docs": {
+        "status": "PASS",
+        "seconds": 0.07744954101508483
+      },
+      "fixtures": {
+        "status": "PASS",
+        "seconds": 0.020934582978952676
+      }
+    },
+    "platform_retention": {
+      "historical_blob_api_retrievable_by_sha": true,
+      "legacy_payload_logged_or_published": false,
+      "scope": "unreachable platform object, not a published branch/tag/PR ref; force-push does not erase platform storage"
+    }
+  },
+  "platform_retention": {
+    "historical_blob_api_retrievable_by_sha": true,
+    "legacy_payload_logged_or_published": false,
+    "scope": "unreachable platform object, not a published branch/tag/PR ref; force-push does not erase platform storage"
+  },
+  "final_changes_after_full_suite": "documentation and reproducibility helper only; Go production/test bytes equal tested rewritten tree"
 }

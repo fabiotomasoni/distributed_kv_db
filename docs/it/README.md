@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/README.md)
 
-**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.** [Evidence / Evidenze](final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
+**REV-015 — QUORUMKV — PROJECT COMPLETED, FINAL RELEASE VERIFIED.** [Evidence / Evidenze](final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
 
 **Stato corrente — REV-012: M16 COMPLETED — ACCEPTANCE VERIFIED.** [Demo, revisione bilingue e consegna](milestone-m16-acceptance.md). M13, M14 e M15 conservano l’accettazione documentata; GC runtime disabilitata. Le descrizioni datate seguenti conservano gli esiti storici.
 

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/final-release-security-and-closure.md)
 
-**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.**
+**REV-015 — QUORUMKV — PROJECT COMPLETED, FINAL RELEASE VERIFIED.**
 
 M01–M16 completate nel perimetro approvato. Le sezioni REV-013/REV-014 sotto conservano gli esiti storici BLOCKED e i vincoli dei mandati precedenti; il mandato operativo successivo ha autorizzato strumenti, commit e aggiornamento selettivo del medesimo remoto.
 
@@ -29,9 +29,13 @@ Filtro riproducibile: [history-privacy-filter-v1.py](../../scripts/history-priva
 
 Suite completa senza esclusioni arbitrarie, race con casi snapshot effettivi, checker M14 e demo reale; nessun benchmark nuovo. Model PREFIX non esercitato resta INCONCLUSIVE e History PASS distinto; enumerazione namespace race storica90s resta TIMEOUT. Nessun processo residuo. Licenza Apache 2.0 byte-identica; fixture e tutti i valori sperimentali originali preservati. Comandi esatti, durate e risultati nel JSON evidenza.
 
-Remoto reale verificato: pubblico, solo main, zero tag/PR/fork, solo proprietario collaboratore, nessuna branch protection. Aggiornamento ancora pendente: nessuna dichiarazione anticipata di bonifica remota.
+Repository GitHub pubblico, unico branch main, zero tag/PR/fork e solo proprietario collaboratore; branch non protetto, nessuna protezione disabilitata. Verifiche API e ls-remote effettuate prima e dopo l’aggiornamento. Push limitato a refs/heads/main con --force-with-lease sul vecchio SHA esatto; nessun altro riferimento modificato. SHA remoto verificato prima del commit documentale conclusivo: `1cc5d1a5cd2aea00af4723bcaf09fc1981902b48`. Il commit documentale successivo è un discendente della medesima storia pulita, verificato con checkout remota nuova prima della consegna.
+
+Nessun percorso privato confermato o Finder nei riferimenti pubblicati controllati. Vecchi cloni, fork esterni e cache/oggetti interni della piattaforma non sono dichiarati cancellati: un force-push non è una cancellazione universale. Nessuna API pubblica di purge indiscriminato usata; esito dell’osservazione degli oggetti storici riportato nell’evidenza. Backup originale e copia precedente della checkout restano privati, mai ripubblicati.
 
 Costo aggiuntivo **0 €**. Nessuna nuova milestone, funzionalità, migrazione, retention o GC runtime. Nessuna certificazione production-ready o fisica.
+
+**Limite osservato della piattaforma:** l’API GitHub restituisce ancora un vecchio blob quando richiesto per SHA. Non è raggiungibile dai branch/tag/PR pubblicati verificati. La bonifica dei riferimenti è verificata; cancellazione delle cache e dello storage interno GitHub non è attestata né ottenuta con il force-push. Nessun contenuto privato è stato copiato nei rapporti.
 
 ## Registro storico conservato
 

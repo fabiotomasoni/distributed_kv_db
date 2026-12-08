@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/final-git-history-privacy-remediation.md)
 
-**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.**
+**REV-015 — QUORUMKV — PROJECT COMPLETED, FINAL RELEASE VERIFIED.**
 
 M01–M16 complete within approved scope. Following REV-013/REV-014 sections preserve historical BLOCKED results and preceding mandates; subsequent operational mandate authorized tools, commits and selective update of the same remote.
 
@@ -29,9 +29,13 @@ Reproducible filter: [history-privacy-filter-v1.py](../../scripts/history-privac
 
 Complete suite without arbitrary exclusions, race with actual snapshot cases, M14 checker and real demo; no new benchmark. Unexercised model PREFIX remains INCONCLUSIVE with separate History PASS; historical namespace race90s remains TIMEOUT. No residual process. Apache 2.0 license byte-identical; fixtures and all original experimental values preserved. Exact commands, timings and results in evidence JSON.
 
-Actual remote verified: public, only main, zero tags/PRs/forks, only owner collaborator, no branch protection. Update still pending: no premature clean-remote claim.
+Public GitHub repository, sole main branch, zero tags/PRs/forks and only owner collaborator; branch unprotected, no protection disabled. API and ls-remote checks before/after update. Push limited to refs/heads/main with --force-with-lease on exact old SHA; no other ref modified. Verified remote SHA before closing documentation commit: `1cc5d1a5cd2aea00af4723bcaf09fc1981902b48`. Subsequent documentation commit descends from same clean history, verified through fresh remote checkout before delivery.
+
+No confirmed private path or Finder in checked published refs. Old clones, external forks and platform caches/internal objects are not claimed deleted: force-push is not universal erasure. No broad purge API used; historical-object observation recorded in evidence. Original backup and preceding checkout copy remain private, never republished.
 
 Additional cost **€0**. No new milestone, feature, migration, retention or runtime GC. No production or physical certification.
+
+**Observed platform limitation:** GitHub API still returns a legacy blob when requested by SHA. It is not reachable from verified published branches/tags/PRs. Ref remediation is verified; erasure of GitHub caches/internal storage is neither attested nor achieved by force-push. No private payload copied into reports.
 
 ## Retained historical record
 

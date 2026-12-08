@@ -1,6 +1,6 @@
 # QuorumKV
 
-**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.** [Evidence / Evidenze](docs/en/final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
+**REV-015 — QUORUMKV — PROJECT COMPLETED, FINAL RELEASE VERIFIED.** [Evidence / Evidenze](docs/en/final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
 
 A distributed key-value database project in Go. Its deterministic local state machine, ordered applier, local WAL/log recovery and validated loopback RPC/configuration are implemented. Leader election, log replication, distributed commit and ordered committed application are implemented. PUT/DELETE and linearizable GET are available; explicit session profile v2 adds CAS HTTP and bounded replicated deduplication.
 
