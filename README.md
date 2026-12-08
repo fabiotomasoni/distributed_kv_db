@@ -4,6 +4,12 @@ A distributed key-value database project in Go. Its deterministic local state ma
 
 Un progetto di database key-value distribuito in Go. Sono implementati macchina a stati locale deterministica, applier ordinato, WAL/recovery log locale e RPC loopback/configurazione validati. Leader election, replica log, commit distribuito e applicazione committed ordinata implementati. Disponibili PUT/DELETE e GET linearizzabile; il profilo sessioni v2 esplicito aggiunge CAS HTTP e deduplicazione replicata limitata.
 
+## License
+
+QuorumKV is licensed under the Apache License, Version 2.0.
+
+See the [LICENSE](LICENSE) file for details.
+
 ## Quick start / Avvio rapido
 
 On the validated macOS ARM64 host, use installed Go 1.27.4, Python 3 standard library and local Git. No paid account or external service. Run from the repository root. / Sul sistema macOS ARM64 verificato servono Go 1.27.4, Python 3 standard library e Git locali. Nessun account a pagamento o servizio esterno. Eseguire dalla root del repository.
