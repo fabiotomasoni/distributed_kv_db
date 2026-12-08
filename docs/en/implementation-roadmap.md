@@ -2,13 +2,13 @@
 
 [Index](README.md) · [Italiano](../it/implementation-roadmap.md)
 
-**Updated: 8 December 2026 — M01–M16 completed within documented scopes.**
+**Updated: REV-012 — M01–M16 completed within documented scopes.**
 
 ## Capacity and dependencies
 
 Indicative 24-week (~6-month) plan, 6–8 hours/week for one part-time student, providing 144–192 available hours, which is not a validated estimate of required effort; this is an uncertain estimate, not a commitment. Four months requires more hours or cutting optional goals, never removing correctness gates. Recover delays by dropping optimizations first, then extending the calendar. No completion date is guaranteed.
 
-M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14 is **COMPLETED**: [final acceptance](milestone-m14-final-acceptance.md). M15 is **COMPLETED**: [measurements/resources](milestone-m15-acceptance.md). M16 is **COMPLETED**: [demo and delivery](milestone-m16-acceptance.md). Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
+M01 is **COMPLETED** as of REV-002 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14 is **COMPLETED**: [final acceptance](milestone-m14-final-acceptance.md). M15 is **COMPLETED**: [measurements/resources](milestone-m15-acceptance.md). M16 is **COMPLETED**: [demo and delivery](milestone-m16-acceptance.md). Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
 
 | ID / objective | Prerequisites | Weeks | Design, implementation and deliverable | Tests / completion | Risk | Complexity |
 |---|---|---|---|---|---|---|
@@ -54,21 +54,21 @@ M12 completes fault injection rather than starting its foundations: introduce fa
 
 ## Pre-M03 readiness after M02 review
 
-[Review dated 19 November 2026](pre-m03-review.md): CONDITIONALLY READY. C-01 storage schema/fixtures resolved; C-02 platform-source review complete, implementation validation still open. A future M03 assignment may start only format conformance and isolated local adapter tests under the [finite resource plan](macos-storage-contract.md). Require primitive/lock/error/visibility evidence before integrating a storage writer/publication path. Failed or unsupported barriers block that path and require ADR revision; no silent downgrade. T-013 remains the M03 acceptance gate; T-023 M09 durability and M13 snapshot tests remain open. At that pre-M03 review M03 was Not started; no benchmark, cluster or durable-success claim is authorized by this design review.
+[Review dated REV-002](pre-m03-review.md): CONDITIONALLY READY. C-01 storage schema/fixtures resolved; C-02 platform-source review complete, implementation validation still open. A future M03 assignment may start only format conformance and isolated local adapter tests under the [finite resource plan](macos-storage-contract.md). Require primitive/lock/error/visibility evidence before integrating a storage writer/publication path. Failed or unsupported barriers block that path and require ADR revision; no silent downgrade. T-013 remains the M03 acceptance gate; T-023 M09 durability and M13 snapshot tests remain open. At that pre-M03 review M03 was Not started; no benchmark, cluster or durable-success claim is authorized by this design review.
 
 ## Preliminary M03 outcome
 
 [Local evidence](milestone-m03-preliminary.md): GATE C-02 VERIFIED for the tested Darwin/APFS primitives; M03 PARTIALLY COMPLETED. Stateless frame/manifest/entry-digest conformance and isolated locking/barrier/publication tests pass. No full WAL writer/recovery engine implemented. A new assignment may authorize the remaining bounded WAL/hard-state/bootstrap and T-013 work; later milestones and full durability acceptance remain blocked. Stop at this phase.
 
-## Final local M03 outcome — 20 November 2026
+## Final local M03 outcome — REV-003
 
 [M03 COMPLETED](milestone-m03.md): framed WAL, persistent hard-state/log/commit validation, streaming recovery, explicit bootstrap, authoritative CURRENT, quota/reserve enforcement and fault/process evidence. C-01/C-02 preserved. Recovery exposes log state only; it neither applies commands nor establishes consensus. M09 server/durability and M13 snapshot/compaction gates remain open. At the M03 handoff, M04 storage prerequisites were ready for review, while M04 was Not started and required a new assignment; prior partial-status entries are historical.
 
-## M04 final local outcome — 20 November 2026
+## M04 final local outcome — REV-003
 
 [M04 COMPLETED](milestone-m04.md): immutable static configuration/hash fixtures, strict RPC envelopes/three schemas, bounded loopback HTTP transport and storage-before-listener lifecycle. T-001/T-002/T-003/T-029 pass within the M04 phase boundary. M03 tail-sequence integrity regression fixed; C-01 configuration/protocol fixtures fulfilled, C-02 local limits preserved. No Raft election, replication or snapshot installation. At the M04 handoff M05 was NOT STARTED; the next assignment reviewed and consumed these interfaces.
 
-## Final M05 outcome — 20 November 2026
+## Final M05 outcome — REV-003
 
 [M05 COMPLETED](milestone-m05.md): deterministic follower/candidate/leader elections, synchronized term/vote, local election noop, empty heartbeats, bounded service/node integration. T-004: 20 saved seeds replayed twice with split vote and crash after vote Sync; independent vote/quorum/leader oracle passes. T-005: 100 fault-free heartbeat rounds without spurious elections. M01–M04 regressions and targeted race pass; C-01/C-02 limits retained, C-03 later gates unchanged. No replication/commit/apply or M06 implementation. M06 NOT STARTED.
 
@@ -76,104 +76,104 @@ M12 completes fault injection rather than starting its foundations: introduce fa
 
 [Preliminary report](milestone-m06.md): M05 regression and targeted resource-release tests passed. At the preliminary handoff M06 implementation remained NOT STARTED pending the clarification explicitly required by section 3 of the new assignment: M06 is replication/T-006, M07 is distributed commit/apply/T-007/T-008. No roadmap reassignment or later implementation. The block concerns scope, not a detected M05 correctness defect.
 
-## M06 final outcome — 20 November 2026
+## M06 final outcome — REV-003
 
 [M06 COMPLETED](milestone-m06.md): scope clarification RESOLVED by confirming the unchanged roadmap. AppendEntries entry replication, first-conflict suffix reconciliation, synchronized WAL effects and bounded correlated nextIndex/matchIndex pass FR-006/AC-006/T-006. Five replayed replication seeds, WAL cutpoints, follower restart/loopback and previous regressions/race pass. Known commit checkpoints are preserved and frozen. M07 commit/current-term rule/apply are NOT STARTED.
 
-## M07 final outcome — 20 November 2026
+## M07 final outcome — REV-003
 
 [M07 COMPLETED](milestone-m07.md): current-term quorum commit with synchronized M03 checkpoint, verified-prefix follower propagation, unchanged M02 worker plus noop/mutation adapter, separate scheduled/completed cursors and fresh committed-prefix replay. T-007/T-008 and the M07 C-03 backlog obligation pass; old-term-majority counterexample, 5→7 blocked apply, committed ghost/three models, checkpoint cuts and real failover/CAS have evidence. M08 NOT STARTED. M09 retains complete server/process recovery/MVP; this phase implements only the fresh-machine library reconstruction required for committed application.
 
-## M08 final outcome — 21 November 2026
+## M08 final outcome — REV-004
 
 [M08 COMPLETED](milestone-m08.md): PUT/DELETE HTTP, bounded admission, deadlines with proven not_admitted versus unknown, exact applied-result/leadership authorization, single-attempt test client and checked OpenAPI 3.1/HTTP fixtures. M07 review/regression found no blocking defect. Only the official T-009/T-012 subset is closed; GET remains M10, sessions/CAS M11. C-01 subset fulfilled, later gates unchanged. M09 NOT STARTED; no CLI/process-recovery MVP, measurements or Git commit.
 
-## M09 final outcome — 22 November 2026
+## M09 final outcome — REV-005
 
 [M09 COMPLETED](milestone-m09.md): executable three-process PUT/DELETE MVP, explicit bootstrap/restart, signal/terminal lifecycle, real follower/leader/all-process crash recovery and committed-only reconstruction. FR-014/AC-014/T-014 and FR-018/AC-018/T-018 pass, plus the NFR-003/AC-023/T-023 roadmap subset. M08 review found no blocker; canonical/HTTP formats unchanged. GET-based full durability evidence remains after M10, snapshot gates M13. M10 NOT STARTED; no GET, CAS, deduplication or ReadIndex.
 
-## M10 final outcome — 22 November 2026
+## M10 final outcome — REV-005
 
 [M10 COMPLETED](milestone-m10.md): current-term logged GET, exact-slot result capture through unchanged M02, existing durable quorum/checkpoint and owner completion fence, strict HTTP/Client.Get and extended OpenAPI/GET fixtures. FR-019/AC-019/T-019 and GET FR-009/AC-009/T-009 pass with seeded stale-leader/committed-ghost histories, gated application, independent small-history counterexample checking and real failover/minority/process-restart GETs. M09 review found no blocker; original formats/fixtures preserved. M11 NOT STARTED: CAS HTTP and replicated sessions/dedup remain there. General checker/snapshot/measurement gates unchanged.
 
-## M11 final outcome — 22 November 2026
+## M11 final outcome — REV-005
 
 [M11 COMPLETED](milestone-m11.md): atomic CAS HTTP and M02-owned bounded sessions, deterministic committed-prefix replay, original-result retry through a fresh quorum/fence, tested lost response/failover/concurrency/all-process recovery. FR-010/AC-010/T-010, FR-011/AC-011/T-011 and FR-012/AC-012/T-012 pass. Explicit v2 configuration/identity/application header preserves historical v1 meaning; new directories required, no migration. Original fixtures and M10 GET remain valid. M10 review found no blocker. C-03 later snapshot/checker gates remain open. M12 NOT STARTED; only its preliminary input readiness was reviewed.
 
-## M12 final outcome — 22 November 2026
+## M12 final outcome — REV-005
 
 [M12 COMPLETED](milestone-m12.md): explicit simulator with actual core/M02, versioned scenario/manifest and replay without fresh choices plus first-divergence detection, separate crash models and bounded network/storage faults; redacted JSON logs, local metrics and optional rotation separate from data. FR-017/AC-017/T-017, FR-020/AC-020/T-020 and NFR-008/AC-028/T-028 satisfied. M11 review confirms sessions/CAS/v2; progress-publication-before-notification window corrected without algorithm or fixture changes. M13 NOT STARTED: snapshot/session handoff, generations and installation require the next gate; M14 checker and M15 measurements unchanged.
 
-## Pre-M13 readiness — 22 November 2026
+## Pre-M13 readiness — REV-005
 
 [M12 review and snapshot gates](pre-m13-review.md): CONDITIONALLY READY. C-01/OQ-05 RESOLVED in design; existing C-02/OQ-01 contract/primitives confirmed, new generation path CONDITIONALLY READY; C-03 snapshot CONDITIONALLY READY, T-015/T-016/T-026 still NOT RUN. Two M12 metrics/replay bugs reproduced/fixed; progress-publication order retained. A future assignment may start codec/vectors, in-memory capture and isolated barrier checks; active writer/compaction/install/stateful-recovery integration requires the listed evidence. This review neither starts M13 nor closes its tests. M13 and M14 NOT STARTED.
 
-## M13 Phase A — 22 November 2026
+## M13 Phase A — REV-005
 
 [Report](milestone-m13-preliminary.md): PRELIMINARY PHASE COMPLETED; codec, atomic capture and isolated restore verified. M13 PARTIALLY COMPLETED. C-01/OQ-05 isolated conformance verified; C-02/OQ-01 new generations and C-03 CONDITIONALLY READY. T-015/T-016/T-026 open. Runtime snapshot/compaction/install/recovery require a new assignment and their respective evidence; M14 NOT STARTED.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [Phase B](milestone-m13-persistence.md) adds isolated evidence for writing/rereading, CURRENT, retained generations, fresh recovery without suffix replay, 16 cutpoints and two process exits before/after rename. T-015/AC-015/FR-015: persistence and dedup, not transfer/installation. T-016/AC-016/FR-016: isolated publication, not cleanup/compaction/live switch. T-026/AC-026/NFR-006: old+new+staging reservation and simulated quotas, not RSS/CPU report or runtime admission. C-01/OQ-05 RESOLVED; isolated C-02/OQ-01 VERIFIED but integration and C-03 CONDITIONALLY READY. M13 PARTIALLY COMPLETED, full criteria open, M14 not started.
 
-## M13 Phase C — 23 November 2026
+## M13 Phase C — REV-006
 
 [Phase C](milestone-m13-runtime-recovery.md) is RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted restores S and applies only S+1..C through M02, then drains/closes the isolated worker before a fresh applier at C. WAL and snapshot validated under continuous LOCK. Startup is explicit through node.StartAPIWithSnapshotRecovery for v2; ordinary StartAPI/CLI retain the base-zero guard. No fallback on corrupt CURRENT/snapshot. KV/sessions, hard state and A=L=C verified with follower/leader/all-process crash/restarts. C-01/OQ-05 confirmed; recovery C-02/OQ-01 subset verified, overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open: compaction, cleanup and InstallSnapshot unimplemented. M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase D — 23 November 2026
+## M13 Phase D — REV-006
 
 [Phase D](milestone-m13-compaction-preliminary.md) is ISOLATED COMPACTION PHASE COMPLETED: approved base-S representation, candidate from actual isolated apply and field-by-field proof against full replay. Publication/recovery reuse B/C in test directories; sources and previous generations retained, no WAL repair in D proofs. PrepareCompaction is memory-only; private orchestration has no runtime callers. StartAPIWithSnapshotRecovery unchanged. C-01/OQ-05 confirmed, isolated C-02/OQ-01 evidence added; overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 open. InstallSnapshot, live compaction, GC and prefix deletion unimplemented; M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
 The full official definitions remain unchanged: T-015 requires far-behind follower installation with chunk retries/term change; T-016 publication **and cleanup** cutpoints; T-026 dataset/queue/disk quota errors with RSS, CPU and peak-space evidence. E adds isolated transfer/epoch/suffix/dedup and persistence/handoff faults to A–D evidence. Remaining: ordinary RPC/replication integration, live compaction/deletion/GC, runtime quota interactions and measured resource report. Compacted logical state enables transfer; GC is not needed for isolated receipt, but cleanup must exist before its safety criterion can pass. Detailed matrix and real results are in the E report.
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
 Official objectives remain: T-015 far-behind installation with chunk retries/term change; T-016 every publication/cleanup cutpoint; T-026 deterministic dataset/queue/disk refusal plus RSS/CPU/peak-space evidence. F adds controlled RPC, concurrent handoff, real process recovery and original CAS/fresh GET continuation to A–E evidence. Broader combined runtime faults, live compaction/deletion/cleanup and full resource evidence remain open. GC is unnecessary to transfer a prepared image, but its own cleanup safety cannot pass before implementation. The phase report distinguishes real network tests from isolated fault regressions.
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Official objectives unchanged: T-015 lagging follower/chunk retries/term change; T-016 every publication AND cleanup cutpoint; T-026 quota errors plus RSS/CPU/peak space. A–F evidence is extended with live final-barrier metadata/suffix, non-rewound maps, pinned transfer, all-node restart and process-fault comparisons. Full criteria remain open for combined acceptance, deletion/cleanup and resource reporting. The G report separates switch safety, replication safety and unverified deletion safety, and provides the observable prerequisites/test matrix for a future authorized GC phase without choosing a new retention rule.
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Official T-015 still requires far-behind installation with chunk retries/term change; T-016 every publication/cleanup cutpoint; T-026 quota errors plus RSS/CPU/peak-space evidence. H adds bounded deterministic planning, declared dependency protection and stale-observation tests to A–G evidence. Cleanup/deletion/partial-GC recovery and runtime pin coordination are NOT RUN; no full criterion closes. First next prerequisite is an approved retention/eligibility and ownership protocol, not a green planner test or a new numerical rule inferred from disk pressure.
 
 
-## M13 Phase K — Offline GC in the test harness, 30 November 2026
+## M13 Phase K — Offline GC in the test harness, REV-008
 
 The [K report](milestone-m13-offline-gc-integration.md) records the seven J approvals and the test-only adapter: three owned nodes fully stopped, three existing LOCKs retained, preview and explicit H.1 execution on one target G. Gate 1 without unlink passed before Gate 2; complete/partial cleanup, A/B diagnosis, majority restart, original CAS outcomes and lagging follower with lost ACK/term change checked. Final results and commands are in the report. H.1 unchanged; I proposals remain PROPOSED. M13 **PARTIALLY COMPLETED**, C-01 confirmed, C-02/C-03 **CONDITIONALLY READY**, full T-015/T-016/T-026 **OPEN**. Written compaction trigger, full original acceptance, operational startup and resources remain separate; no runtime GC/CLI, real-root adoption, B fallback or persistent fence authorized. M14 not started; additional budget €0, no commit.
 
 
-## M13 Phase L — Audit complete, trigger approval required, 30 November 2026
+## M13 Phase L — Audit complete, trigger approval required, REV-008
 
 The [L gap matrix](milestone-m13-completion-gap-matrix.md) reconstructs original requirements/tests, A–K evidence and minimal sequence: decisions, controlled implementation, acceptance/faults, quotas/peak, gates and separate operational activation. The [trigger proposal](milestone-m13-compaction-trigger.md) retains 6 MiB physical WAL or 2,000 entries, applied progress, one compaction and >=30 s; measurement/events/roles/interval/retry/restart need eight PROPOSED decisions, without activation. No code changed. A concrete T-016 gap also remains: M12 lacks the abstract snapshot/namespace model, separate from verified process-crash tests. A–K regressions, targeted race, vet, ARM64 build and fixtures PASS; these are not new-trigger tests. Phase L **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED**; M13 **PARTIALLY COMPLETED**, C-01 confirmed, C-02/C-03 **CONDITIONALLY READY**, full T-015/T-016/T-026 **OPEN**. No new runtime-GC/CLI requirement; ordinary startup, H.1/J ACCEPTED and I PROPOSED unchanged. M14 not started, complete measurements remain M15, budget €0, no L commit.
 
-## M13 — Final operational closure, 5 December 2026
+## M13 — Final operational closure, REV-010
 
 **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Report/commands/evidence](milestone-m13-operational-closure.md): managed v2 bootstrap/recovery/L.2 C/F/G trigger/InstallSnapshot/nonzero-base failover-restart, offline H.1/J with provenance/locks/persistent fencing/supervisor crash/explicit resolution verified. T-015/T-016 and M13 T-026 subset satisfied within stated limits; full resource/report T-026 remains M15, general C-03/checker M14. M14/M15 not started. No runtime GC/arbitrary adoption/migration/fallback/new physical guarantee. Earlier dated partial outcomes are historical records, not current state.
 
-## M14 Phase A — 5 December 2026
+## M14 Phase A — REV-010
 
 **M14 FIRST INCREMENT COMPLETED**, overall milestone **PARTIALLY COMPLETED**. [Independent checker and evidence](milestone-m14-initial-increment.md): observational NFR-001/AC-021/T-021 subset, retained committed ghost in the checker, absolute indices, diagnostic counterexamples and unchanged M12 replay. INV-06, KV/dedup and unproven snapshot prefixes remain INCONCLUSIVE. C-03 CONDITIONALLY READY; full T-021 and T-022/T-024/T-030/T-031 open. M13 COMPLETED retained; M15 not started, cost €0, no commit.
 
-## M14 — Final acceptance, 8 December 2026
+## M14 — Final acceptance, REV-012
 
 **M14 COMPLETED — ACCEPTANCE VERIFIED**. The [final report](milestone-m14-final-acceptance.md) closes both remainders: independent complete committed-history comparison in actual leaders through compaction/InstallSnapshot/failover/recovery and managed correlation between persistence, CURRENT publication, writer, final ack, Raft progress, apply and HTTP. NFR-001/AC-021/T-021, T-022/T-024/T-030/T-031 verified within original scope, and C-03 within its gates; no general formal proof or new physical guarantee. Complete suite and targeted race PASS; historical TIMEOUT90s retained. M13 remains COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED; M15 not started. Earlier M14 sections retain historical results. No agent commit; additional cost €0.
 
-## M15 — Measurement acceptance, 8 December 2026
+## M15 — Measurement acceptance, REV-012
 
 **M15 COMPLETED — ACCEPTANCE VERIFIED**. [Report and samples](milestone-m15-acceptance.md): NFR-005/AC-025/T-025 and NFR-006/AC-026/T-026 verified through nine actual managed windows, mean/p95/p99, CPU/RSS/heap/disk, original quota errors and separately measured compaction/InstallSnapshot/failover/recovery/offline-GC cycle. No arbitrary threshold or saturation capacity inferred from bounded offered load; sampled peaks and fencing-certificate cost explicit. Complete suite90.372s, targeted race, vet/build/fixtures/parity PASS. M13/M14 preserved; M16 not started. Production/ADRs/formats unchanged, no commit, cost €0.
 
-## M16 — Demo and delivery acceptance, 8 December 2026
+## M16 — Demo and delivery acceptance, REV-012
 
 **M16 COMPLETED — ACCEPTANCE VERIFIED**. [Final package](milestone-m16-acceptance.md): local D-01–D-09 demonstration with external network denial PASS, replay and scoped independent classifications, bilingual review T-027 and dependency/license/cost inventory T-032. Final NFR-011/AC-031/T-031 presentation verified. Latest launcher completed in 14.475s; complete suite, targeted race, vet/build/fixtures and process census PASS within their scopes. Initial corrected wrapper race result and historical TIMEOUT retained. M13/M14/M15 preserved; no runtime GC or new physical guarantee. No commit, additional cost €0.

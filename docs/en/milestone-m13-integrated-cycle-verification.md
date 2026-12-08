@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-integrated-cycle-verification.md) · [Gate 1 matrix](milestone-m13-integrated-acceptance-matrix.md)
 
-1 December 2026. **M13 INTEGRATED ACCEPTANCE SUBSET VERIFIED.** Gate 1 **INTEGRATED ACCEPTANCE TESTING AUTHORIZED**; Gate 2 verified within the scope below. Overall M13 **PARTIALLY COMPLETED**. The new test establishes neither universal P2, physical crash behavior, nor full T-015/T-016/T-026 acceptance.
+REV-009. **M13 INTEGRATED ACCEPTANCE SUBSET VERIFIED.** Gate 1 **INTEGRATED ACCEPTANCE TESTING AUTHORIZED**; Gate 2 verified within the scope below. Overall M13 **PARTIALLY COMPLETED**. The new test establishes neither universal P2, physical crash behavior, nor full T-015/T-016/T-026 acceptance.
 
 ## Configuration and activation
 

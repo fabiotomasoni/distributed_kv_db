@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-gc-isolated.md)
 
-**29 novembre 2026 — ISOLATED GC PHASE COMPLETED. M13 PARTIALLY COMPLETED; GC runtime BLOCKED; M14 NOT STARTED.** Revisione iniziale pulita `39d04fb`. Il responsabile nell’incarico H.3 approva esplicitamente tutte le otto decisioni H.1 e autorizza separatamente i due gate implementativi su dati sintetici. Nessuna divergenza sostanziale rispetto agli emendamenti approvati rilevata. Nessun commit Git.
+**REV-007 — ISOLATED GC PHASE COMPLETED. M13 PARTIALLY COMPLETED; GC runtime BLOCKED; M14 NOT STARTED.** Revisione iniziale pulita `39d04fb`. Il responsabile nell’incarico H.3 approva esplicitamente tutte le otto decisioni H.1 e autorizza separatamente i due gate implementativi su dati sintetici. Nessuna divergenza sostanziale rispetto agli emendamenti approvati rilevata. Nessun commit Git.
 
 ## Registro approvazioni e autorità
 

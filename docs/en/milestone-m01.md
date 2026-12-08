@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m01.md)
 
-**Status: COMPLETED — 19 November 2026. M02 has not started.**
+**Status: COMPLETED — REV-002. M02 has not started.**
 
 ## Scope checked before implementation
 
@@ -23,7 +23,7 @@ Implemented only the local `(map, logicalBytes)` projection. Sessions, client co
 | [limits_test.go](../../internal/statemachine/limits_test.go) | Exact value, key-count and logical-byte limits, and released quota. |
 | [determinism_test.go](../../internal/statemachine/determinism_test.go) | Independent list/string oracle, replay and independent instances. |
 
-Also updated the root README, shared docs index and, in both languages, the index, overview, roadmap, data-model, architecture, development-guide, testing-strategy, acceptance-criteria and traceability. Reports dated 18 November remain historical design-phase evidence rather than descriptions of current code. This report and the roadmap give current progress.
+Also updated the root README, shared docs index and, in both languages, the index, overview, roadmap, data-model, architecture, development-guide, testing-strategy, acceptance-criteria and traceability. Reports dated REV-001 remain historical design-phase evidence rather than descriptions of current code. This report and the roadmap give current progress.
 
 ## Local Go interface
 

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m15-acceptance.md)
 
-8 dicembre 2026. **M15 COMPLETED — ACCEPTANCE VERIFIED**, nel perimetro originale NFR-005/AC-025/T-025 e NFR-006/AC-026/T-026. M13 e M14 conservano l'accettazione documentata. M16 non iniziata. Costo aggiuntivo **€0**. Nessuna ottimizzazione o modifica al codice di produzione.
+REV-012. **M15 COMPLETED — ACCEPTANCE VERIFIED**, nel perimetro originale NFR-005/AC-025/T-025 e NFR-006/AC-026/T-026. M13 e M14 conservano l'accettazione documentata. M16 non iniziata. Costo aggiuntivo **€0**. Nessuna ottimizzazione o modifica al codice di produzione.
 
 ## Baseline e deliverable
 

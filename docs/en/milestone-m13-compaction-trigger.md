@@ -2,11 +2,11 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-compaction-trigger.md) · [Remaining-requirements matrix](milestone-m13-completion-gap-matrix.md)
 
-**L.3 ratification — 1 December 2026: ACCEPTED.** The owner individually approves all eight decisions, N/P/W/R/D/X, all 24 transitions, timer/pending, Evaluate/Rearm, A–H classes and V01–V24 exactly within verified L.2 scope against this baseline. PROPOSED/PENDING APPROVAL wording below preserves L/L.2 history and is superseded only in status by this ratification. Design approval is distinct from outcomes: subsequent implementation/checks are in the [L.3 report](milestone-m13-compaction-trigger-implementation.md). H.1/J ACCEPTED and I PROPOSED unchanged.
+**L.3 ratification — REV-009: ACCEPTED.** The owner individually approves all eight decisions, N/P/W/R/D/X, all 24 transitions, timer/pending, Evaluate/Rearm, A–H classes and V01–V24 exactly within verified L.2 scope against this baseline. PROPOSED/PENDING APPROVAL wording below preserves L/L.2 history and is superseded only in status by this ratification. Design approval is distinct from outcomes: subsequent implementation/checks are in the [L.3 report](milestone-m13-compaction-trigger-implementation.md). H.1/J ACCEPTED and I PROPOSED unchanged.
 
-**L.2 revision — 1 December 2026: TRIGGER PROPOSAL READY FOR HUMAN APPROVAL.** All eight decisions remain PROPOSED / PENDING APPROVAL. Phase L text/checks below are retained as historical baseline; the final L.2 section completes scheduling rules, without implementation.
+**L.2 revision — REV-009: TRIGGER PROPOSAL READY FOR HUMAN APPROVAL.** All eight decisions remain PROPOSED / PENDING APPROVAL. Phase L text/checks below are retained as historical baseline; the final L.2 section completes scheduling rules, without implementation.
 
-30 November 2026. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED.** **PROPOSED** decision document, not an ACCEPTED amendment. It provides a concrete proposal to resolve ambiguities in the existing contract; none of the new rules below is implemented or automatically approved by assignment L.
+REV-008. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED.** **PROPOSED** decision document, not an ACCEPTED amendment. It provides a concrete proposal to resolve ambiguities in the existing contract; none of the new rules below is implemented or automatically approved by assignment L.
 
 ## Contract found and classification
 
@@ -133,7 +133,7 @@ No code changed, component implemented or new activation. No new deletion, runti
 
 **Phase L: AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED. M13: PARTIALLY COMPLETED.** Further work requires the owner's disposition on the eight PROPOSED rows, then authorization to implement the resulting contract. No initial commit is requested: a Git baseline already exists. No Git commit made by L. Delivery ends with these documents, without starting implementation or M14.
 
-## L.2 revision — 1 December 2026: complete PROPOSED volatile contract
+## L.2 revision — REV-009: complete PROPOSED volatile contract
 
 **TRIGGER PROPOSAL READY FOR HUMAN APPROVAL. All eight decisions remain PROPOSED / PENDING APPROVAL.** This section resolves both L.1 gaps and supersedes earlier incomplete scheduling/retry descriptions, not ACCEPTED contracts. The L.1 review is in the conversation; no standalone repository document was found. L.2 baseline: HEAD `abd3dcf`, initially clean working tree. L.2 implies no approval, implementation, executable test or activation.
 
@@ -271,7 +271,7 @@ L.2 performed reading/semantic review, link/anchor, table, IT/EN parity, ID and 
 
 **L.2 outcome: TRIGGER PROPOSAL READY FOR HUMAN APPROVAL.** Both gaps closed in the proposal; no remaining DECISION GAP within the defined test scope, no ACCEPTED rule changed. Eight decisions still PROPOSED / PENDING APPROVAL; implementation conditional on approval/resulting authorization. M13 PARTIALLY COMPLETED; C-01 conformance confirmed, C-02/C-03 CONDITIONALLY READY, full T-015/T-016/T-026 OPEN/PARTIAL. Runtime GC inactive; M14 not started. Additional budget €0, no Git commit.
 
-## Decision 8 operational extension — 5 December 2026
+## Decision 8 operational extension — REV-010
 
 **OP-M13-01 ACCEPTED**, explicit FINAL OPERATIONAL CLOSURE mandate: supported managed v2 reuses L.2 without changing thresholds/states/transitions/cooldown/Evaluate-Rearm/quotas/serialization. Activation extends beyond harness only to roots created/registered by new leased/fenced OP-M13-02 lifecycle. Reduced values/faults/synthetic clocks remain test-only; CLI defaults6MiB/2000/30000ms. Compaction remains nondestructive, no runtime GC. [Evidence/usage](milestone-m13-operational-closure.md). Previous L/L.2 sections remain historical records.
 

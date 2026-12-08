@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-final-acceptance.md) · [N matrix](milestone-m13-integrated-acceptance-matrix.md)
 
-**5 December 2026 — M13 BLOCKED — EXACT CLOSURE BLOCKERS IDENTIFIED.** The already authorized executable scope is verified; the remaining blocker is operational activation of the version with compactable storage. No new recovery/safety defect demonstrated. This is not a generic testing deferral: missing reporting and measurement checks were completed here. No new policy is approved.
+**REV-010 — M13 BLOCKED — EXACT CLOSURE BLOCKERS IDENTIFIED.** The already authorized executable scope is verified; the remaining blocker is operational activation of the version with compactable storage. No new recovery/safety defect demonstrated. This is not a generic testing deferral: missing reporting and measurement checks were completed here. No new policy is approved.
 
 ## Baseline and original requirements
 

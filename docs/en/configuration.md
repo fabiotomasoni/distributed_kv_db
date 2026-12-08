@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/configuration.md)
 
-**20 November 2026 — implemented in M04.**
+**REV-003 — implemented in M04.**
 
 ## Input and immutable ownership
 

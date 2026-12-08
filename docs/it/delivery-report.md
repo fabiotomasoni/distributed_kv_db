@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/delivery-report.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Risultato iniziale 0.1 e architettura
 

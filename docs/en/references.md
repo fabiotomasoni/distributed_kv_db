@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/references.md)
 
-**Status: pre-implementation design, revision 0.2 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.2 — REV-001. No functionality or measurement has been verified.**
 
 ## Provenance and verification
 
@@ -28,7 +28,7 @@ Primary sources accessed on the web on **18 November 2026**: documents were acce
 
 APFS/SSD power-loss behavior, directory sync and macOS locking on the actual machine have not been experimentally verified. No hardware source is presented as proof of that guarantee. M03 requires platform-documentation verification and process tests; if a future source is inaccessible, record it as unverified with date and open question. Retain the URL and version used without vendoring whole copyrighted texts.
 
-## Platform sources checked for C-02 — 19 November 2026
+## Platform sources checked for C-02 — REV-002
 
 The following primary sources were read during this review, without copying complete texts. Archival API pages are not proof of support on current APFS; the [contract](macos-storage-contract.md) records limitations and pending tests.
 

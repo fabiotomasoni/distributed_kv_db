@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m16-acceptance.md)
 
-8 December 2026. **M16 COMPLETED — ACCEPTANCE VERIFIED**. Implementation, delivery artifacts and final integrated execution of the latest launcher are verified within the original local demonstration scope. No later milestone started; additional cost **€0**; no Git commit.
+REV-012. **M16 COMPLETED — ACCEPTANCE VERIFIED**. Implementation, delivery artifacts and final integrated execution of the latest launcher are verified within the original local demonstration scope. No later milestone started; additional cost **€0**; no Git commit.
 
 ## Baseline and official scope
 

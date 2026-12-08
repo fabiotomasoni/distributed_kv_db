@@ -2,9 +2,9 @@
 
 [Index](README.md) · [Italiano](../it/pre-m13-offline-gc-review.md)
 
-> Historical Phase K note, 30 November 2026: the owner ratified all seven J decisions. The J appendices of ADR-005/ADR-010 are now ACCEPTED. PROPOSED/NOT RUN statements below describe the state at the end of J; see the [K report](milestone-m13-offline-gc-integration.md) for subsequent implementation and evidence. H.1 unchanged; I proposals still PROPOSED.
+> Historical Phase K note, REV-008: the owner ratified all seven J decisions. The J appendices of ADR-005/ADR-010 are now ACCEPTED. PROPOSED/NOT RUN statements below describe the state at the end of J; see the [K report](milestone-m13-offline-gc-integration.md) for subsequent implementation and evidence. H.1 unchanged; I proposals still PROPOSED.
 
-**30 November 2026 — OFFLINE PARTIALLY COMPATIBLE. OFFLINE GC PROPOSAL READY FOR APPROVAL within the bounded first integration below. All new decisions PROPOSED / PENDING APPROVAL.** M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED. No implementation, storage mutation, test execution involving storage or Git commit.
+**REV-008 — OFFLINE PARTIALLY COMPATIBLE. OFFLINE GC PROPOSAL READY FOR APPROVAL within the bounded first integration below. All new decisions PROPOSED / PENDING APPROVAL.** M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED. No implementation, storage mutation, test execution involving storage or Git commit.
 
 ## Entry state, authority and scope
 

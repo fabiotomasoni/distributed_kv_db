@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m04.md)
 
-**20 novembre 2026 — COMPLETED nel perimetro ufficiale M04. M05 NOT STARTED.**
+**REV-003 — COMPLETED nel perimetro ufficiale M04. M05 NOT STARTED.**
 
 ## Perimetro, prerequisiti e decisione
 
@@ -92,6 +92,6 @@ Budget **0 € aggiuntivi**, solo lavoro locale con libreria standard, nessun pa
 
 Verifiche documentazione: controllati 116 file Markdown, 57 coppie lingua, collegamenti relativi, struttura tabelle/fence, parità esempi tecnici e link reciproci lingua senza errori strutturali. Equivalenza semantica rivista localmente; nessuna certificazione esterna o rendering visivo Mermaid.
 
-## Follow-up consegna M05 — 20 novembre 2026
+## Follow-up consegna M05 — REV-003
 
 La relazione M04 sopra registra la propria consegna. [M05 ora completata](milestone-m05.md) usa interfacce configurazione/protocollo/trasporto/storage esistenti; solo il lifecycle nodo acquisisce integrazione elettorale opzionale. Implementazioni/fixture M04 e regressione sequenza-coda WAL invariate e nuovamente superate. M06 non iniziata.

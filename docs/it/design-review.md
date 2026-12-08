@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/design-review.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Esito della revisione di progetto
 
@@ -38,7 +38,7 @@ Stesso cambiamento per entrambe le lingue; un requisito ritirato mantiene ID e m
 
 ## Registro storico della prima consegna 0.1
 
-Controllo locale del 18 novembre 2026: **96 file Markdown**, **47 coppie linguistiche**, **895 collegamenti relativi risolti**, **14 blocchi JSON validi**, **13 coppie di esempi tecnici non Mermaid identiche**, **nove coppie di diagrammi con struttura corrispondente**. Cataloghi: 32 requisiti, 32 AC e 32 test previsti, tutti coperti dalla matrice. Esito dei controlli strutturali: **zero errori rilevati**. Questo esito riguarda documenti, non test applicativi.
+Controllo locale del REV-001: **96 file Markdown**, **47 coppie linguistiche**, **895 collegamenti relativi risolti**, **14 blocchi JSON validi**, **13 coppie di esempi tecnici non Mermaid identiche**, **nove coppie di diagrammi con struttura corrispondente**. Cataloghi: 32 requisiti, 32 AC e 32 test previsti, tutti coperti dalla matrice. Esito dei controlli strutturali: **zero errori rilevati**. Questo esito riguarda documenti, non test applicativi.
 
 ## Esito dell’audit successivo 0.2
 
@@ -46,7 +46,7 @@ Il controllo strutturale iniziale non escludeva problemi semantici: l’[audit a
 
 ## Decisioni correnti prima di M03
 
-19 novembre 2026: [revisione e confine esatto di readiness](pre-m03-review.md). Schemi storage e fixture byte OQ-05/C-01 risolti; configurazione/protocollo M04 e OpenAPI M08 ancora pendenti. Fonti piattaforma e scelte provvisorie adattatore OQ-01/C-02 documentate; validazione reale directory/lock/rename/errori resta aperta, all’inizio tramite test isolati M03. Soltanto quel lavoro limitato conformità/capacità è condizionatamente ammissibile; integrazione storage attende evidenze, gate durabilità M03/M09 conservati. Nessun cambiamento OQ-02/03/04/06/07 o autorizzazione a implementare qui M03.
+REV-002: [revisione e confine esatto di readiness](pre-m03-review.md). Schemi storage e fixture byte OQ-05/C-01 risolti; configurazione/protocollo M04 e OpenAPI M08 ancora pendenti. Fonti piattaforma e scelte provvisorie adattatore OQ-01/C-02 documentate; validazione reale directory/lock/rename/errori resta aperta, all’inizio tramite test isolati M03. Soltanto quel lavoro limitato conformità/capacità è condizionatamente ammissibile; integrazione storage attende evidenze, gate durabilità M03/M09 conservati. Nessun cambiamento OQ-02/03/04/06/07 o autorizzazione a implementare qui M03.
 
 ## Stato preliminare M03 corrente
 

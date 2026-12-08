@@ -2,9 +2,9 @@
 
 [Index](README.md) · [Italiano](../it/testing-strategy.md)
 
-**Current reading — 8 December 2026:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
+**Current reading — REV-012:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
 
-**Updated: 20 November 2026 — local M01/M02/M03 implemented and checked; distributed specifications remain design work.**
+**Updated: REV-003 — local M01/M02/M03 implemented and checked; distributed specifications remain design work.**
 
 ## Layers and reference model
 
@@ -87,7 +87,7 @@ T-008/M02 and T-018/M02 Passed: 20 new tests; full suite repeated three times, t
 
 ## Pre-M03 review evidence
 
-19 November 2026: [M02 re-review](pre-m03-review.md) reproduced the sole uncovered cancellation-after-copy return and added a deterministic test. 21 applier tests now pass with 100.0% statement coverage; M01 remains 12 tests/44 subcases, 100.0%. One targeted race run passed. Static format vectors pass arithmetic/checksum checks, not recovery execution. [C-02 finite plan](macos-storage-contract.md) defines future isolated platform tests; no M03 test or OS/power-loss experiment ran.
+REV-002: [M02 re-review](pre-m03-review.md) reproduced the sole uncovered cancellation-after-copy return and added a deterministic test. 21 applier tests now pass with 100.0% statement coverage; M01 remains 12 tests/44 subcases, 100.0%. One targeted race run passed. Static format vectors pass arithmetic/checksum checks, not recovery execution. [C-02 finite plan](macos-storage-contract.md) defines future isolated platform tests; no M03 test or OS/power-loss experiment ran.
 
 ## Subsequent preliminary M03 evidence
 
@@ -141,42 +141,42 @@ The [pre-M13 review](pre-m13-review.md) contains the future T-015/T-016/T-026 ma
 
 [M13 Phase A report](milestone-m13-preliminary.md): PRELIMINARY PHASE COMPLETED, overall M13 PARTIALLY COMPLETED. T-015/AC-015: codec/atomic copy/isolated restore/sessions verified, not follower transfer or term change during install. T-016/AC-016: image integrity/rejection verified; no new publication/generation/switch/crash recovery, criterion open. T-026/AC-026: in-memory 4 MiB/10000-key/16 KiB-value/1024-session limits, <=8 MiB image and single-capacity copy control verified; directory peak, physical reserves, RAM/CPU/SSD not measured. C-01 design RESOLVED with verified isolated codec conformance; C-02/OQ-01 extension and C-03 snapshot CONDITIONALLY READY. No complete gate closed from a subset; M14 not started.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [Phase B](milestone-m13-persistence.md) adds isolated evidence for writing/rereading, CURRENT, retained generations, fresh recovery without suffix replay, 16 cutpoints and two process exits before/after rename. T-015/AC-015/FR-015: persistence and dedup, not transfer/installation. T-016/AC-016/FR-016: isolated publication, not cleanup/compaction/live switch. T-026/AC-026/NFR-006: old+new+staging reservation and simulated quotas, not RSS/CPU report or runtime admission. C-01/OQ-05 RESOLVED; isolated C-02/OQ-01 VERIFIED but integration and C-03 CONDITIONALLY READY. M13 PARTIALLY COMPLETED, full criteria open, M14 not started.
 
-## M13 Phase C — 23 November 2026
+## M13 Phase C — REV-006
 
 [Phase C](milestone-m13-runtime-recovery.md) is RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted restores S and applies only S+1..C through M02, then drains/closes the isolated worker before a fresh applier at C. WAL and snapshot validated under continuous LOCK. Startup is explicit through node.StartAPIWithSnapshotRecovery for v2; ordinary StartAPI/CLI retain the base-zero guard. No fallback on corrupt CURRENT/snapshot. KV/sessions, hard state and A=L=C verified with follower/leader/all-process crash/restarts. C-01/OQ-05 confirmed; recovery C-02/OQ-01 subset verified, overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open: compaction, cleanup and InstallSnapshot unimplemented. M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase D — 23 November 2026
+## M13 Phase D — REV-006
 
 [Phase D](milestone-m13-compaction-preliminary.md) is ISOLATED COMPACTION PHASE COMPLETED: approved base-S representation, candidate from actual isolated apply and field-by-field proof against full replay. Publication/recovery reuse B/C in test directories; sources and previous generations retained, no WAL repair in D proofs. PrepareCompaction is memory-only; private orchestration has no runtime callers. StartAPIWithSnapshotRecovery unchanged. C-01/OQ-05 confirmed, isolated C-02/OQ-01 evidence added; overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 open. InstallSnapshot, live compaction, GC and prefix deletion unimplemented; M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
 The full official definitions remain unchanged: T-015 requires far-behind follower installation with chunk retries/term change; T-016 publication **and cleanup** cutpoints; T-026 dataset/queue/disk quota errors with RSS, CPU and peak-space evidence. E adds isolated transfer/epoch/suffix/dedup and persistence/handoff faults to A–D evidence. Remaining: ordinary RPC/replication integration, live compaction/deletion/GC, runtime quota interactions and measured resource report. Compacted logical state enables transfer; GC is not needed for isolated receipt, but cleanup must exist before its safety criterion can pass. Detailed matrix and real results are in the E report.
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
 Official objectives remain: T-015 far-behind installation with chunk retries/term change; T-016 every publication/cleanup cutpoint; T-026 deterministic dataset/queue/disk refusal plus RSS/CPU/peak-space evidence. F adds controlled RPC, concurrent handoff, real process recovery and original CAS/fresh GET continuation to A–E evidence. Broader combined runtime faults, live compaction/deletion/cleanup and full resource evidence remain open. GC is unnecessary to transfer a prepared image, but its own cleanup safety cannot pass before implementation. The phase report distinguishes real network tests from isolated fault regressions.
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Official objectives unchanged: T-015 lagging follower/chunk retries/term change; T-016 every publication AND cleanup cutpoint; T-026 quota errors plus RSS/CPU/peak space. A–F evidence is extended with live final-barrier metadata/suffix, non-rewound maps, pinned transfer, all-node restart and process-fault comparisons. Full criteria remain open for combined acceptance, deletion/cleanup and resource reporting. The G report separates switch safety, replication safety and unverified deletion safety, and provides the observable prerequisites/test matrix for a future authorized GC phase without choosing a new retention rule.
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Official T-015 still requires far-behind installation with chunk retries/term change; T-016 every publication/cleanup cutpoint; T-026 quota errors plus RSS/CPU/peak-space evidence. H adds bounded deterministic planning, declared dependency protection and stale-observation tests to A–G evidence. Cleanup/deletion/partial-GC recovery and runtime pin coordination are NOT RUN; no full criterion closes. First next prerequisite is an approved retention/eligibility and ownership protocol, not a green planner test or a new numerical rule inferred from disk pressure.
 
-## M13 operational acceptance — 5 December 2026
+## M13 operational acceptance — REV-010
 
 **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**, within [operational final package](milestone-m13-operational-closure.md). M13 T-015/AC-015 verified; T-016/AC-016 verified in declared finite domain/new fencing/startup/offline-GC tests; M13 T-026/AC-026 quota/peak/install/compaction subset verified. RAM/CPU/full T-026/AC-026 report remain OPEN for M15 per roadmap. Original definitions above unchanged.66 cuts/1788 images/12 negative P2/CRC-A13 fail-closed retained; P1-final implies no total recoverability PASS. Runtime GC/arbitrary roots/physical guarantees/general M14 checker not accepted here.

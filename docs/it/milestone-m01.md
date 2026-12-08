@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m01.md)
 
-**Stato: COMPLETED — 19 novembre 2026. M02 non iniziata.**
+**Stato: COMPLETED — REV-002. M02 non iniziata.**
 
 ## Ambito verificato prima di implementare
 
@@ -23,7 +23,7 @@ Implementata soltanto la proiezione locale `(map, logicalBytes)`. Le sessioni, i
 | [limits_test.go](../../internal/statemachine/limits_test.go) | Limiti esatti di valori, numero chiavi e byte logici, rilascio delle quote. |
 | [determinism_test.go](../../internal/statemachine/determinism_test.go) | Oracle indipendente a lista/stringhe, replay e istanze indipendenti. |
 
-Aggiornati anche README principale, indice docs comune e, in entrambe le lingue, indice, overview, roadmap, data-model, architecture, development-guide, testing-strategy, acceptance-criteria e traceability. I rapporti del 18 novembre restano evidenze storiche della fase di progettazione, non descrizioni del codice corrente. Questa relazione e la roadmap riportano lo stato attuale.
+Aggiornati anche README principale, indice docs comune e, in entrambe le lingue, indice, overview, roadmap, data-model, architecture, development-guide, testing-strategy, acceptance-criteria e traceability. I rapporti del REV-001 restano evidenze storiche della fase di progettazione, non descrizioni del codice corrente. Questa relazione e la roadmap riportano lo stato attuale.
 
 ## Interfaccia Go locale
 

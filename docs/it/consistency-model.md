@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/consistency-model.md)
 
-**22 novembre 2026 — baseline GET nel log e PUT/DELETE implementata; contratto futuro completo sessioni/CAS/checker ancora ai gate.**
+**REV-005 — baseline GET nel log e PUT/DELETE implementata; contratto futuro completo sessioni/CAS/checker ancora ai gate.**
 
 ## Contratto osservabile
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m14-invariant-checker-integration.md) · [Historical first increment](milestone-m14-initial-increment.md)
 
-7 December 2026. **M14 IN PROGRESS — EXACT REMAINING REQUIREMENTS**. Apply events, contextual attestations, KV/session verification, independent history search and temporal persistence/quorum/ack checks are implemented. This is neither a preliminary audit nor an M14 closure declaration. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 not started.
+REV-011. **M14 IN PROGRESS — EXACT REMAINING REQUIREMENTS**. Apply events, contextual attestations, KV/session verification, independent history search and temporal persistence/quorum/ack checks are implemented. This is neither a preliminary audit nor an M14 closure declaration. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 not started.
 
 ## Baseline and official requirements
 

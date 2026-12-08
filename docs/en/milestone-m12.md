@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m12.md)
 
-**22 November 2026 — COMPLETED. M13 NOT STARTED.**
+**REV-005 — COMPLETED. M13 NOT STARTED.**
 
 ## Official scope and gates
 

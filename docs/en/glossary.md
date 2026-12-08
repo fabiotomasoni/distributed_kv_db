@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/glossary.md)
 
-**Status: pre-implementation design, revision 0.1 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.1 — REV-001. No functionality or measurement has been verified.**
 
 ## Shared terminology
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-gc-isolated.md)
 
-**29 November 2026 — ISOLATED GC PHASE COMPLETED. M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED.** Clean entry revision `39d04fb`. The project owner's H.3 assignment explicitly approves all eight H.1 decisions and separately authorizes the two implementation gates on synthetic data. No substantial divergence from the approved amendments was found. No Git commit.
+**REV-007 — ISOLATED GC PHASE COMPLETED. M13 PARTIALLY COMPLETED; runtime GC BLOCKED; M14 NOT STARTED.** Clean entry revision `39d04fb`. The project owner's H.3 assignment explicitly approves all eight H.1 decisions and separately authorizes the two implementation gates on synthetic data. No substantial divergence from the approved amendments was found. No Git commit.
 
 ## Approval record and authority
 

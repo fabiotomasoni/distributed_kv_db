@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/architecture-review.md)
 
-**Audit 0.2 — 18 November 2026. Documentation only; no application code or database results.**
+**Audit 0.2 — REV-001. Documentation only; no application code or database results.**
 
 ## A. Executive summary
 
@@ -220,7 +220,7 @@ New: [Italian audit](../it/architecture-review.md) and [English audit](../en/arc
 
 Final local check: **98 Markdown files**, **48 language pairs**, **1027 relative links**, **68 tables**, **14 JSON blocks** and **16 HTTP messages with verified Content-Length**. The 13 non-Mermaid technical examples match across languages; nine diagram pairs have corresponding structure. All 32 requirements retain primary ACs/tests in the matrix; IDs and section counts align. **Zero structural errors detected**, no removed document, no new non-document file. The 57 modified files were identified by comparing before/after digests because the repository still contains documents untracked by Git.
 
-Lightweight calculations performed: maximum compact CAS request is 44,116 bytes, above the old 32,768 cap and below the new 49,152; four 8 MiB files exhaust 33,554,432 bytes before control files. These check specification limits, not database benchmarks or tests. Reviewed Raft rules against Figure 2 and sections 5, 7, 8 of the [original paper](https://raft.github.io/raft.pdf); checked [etcd API guarantees](https://etcd.io/docs/v3.6/learning/api_guarantees/), [Go File.Sync](https://pkg.go.dev/os#File.Sync), [Go encoding/json](https://pkg.go.dev/encoding/json), [Go memory model](https://go.dev/ref/mem), [linearizability](https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf) and [crash consistency](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai). Sources accessed on 18 November 2026; local arguments/corrections are not experimental findings from those sources.
+Lightweight calculations performed: maximum compact CAS request is 44,116 bytes, above the old 32,768 cap and below the new 49,152; four 8 MiB files exhaust 33,554,432 bytes before control files. These check specification limits, not database benchmarks or tests. Reviewed Raft rules against Figure 2 and sections 5, 7, 8 of the [original paper](https://raft.github.io/raft.pdf); checked [etcd API guarantees](https://etcd.io/docs/v3.6/learning/api_guarantees/), [Go File.Sync](https://pkg.go.dev/os#File.Sync), [Go encoding/json](https://pkg.go.dev/encoding/json), [Go memory model](https://go.dev/ref/mem), [linearizability](https://cs.brown.edu/~mph/HerlihyW90/p463-herlihy.pdf) and [crash consistency](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai). Sources accessed on REV-001; local arguments/corrections are not experimental findings from those sources.
 
 Limitations: no dedicated Mermaid parser/rendering, only source and structure; no Go build, race detector, executable simulator/checker, benchmark, database-process crash or OS crash. Software does not exist. No actual-machine directory Sync, locking, APFS or power-loss validation. Mechanical parity does not certify semantic equivalence; translation review is manual, not external.
 
@@ -257,7 +257,7 @@ Before later phases close applicable C-01/C-02 gates and complete C-03 evidence 
 
 **No application code was written; no milestone was started.** No deployment, service, benchmark or paid infrastructure. Both languages were updated together; the audit ends with this documentation delivery.
 
-## H. Follow-up on 19 November 2026
+## H. Follow-up on REV-002
 
 The audit above is a historical record. The [pre-M03 review](pre-m03-review.md) independently re-examines actual M02 code and records current gate status: C-01 storage specification RESOLVED with checked static fixtures; C-02 documented choice CONDITIONALLY RESOLVED, actual adapter validation OPEN. Outcome CONDITIONALLY READY only for initial format conformance and isolated adapter tests in a future assignment. Before storage writer/publication integration require primitive/lock/error/visibility evidence; before M03/M09 acceptance retain T-013/T-023. C-03 remains at its original gates. No M03 implementation started and no durability claim validated.
 
@@ -267,13 +267,13 @@ The [limited M03 phase](milestone-m03-preliminary.md) records GATE C-02 VERIFIED
 
 ## Subsequent M03 completion
 
-20 November 2026: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
+REV-003: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
 
-## Current M04 follow-up — 20 November 2026
+## Current M04 follow-up — REV-003
 
 [M04 COMPLETED](milestone-m04.md) fulfills the remaining C-01 M04 configuration/protocol fixture obligation without changing storage formats. OpenAPI remains due before M08 stability; C-03 remains at its original acceptance gates. C-02 retains the verified local Darwin/APFS scope and physical-fault limitations. A reproduced M03 incomplete-tail sequence gap was minimally fixed/tested before M04 integration. Earlier not-started statements above are historical; M05 remains not started.
 
-## Current M05 follow-up — 20 November 2026
+## Current M05 follow-up — REV-003
 
 [M05 COMPLETED](milestone-m05.md) verifies persistent voting, term/role/timer transitions and the required 20-seed/100-heartbeat election evidence with bounded adapters. Original C-01/C-02 scope retained; C-03 remains at M07/M10/M11/M13/M14. No change to storage bytes, physical-fault assumptions or later acceptance gates. The current result supersedes historical not-started statements about M05; M06 remains not started.
 
@@ -285,6 +285,6 @@ The [limited M03 phase](milestone-m03-preliminary.md) records GATE C-02 VERIFIED
 
 [M07 COMPLETED](milestone-m07.md): legal current-term commit and separate scheduled/completed application cursors verified with the C-03 5→7 backlog and committed ghost/state oracle. M01/M02/storage bytes/primitives unchanged, C-01/OpenAPI remains M08, C-02 local limits retained. C-03 snapshot handoff/epochs, dedup, stale-read and independent final checker are not prematurely closed. No full client linearizability or OS/power guarantee.
 
-## Pre-M13 status — 22 November 2026
+## Pre-M13 status — REV-005
 
 The [dedicated review](pre-m13-review.md) retains original C-01/OQ-05, C-02/OQ-01, C-03 identifiers. Canonical snapshot/v2-session/publication contracts clarified without new formats. C-01 design RESOLVED; existing C-02 primitives/contract remain verified, generation extension CONDITIONALLY READY; C-03 snapshot CONDITIONALLY READY with T-015/T-016/T-026 still NOT RUN. No M13/M14 test gate closed by documentation alone. M12 review reproduced/fixed two diagnostics/replay defects without changing the progress-publication fix. M13 NOT STARTED.

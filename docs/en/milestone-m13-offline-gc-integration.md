@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-offline-gc-integration.md)
 
-Date: 30 November 2026. Initial state: clean repository at HEAD `4dd9d9b`; J was a proposal, H.1 ACCEPTED, isolated H.3 executor verified, I observation only. No commit made in K.
+Date: REV-008. Initial state: clean repository at HEAD `4dd9d9b`; J was a proposal, H.1 ACCEPTED, isolated H.3 executor verified, I observation only. No commit made in K.
 
 ## Authority and scope
 

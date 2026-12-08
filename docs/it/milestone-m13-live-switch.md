@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-live-switch.md)
 
-**29 novembre 2026 — CONTROLLED LIVE SWITCH PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NOT STARTED.** Revisione iniziale pulita `b9b1008`, con Fase F già registrata dal proprietario. Nessun commit eseguito in questo incarico.
+**REV-007 — CONTROLLED LIVE SWITCH PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NOT STARTED.** Revisione iniziale pulita `b9b1008`, con Fase F già registrata dal proprietario. Nessun commit eseguito in questo incarico.
 
 ## Scope ufficiale, revisione F e autorizzazione
 

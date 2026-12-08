@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m06.md)
 
-**20 novembre 2026 — COMPLETED per M06 ufficiale. M07 NOT STARTED.**
+**REV-003 — COMPLETED per M06 ufficiale. M07 NOT STARTED.**
 
 ## Risoluzione perimetro e prerequisiti
 
@@ -77,7 +77,7 @@ Budget aggiuntivo **0 €**, lavoro locale con libreria standard e strumenti esi
 <details>
 <summary>Relazione preliminare originale, prima della conferma perimetro</summary>
 
-**20 novembre 2026 — M06 BLOCKED in attesa del chiarimento obbligatorio del perimetro; implementazione NOT STARTED. Revisione preliminare M05 superata entro i limiti seguenti.**
+**REV-003 — M06 BLOCKED in attesa del chiarimento obbligatorio del perimetro; implementazione NOT STARTED. Revisione preliminare M05 superata entro i limiti seguenti.**
 
 ## Perimetro ufficiale e discrepanza
 

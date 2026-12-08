@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-snapshot-namespace-model-implementation.md) · [Contratto ratificato M.1a](milestone-m13-snapshot-namespace-crash-model.md)
 
-1 dicembre 2026. **SNAPSHOT/NAMESPACE MODEL PHASE COMPLETED**, nel significato di implementazione del modello e verifica limitata descritta sotto. **Non significa che P1/P2 siano vere per tutte le immagini ammesse**: sono conservati controesempi autorevoli negativi. M13 complessiva **PARTIALLY COMPLETED**; T-016 completo non superato. Nessuna certificazione macOS/APFS.
+REV-009. **SNAPSHOT/NAMESPACE MODEL PHASE COMPLETED**, nel significato di implementazione del modello e verifica limitata descritta sotto. **Non significa che P1/P2 siano vere per tutte le immagini ammesse**: sono conservati controesempi autorevoli negativi. M13 complessiva **PARTIALLY COMPLETED**; T-016 completo non superato. Nessuna certificazione macOS/APFS.
 
 ## Stato iniziale, audit e ratifica
 

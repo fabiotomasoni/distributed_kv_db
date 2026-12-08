@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-preliminary.md)
 
-Date: 22 November 2026. Git baseline: `cce883d`; no commit performed. **Phase: PRELIMINARY PHASE COMPLETED. Overall M13: PARTIALLY COMPLETED. M14: NOT STARTED.**
+Date: REV-005. Git baseline: `cce883d`; no commit performed. **Phase: PRELIMINARY PHASE COMPLETED. Overall M13: PARTIALLY COMPLETED. M14: NOT STARTED.**
 
 ## Assignment and initial gates
 

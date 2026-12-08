@@ -4,7 +4,7 @@
 
 ## Assignment, scope and decision
 
-**22 November 2026 — CONDITIONALLY READY. M13 and M14 NOT STARTED.** Clean entry revision dbafd18. This assignment authorizes M12 review, demonstrated fixes and design contracts; not production snapshot writers, capture/export, compaction, InstallSnapshot or stateful recovery. None of those functions is implemented here.
+**REV-005 — CONDITIONALLY READY. M13 and M14 NOT STARTED.** Clean entry revision dbafd18. This assignment authorizes M12 review, demonstrated fixes and design contracts; not production snapshot writers, capture/export, compaction, InstallSnapshot or stateful recovery. None of those functions is implemented here.
 
 Both roadmaps assign M13 snapshots and compaction: atomic generations, installation and crash fixtures, T-015/T-016/T-026. Requirements FR-015/AC-015/T-015, FR-016/AC-016/T-016 and the M13 NFR-006/AC-026/T-026 subset; WAL/recovery FR-013/FR-014 and sessions FR-011 are dependencies. M14 retains T-021/T-022/T-024/T-030/T-031 and the general checker; RAM/CPU measurements and benchmarks remain M15. The matrix below uses only C-01/OQ-05, C-02/OQ-01 and C-03 from the original audit. Design closure is not executable snapshot validation.
 

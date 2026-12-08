@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-006-linearizable-reads.md)
 
-**22 novembre 2026 — baseline letture nel log M10 implementata e verificata; verifiche generali M14 ancora aperte.**
+**REV-005 — baseline letture nel log M10 implementata e verificata; verifiche generali M14 ancora aperte.**
 
 ## Identificatore e stato
 
-**ADR-006 — Letture con barriera nel log**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-006 — Letture con barriera nel log**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 
@@ -52,6 +52,6 @@ M10/M14: test leader isolato e storie concorrenti; M15 misura costo I/O. Se i ga
 
 Confermata GET nel log per v1 dopo confronto esplicito di correttezza, latenza, entry, Sync e rischi. La futura ReadIndex richiede commit corrente, round nuovo dopo la richiesta, contesto termine/generazione e apply>=R; schema RPC e test vanno aggiornati prima di attivarla. La minoranza non completa GET iniziate dopo isolamento totale; risposte di operazioni già committed possono arrivare dopo il guasto. [Confronto completo e percorso](../consistency-model.md).
 
-## Decisione implementazione M10 — 22 novembre 2026
+## Decisione implementazione M10 — REV-005
 
 [M10](../milestone-m10.md) adotta GET nel log scelta per baseline implementata. Ogni tentativo persiste read fresca del termine corrente, attende commit/checkpoint maggioranza durevole legale e acquisisce risultato nell’applicazione M02 esatta prima di autorizzazione leadership serializzata owner. Superati HTTP/fixture rigorosi, apply bloccato slot esatto, isolamento vecchio leader con seed e piccole storie indipendenti; passano anche letture HTTP dopo crash. Accetta meccanismo M10 entro evidenze finite, non prova universale. ReadIndex/lease restano assenti e richiedono gate futuri già definiti. Codifica read canonica esistente invariata; capacità startup omogenea conserva test commit-only legacy senza negoziazione rolling.

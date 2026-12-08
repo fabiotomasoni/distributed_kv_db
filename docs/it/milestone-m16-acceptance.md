@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m16-acceptance.md)
 
-8 dicembre 2026. **M16 COMPLETED — ACCEPTANCE VERIFIED**. Implementazione, artefatti di consegna ed esecuzione integrata finale dell’ultimo launcher verificati nel perimetro originale della demo locale. Nessuna milestone successiva iniziata; costo aggiuntivo **€0**; nessun commit Git.
+REV-012. **M16 COMPLETED — ACCEPTANCE VERIFIED**. Implementazione, artefatti di consegna ed esecuzione integrata finale dell’ultimo launcher verificati nel perimetro originale della demo locale. Nessuna milestone successiva iniziata; costo aggiuntivo **€0**; nessun commit Git.
 
 ## Baseline e perimetro ufficiale
 

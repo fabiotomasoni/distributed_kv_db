@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m08.md)
 
-**21 November 2026 — COMPLETED within official M08. M09 NOT STARTED.**
+**REV-004 — COMPLETED within official M08. M09 NOT STARTED.**
 
 ## Official scope and M07 blocking review
 

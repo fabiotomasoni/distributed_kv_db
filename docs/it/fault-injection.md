@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/fault-injection.md)
 
-**22 novembre 2026 — profilo M12 implementato e verificato; sezioni progettuali storiche precisate dal contratto M12 in fondo.**
+**REV-005 — profilo M12 implementato e verificato; sezioni progettuali storiche precisate dal contratto M12 in fondo.**
 
 ## Adattatori e autorità
 

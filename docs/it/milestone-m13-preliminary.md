@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-preliminary.md)
 
-Data: 22 novembre 2026. Base Git: `cce883d`; nessun commit effettuato. **Fase: PRELIMINARY PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14: NON INIZIATA.**
+Data: REV-005. Base Git: `cce883d`; nessun commit effettuato. **Fase: PRELIMINARY PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14: NON INIZIATA.**
 
 ## Mandato e gate iniziali
 

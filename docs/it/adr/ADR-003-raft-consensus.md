@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-003-raft-consensus.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Identificatore e stato
 
-**ADR-003 — Implementare direttamente Raft**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-003 — Implementare direttamente Raft**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 
@@ -54,9 +54,9 @@ Confermata la regola di commit del termine corrente e il voto persistente. Corre
 
 ## Evidenze implementative M02
 
-19 novembre 2026: [M02](../milestone-m02.md) implementa soltanto il confine owner/applier locale: indici contigui forniti dal chiamante, Scheduled/LastApplied distinti, ammissione limitata ed esecuzione a worker singolo. T-008/M02 Passed, incluso backlog apply. Raft, prova del commit, applyEpoch/sostituzione snapshot e T-021 restano gate futuri; questa appendice non rende Raft Accepted né cancella l’audit.
+REV-002: [M02](../milestone-m02.md) implementa soltanto il confine owner/applier locale: indici contigui forniti dal chiamante, Scheduled/LastApplied distinti, ammissione limitata ed esecuzione a worker singolo. T-008/M02 Passed, incluso backlog apply. Raft, prova del commit, applyEpoch/sostituzione snapshot e T-021 restano gate futuri; questa appendice non rende Raft Accepted né cancella l’audit.
 
-## Implementazione elettorale M05 — 20 novembre 2026
+## Implementazione elettorale M05 — REV-003
 
 [M05](../milestone-m05.md) adotta la decisione per ruoli/timer deterministici, un voto persistente per termine, completamento esatto generazione/sequenza e noop elettorale locale. Un adattatore storage sincrono seriale sospende avanzamento core senza mutex globale; nessun output dipendente positivo prima di Sync. Shutdown conserva errori I/O e ownership fino al drain. Superati oracolo elettorale 20 seed, 100 round heartbeat sani e race mirate. Replica/commit/apply/snapshot completi e garanzie guasti fisici restano ai gate originali; non rende tutto Raft o rotazione generazioni Accepted.
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-gc-preliminary.md)
 
-**29 November 2026 — Phase H: BLOCKED at execution; non-destructive planner implemented and verified. Overall M13: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean entry revision `6ccf643`. No Git commit.
+**REV-007 — Phase H: BLOCKED at execution; non-destructive planner implemented and verified. Overall M13: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean entry revision `6ccf643`. No Git commit.
 
 ## Scope, Phase G review and authorization decision
 

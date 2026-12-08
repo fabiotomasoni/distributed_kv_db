@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/design-review.md)
 
-**Status: pre-implementation design, revision 0.2 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.2 — REV-001. No functionality or measurement has been verified.**
 
 ## Design review outcome
 
@@ -38,7 +38,7 @@ Change both languages together; retired requirements retain IDs and rationale, n
 
 ## Historical record of the first 0.1 delivery
 
-Local check on 18 November 2026: **96 Markdown files**, **47 language pairs**, **895 resolved relative links**, **14 valid JSON blocks**, **13 identical pairs of non-Mermaid technical examples**, **nine diagram pairs with matching structure**. Catalogs: 32 requirements, 32 ACs and 32 planned tests, all covered by the matrix. Structural checks: **zero errors detected**. This result concerns documents, not application tests.
+Local check on REV-001: **96 Markdown files**, **47 language pairs**, **895 resolved relative links**, **14 valid JSON blocks**, **13 identical pairs of non-Mermaid technical examples**, **nine diagram pairs with matching structure**. Catalogs: 32 requirements, 32 ACs and 32 planned tests, all covered by the matrix. Structural checks: **zero errors detected**. This result concerns documents, not application tests.
 
 ## Subsequent 0.2 audit outcome
 
@@ -46,7 +46,7 @@ The initial structural check did not exclude semantic problems: the [architectur
 
 ## Current pre-M03 decisions
 
-19 November 2026: [review and exact readiness boundary](pre-m03-review.md). OQ-05/C-01 storage schemas and byte fixtures resolved; M04 configuration/protocol and M08 OpenAPI still pending. OQ-01/C-02 platform sources and provisional adapter choices documented; actual directory/lock/rename/error validation remains open, first in isolated M03 tests. Only that limited conformance/capability work is conditionally eligible; storage integration waits for evidence, M03/M09 durability gates remain. No change to OQ-02/03/04/06/07 or authorization to implement M03 here.
+REV-002: [review and exact readiness boundary](pre-m03-review.md). OQ-05/C-01 storage schemas and byte fixtures resolved; M04 configuration/protocol and M08 OpenAPI still pending. OQ-01/C-02 platform sources and provisional adapter choices documented; actual directory/lock/rename/error validation remains open, first in isolated M03 tests. Only that limited conformance/capability work is conditionally eligible; storage integration waits for evidence, M03/M09 durability gates remain. No change to OQ-02/03/04/06/07 or authorization to implement M03 here.
 
 ## Current preliminary M03 status
 

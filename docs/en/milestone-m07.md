@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m07.md)
 
-**20 November 2026 — COMPLETED within official M07. M08 NOT STARTED.**
+**REV-003 — COMPLETED within official M07. M08 NOT STARTED.**
 
 ## Scope, prerequisites and M06 review
 

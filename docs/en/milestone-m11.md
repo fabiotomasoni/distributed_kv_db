@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m11.md)
 
-**22 November 2026 — COMPLETED in session profile v2. M12 NOT STARTED.**
+**REV-005 — COMPLETED in session profile v2. M12 NOT STARTED.**
 
 ## Official scope and M10 review
 

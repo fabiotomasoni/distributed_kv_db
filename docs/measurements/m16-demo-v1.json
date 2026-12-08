@@ -3911,5 +3911,10 @@
       "bytes": 0,
       "local_path": "/tmp/quorumkv-m16-build.log"
     }
+  },
+  "privacy_redaction": {
+    "scope": "local path metadata replaced by neutral placeholders; measurements, operation results, seeds, trace/checker hashes and original artifact digest values unchanged",
+    "original_digest_scope": "historical source/artifact digests refer to pre-redaction originals; this selected report is not a canonical fixture or raw replay input",
+    "path_fields_replaced": 9
   }
 }

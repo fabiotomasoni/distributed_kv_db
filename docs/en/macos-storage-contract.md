@@ -2,13 +2,13 @@
 
 [Index](README.md) · [Italiano](../it/macos-storage-contract.md)
 
-**19 November 2026 — local primitive contract VERIFIED in the preliminary M03 phase; historical design and residual acceptance below.**
+**REV-002 — local primitive contract VERIFIED in the preliminary M03 phase; historical design and residual acceptance below.**
 
 ## Original gate and source limits
 
 C-02 blocks selecting the M03 adapter contract without platform-documentation review, and closing M03/M09 durability without lightweight implementation validation. It explicitly places adapter validation during future implementation. The original pre-M03 review completed the source/choice stage with experiments OPEN; current evidence is recorded in the final section. [Decision and permitted future work](pre-m03-review.md). No adapter/probe existed at that historical review; the subsequent preliminary phase implements only the isolated primitive subset.
 
-Primary sources accessed 19 November 2026: [Apple fsync](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html), [fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html), [rename](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/rename.2.html), [flock](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/flock.2.html) and [About APFS](https://developer.apple.com/documentation/foundation/about-apple-file-system). The manual pages are archival; the old fcntl filesystem list predates APFS and does not establish current APFS support. Their API descriptions plus inspected Go source inform choices, not a certification of the installed OS, filesystem or SSD.
+Primary sources accessed REV-002: [Apple fsync](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html), [fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html), [rename](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/rename.2.html), [flock](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/flock.2.html) and [About APFS](https://developer.apple.com/documentation/foundation/about-apple-file-system). The manual pages are archival; the old fcntl filesystem list predates APFS and does not establish current APFS support. Their API descriptions plus inspected Go source inform choices, not a certification of the installed OS, filesystem or SSD.
 
 Apple distinguishes fsync from a request to flush drive caches through F_FULLFSYNC. Rename provides same-filesystem replacement semantics; that alone is not a QuorumKV durable publication protocol. Flock is advisory, so all cooperating writers must participate. APFS features do not make an application transaction spanning several files atomic. These are the premises; the protocol and restricted claims below are local engineering decisions/inferences, requiring implementation evidence.
 
@@ -69,12 +69,12 @@ This is not a full generation implementation or recovery/durability acceptance. 
 
 ## Subsequent M03 completion
 
-20 November 2026: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
+REV-003: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
 
 ## Repeated-assignment reconfirmation
 
-20 November 2026: [fresh preliminary-scope checks](milestone-m03-preliminary.md) reconfirm C-02 VERIFIED on the same local APFS profile. Source/fixtures unchanged; bounded codec/adapter/M01/M02 and targeted race checks passed. The repeated preliminary prompt does not undo the separately completed M03 or authorize M04.
+REV-003: [fresh preliminary-scope checks](milestone-m03-preliminary.md) reconfirm C-02 VERIFIED on the same local APFS profile. Source/fixtures unchanged; bounded codec/adapter/M01/M02 and targeted race checks passed. The repeated preliminary prompt does not undo the separately completed M03 or authorize M04.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [Phase B](milestone-m13-persistence.md) reuses APFS/Darwin primitives without downgrade: stable LOCK, exclusive private files, complete writes, checked File.Sync and Close, separate directory fsync and same-parent rename. Isolated real-generation tests, 16 cutpoints, file/namespace errors and two child exits before/after CURRENT pass; isolated C-02 extension VERIFIED, runtime integration CONDITIONALLY READY. No active cleanup or reboot/OS/power claim. File.Sync alone never equals complete publication.

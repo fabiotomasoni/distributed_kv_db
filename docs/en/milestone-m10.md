@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m10.md)
 
-**22 November 2026 — COMPLETED within official M10. M11 NOT STARTED.**
+**REV-005 — COMPLETED within official M10. M11 NOT STARTED.**
 
 ## Official scope, requirements and gates
 

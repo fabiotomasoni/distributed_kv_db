@@ -2,9 +2,9 @@
 
 [Index](README.md) · [Italiano](../it/development-guide.md)
 
-**Current reading — 8 December 2026:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
+**Current reading — REV-012:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
 
-**Updated: 22 November 2026 — M01–M12 implemented within their phase scopes; PUT/DELETE process MVP available.**
+**Updated: REV-005 — M01–M12 implemented within their phase scopes; PUT/DELETE process MVP available.**
 
 ## Free prerequisites
 
@@ -216,7 +216,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
@@ -237,7 +237,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
@@ -259,7 +259,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
@@ -281,7 +281,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
@@ -304,6 +304,6 @@ go list -m all
 git diff --check
 ```
 
-## Managed v2 entry and maintenance — 5 December 2026
+## Managed v2 entry and maintenance — REV-010
 
 M13 completed within approved operational scope: [managed creation/startup](milestone-m13-operational-closure.md#operational-v2-usage), [offline maintenance](milestone-m13-operational-closure.md#offline-maintenance-and-provenance), [fencing/explicit resolution](milestone-m13-operational-closure.md#errors-quarantine-and-explicit-resolution). Use `quorumkv managed init/node/diagnose/plan/gc/resolve` only as documented. Earlier historical entry remains WAL-only on unmanaged roots; never migrate v1 directories/remove markers to reopen them. No runtime GC. Retain local permission returned after init/GC/resolve; no arbitrary-root adoption/auto-resume.

@@ -2,9 +2,9 @@
 
 [Indice](README.md) · [English](../en/development-guide.md)
 
-**Lettura corrente — 8 dicembre 2026:** M01–M16 accettate nei perimetri documentati. [Audit finale e registro completo requisiti/evidenze](final-project-organization-review.md). Le affermazioni datate seguenti registrano design/fase originari, non lo stato implementativo attuale. Per i comandi correnti usare [operatività managed v2](milestone-m13-operational-closure.md) e [demo M16](milestone-m16-acceptance.md); contratti originali ed esiti storici conservati.
+**Lettura corrente — REV-012:** M01–M16 accettate nei perimetri documentati. [Audit finale e registro completo requisiti/evidenze](final-project-organization-review.md). Le affermazioni datate seguenti registrano design/fase originari, non lo stato implementativo attuale. Per i comandi correnti usare [operatività managed v2](milestone-m13-operational-closure.md) e [demo M16](milestone-m16-acceptance.md); contratti originali ed esiti storici conservati.
 
-**Aggiornamento: 22 novembre 2026 — M01–M12 implementate nei perimetri di fase; MVP processi PUT/DELETE disponibile.**
+**Aggiornamento: REV-005 — M01–M12 implementate nei perimetri di fase; MVP processi PUT/DELETE disponibile.**
 
 ## Prerequisiti gratuiti
 
@@ -216,7 +216,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Fase E — 23 novembre 2026
+## M13 Fase E — REV-006
 
 La [Fase E](milestone-m13-installsnapshot-preliminary.md) è **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: ricevente/controller dormienti, chunk M04 esistenti, persistenza reale M05 di termine/voto, suffisso locale coerente, pubblicazione B sotto LOCK continuo, KV/sessioni nuovi e apply epoch, ACK finale correlato e catch-up deterministico del suffisso verificati in isolamento. Nessuna integrazione ordinaria node/service/server/transport. C-01/OQ-05 confermato; aggiunte evidenze isolate C-02/OQ-01 e C-03, entrambi complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. InstallSnapshot runtime, compaction live, GC ed eliminazione prefissi non attivati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
@@ -237,7 +237,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Fase F — 29 novembre 2026
+## M13 Fase F — REV-007
 
 La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
 
@@ -259,7 +259,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Fase G — 29 novembre 2026
+## M13 Fase G — REV-007
 
 La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
@@ -281,7 +281,7 @@ go list -m all
 git diff --check
 ```
 
-## M13 Fase H — 29 novembre 2026
+## M13 Fase H — REV-007
 
 La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
@@ -304,6 +304,6 @@ go list -m all
 git diff --check
 ```
 
-## Ingresso v2 gestito e manutenzione — 5 dicembre 2026
+## Ingresso v2 gestito e manutenzione — REV-010
 
 M13 completata nel perimetro operativo approvato: [creazione e avvio managed](milestone-m13-operational-closure.md#utilizzo-operativo-v2), [manutenzione offline](milestone-m13-operational-closure.md#manutenzione-offline-e-provenienza), [fencing e risoluzione esplicita](milestone-m13-operational-closure.md#errore-quarantena-e-risoluzione-esplicita). Usare `quorumkv managed init/node/diagnose/plan/gc/resolve` solo come descritto. L'ingresso storico delle sezioni precedenti resta WAL-only per root non gestite; non migrare directory v1 e non cancellare marker per riaprirle. Nessuna GC runtime. Conservare il permesso locale restituito dopo init/GC/resolve; non esiste adozione di root arbitrarie o auto-resume.

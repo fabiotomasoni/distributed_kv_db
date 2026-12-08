@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-ac016-acceptance-reporting.md) · [Decisioni ratificate](pre-m13-ac016-acceptance-review.md) · [Triage M.3](milestone-m13-crash-model-counterexample-triage.md)
 
-1 dicembre 2026. **AC-016 ACCEPTANCE REPORTING PHASE COMPLETED.** AC16-01/02/03 ACCEPTED per chiarimento/reporting soltanto. Il report aggiunge P1-finale e mantiene separati esistenza, autorità, safety e copertura. M13 resta **PARTIALLY COMPLETED**, T-016 completo **OPEN/PARTIAL**. Nessuna nuova garanzia fisica.
+REV-009. **AC-016 ACCEPTANCE REPORTING PHASE COMPLETED.** AC16-01/02/03 ACCEPTED per chiarimento/reporting soltanto. Il report aggiunge P1-finale e mantiene separati esistenza, autorità, safety e copertura. M13 resta **PARTIALLY COMPLETED**, T-016 completo **OPEN/PARTIAL**. Nessuna nuova garanzia fisica.
 
 ## Stato iniziale, Git e verifica contrattuale
 

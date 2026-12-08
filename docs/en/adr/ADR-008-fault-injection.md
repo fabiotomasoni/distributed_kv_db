@@ -2,11 +2,11 @@
 
 [Index](../README.md) · [Italiano](../../it/adr/ADR-008-fault-injection.md)
 
-**22 November 2026 — M12 profile implemented and checked; historical design sections are qualified by the M12 contract below.**
+**REV-005 — M12 profile implemented and checked; historical design sections are qualified by the M12 contract below.**
 
 ## Identifier and status
 
-**ADR-008 — Local deterministic fault injection**. Status **Proposed**, 18 November 2026. Design decision to confirm at the stated gates, not implementation evidence.
+**ADR-008 — Local deterministic fault injection**. Status **Proposed**, REV-001. Design decision to confirm at the stated gates, not implementation evidence.
 
 ## Context
 
@@ -54,7 +54,7 @@ Separated ProcessCrash and SystemCrashModel: unsynchronized writes may survive, 
 
 ## M02 implementation evidence
 
-19 November 2026: [M02](../milestone-m02.md) adds tiny test-only manual clock, transport/storage fakes and a gated Machine dependency. Controlled delay, refusal, duplicate delivery and worker cleanup are tested without OS I/O or random sleeps. No full seed/trace replay, storage cutpoints or crash model is implemented; AC-028 remains open at M12 and this ADR remains Proposed.
+REV-002: [M02](../milestone-m02.md) adds tiny test-only manual clock, transport/storage fakes and a gated Machine dependency. Controlled delay, refusal, duplicate delivery and worker cleanup are tested without OS I/O or random sleeps. No full seed/trace replay, storage cutpoints or crash model is implemented; AC-028 remains open at M12 and this ADR remains Proposed.
 
 ## M07 implementation evidence
 
@@ -62,4 +62,4 @@ Separated ProcessCrash and SystemCrashModel: unsynchronized writes may survive, 
 
 ## Accepted M12 decision and evidence
 
-22 November 2026: decision Accepted within the bounded [M12](../milestone-m12.md) profile. Unchanged core, explicit scheduler, versioned draw tape and complete manifest, replay without fresh choices and first-divergence detection, WAL wrapper with separate ProcessCrash/SystemCrashModel and actual M02. Synchronous storage I/O matches the current driver; no M13 snapshot/generation simulation. A separate binary prevents faults in the ordinary server. Bounded operational logs/metrics are not oracles; invariant traces are unsampled. Local action reduction preserves only the supplied predicate/preconditions and does not replace the M14 checker. Regressions and complementary real cases pass; no OS/power proof.
+REV-005: decision Accepted within the bounded [M12](../milestone-m12.md) profile. Unchanged core, explicit scheduler, versioned draw tape and complete manifest, replay without fresh choices and first-divergence detection, WAL wrapper with separate ProcessCrash/SystemCrashModel and actual M02. Synchronous storage I/O matches the current driver; no M13 snapshot/generation simulation. A separate binary prevents faults in the ordinary server. Bounded operational logs/metrics are not oracles; invariant traces are unsampled. Local action reduction preserves only the supplied predicate/preconditions and does not replace the M14 checker. Regressions and complementary real cases pass; no OS/power proof.

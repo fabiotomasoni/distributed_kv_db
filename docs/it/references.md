@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/references.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Provenienza e verifica
 
@@ -28,7 +28,7 @@ Fonti primarie consultate via web il **18 novembre 2026**: documenti accessibili
 
 Comportamento power loss APFS/SSD, sync directory e lock macOS sul computer reale non sono stati verificati sperimentalmente. Non viene indicata una fonte hardware come se provasse tale garanzia. M03 richiede verifica documentale della piattaforma e test di processo; se una fonte futura è irraggiungibile, registrarla come non verificata con data e questione aperta. Conservare URL e versione usata, senza vendorizzare interi testi coperti da copyright.
 
-## Fonti piattaforma verificate per C-02 — 19 novembre 2026
+## Fonti piattaforma verificate per C-02 — REV-002
 
 Le seguenti fonti primarie sono state lette durante questa revisione, senza copiare testi completi. Pagine API d’archivio non provano supporto su APFS attuale; il [contratto](macos-storage-contract.md) registra limiti e test pendenti.
 

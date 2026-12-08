@@ -2,11 +2,11 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-snapshot-namespace-crash-model.md) · [L.3 evidence](milestone-m13-compaction-trigger-implementation.md)
 
-**M.2 ratification — 1 December 2026: ACCEPTED.** The owner individually approves M-NS-01, M-NS-02, M-NS-03 and MNS-COMMON-v1/MNS-A-v1/MNS-B-v1 exactly within the verified M.1a revision. Subsequent PROPOSED/PENDING APPROVAL wording is historical. Code Gate 1: **MODEL CONTRACT VERIFIED**; byte/namespace relations, compound primitives, dependencies and oracle are implementable as a versioned internal/faultsim extension without new node formats. Gate 2 authorized only in the test simulator. Design approval is separate from implementation outcomes; no hardware guarantee or change to H.1/J/L.3/ACCEPTED ADRs. [M.2 report and verification limits](milestone-m13-snapshot-namespace-model-implementation.md).
+**M.2 ratification — REV-009: ACCEPTED.** The owner individually approves M-NS-01, M-NS-02, M-NS-03 and MNS-COMMON-v1/MNS-A-v1/MNS-B-v1 exactly within the verified M.1a revision. Subsequent PROPOSED/PENDING APPROVAL wording is historical. Code Gate 1: **MODEL CONTRACT VERIFIED**; byte/namespace relations, compound primitives, dependencies and oracle are implementable as a versioned internal/faultsim extension without new node formats. Gate 2 authorized only in the test simulator. Design approval is separate from implementation outcomes; no hardware guarantee or change to H.1/J/L.3/ACCEPTED ADRs. [M.2 report and verification limits](milestone-m13-snapshot-namespace-model-implementation.md).
 
-**M.1a update — 1 December 2026: MODEL PROPOSAL READY FOR HUMAN APPROVAL.** All three decisions remain **PROPOSED / PENDING APPROVAL**. The M.1a revision below closes the M-NS-02/M-NS-03 and oracle proposal gaps; it supersedes their earlier incomplete descriptions without changing ACCEPTED ADRs or M-NS-01. Phase M Gate 1 remains **MODEL SPECIFICATION APPROVAL REQUIRED** pending human approval; Gate 2 **NOT STARTED**. The following M report is historical.
+**M.1a update — REV-009: MODEL PROPOSAL READY FOR HUMAN APPROVAL.** All three decisions remain **PROPOSED / PENDING APPROVAL**. The M.1a revision below closes the M-NS-02/M-NS-03 and oracle proposal gaps; it supersedes their earlier incomplete descriptions without changing ACCEPTED ADRs or M-NS-01. Phase M Gate 1 remains **MODEL SPECIFICATION APPROVAL REQUIRED** pending human approval; Gate 2 **NOT STARTED**. The following M report is historical.
 
-1 December 2026. **MODEL SPECIFICATION APPROVAL REQUIRED.** Gate 1 has not passed; **Gate 2 NOT STARTED**. No model implemented or new crash test executed. M13 remains **PARTIALLY COMPLETED**. Candidate rules below are **PROPOSED**, do not amend ACCEPTED decisions and do not describe demonstrated APFS behavior.
+REV-009. **MODEL SPECIFICATION APPROVAL REQUIRED.** Gate 1 has not passed; **Gate 2 NOT STARTED**. No model implemented or new crash test executed. M13 remains **PARTIALLY COMPLETED**. Candidate rules below are **PROPOSED**, do not amend ACCEPTED decisions and do not describe demonstrated APFS behavior.
 
 ## Baseline, assignment and original requirements
 
@@ -159,7 +159,7 @@ Before Gate 2: explicit selection on all three rows, recorded model scope/assump
 
 Phase changes: only the two new IT/EN reports with an embedded candidate amendment; ADRs, M01–L.3 code/tests, fixtures, dependencies, roadmap, criteria and startup remain byte-identical to baseline. Final Git HEAD `cea50ad`, working tree containing the two new documents, no commit. Additional budget **€0**; offline static work on the already-owned Mac, no paid API/cloud/download, Docker/VM/GPU, written dataset, SSD stress or leftover process. **Stopped at Gate 1 as required; M14 not started.**
 
-## M.1a revision — Complete specification for approval, 1 December 2026
+## M.1a revision — Complete specification for approval, REV-009
 
 ### Authority, baseline and revision boundaries
 

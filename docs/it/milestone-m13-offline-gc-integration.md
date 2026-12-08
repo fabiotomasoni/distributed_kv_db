@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-offline-gc-integration.md)
 
-Data: 30 novembre 2026. Stato iniziale: HEAD `4dd9d9b`, repository pulito; J era una proposta, H.1 ACCEPTED, esecutore H.3 isolato verificato, I solo osservazione. Nessun commit effettuato in K.
+Data: REV-008. Stato iniziale: HEAD `4dd9d9b`, repository pulito; J era una proposta, H.1 ACCEPTED, esecutore H.3 isolato verificato, I solo osservazione. Nessun commit effettuato in K.
 
 ## Autorità e perimetro
 

@@ -2,9 +2,9 @@
 
 [Index](README.md) · [Italiano](../it/architecture.md)
 
-**Current reading — 8 December 2026:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
+**Current reading — REV-012:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
 
-**Updated: 20 November 2026 — M01–M07 local components/elections implemented and checked; internal commit/application implemented; client API remains design work.**
+**Updated: REV-003 — M01–M07 local components/elections implemented and checked; internal commit/application implemented; client API remains design work.**
 
 ## Component boundaries
 
@@ -113,37 +113,37 @@ The [pre-M13 review](pre-m13-review.md) selects scheduling stop at B=ScheduledAp
 
 The isolated snapshot package requires serial-owner Proof with A=L=B<=C, isolated-instance epoch=1 and TermAt from the same log view. Internal Apply count and mutation projection index reject inconsistent boundaries/InitialIndex; mutation term checked, read/noop use the coordinator lookup. Proof creates no Raft/quorum evidence: integration must consume real completions and keep lookup/epoch coherent. No Service/Node imports or enables the package. Copy KV+sessions in worker, release lease, then encode outside worker/core. No final storage barrier or live replacement implemented.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [Phase B Persistence component](milestone-m13-persistence.md) is synchronous and isolated, with no node/service/server caller: one LOCK/mutex owner serializes build, publication, recovery and Close; no second application worker or concurrent append. It reads the final WAL view under lock after capture, preserving updated vote/commit/suffix, but does not implement the live coordinator storage fence or writer/token switch. DiskRecovery separates the machine at S from validated log; no listener or suffix replay. C-03 remains CONDITIONALLY READY.
 
-## M13 Phase C — 23 November 2026
+## M13 Phase C — REV-006
 
 [Phase C](milestone-m13-runtime-recovery.md) is RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted restores S and applies only S+1..C through M02, then drains/closes the isolated worker before a fresh applier at C. WAL and snapshot validated under continuous LOCK. Startup is explicit through node.StartAPIWithSnapshotRecovery for v2; ordinary StartAPI/CLI retain the base-zero guard. No fallback on corrupt CURRENT/snapshot. KV/sessions, hard state and A=L=C verified with follower/leader/all-process crash/restarts. C-01/OQ-05 confirmed; recovery C-02/OQ-01 subset verified, overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open: compaction, cleanup and InstallSnapshot unimplemented. M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase D — 23 November 2026
+## M13 Phase D — REV-006
 
 [Phase D](milestone-m13-compaction-preliminary.md) is ISOLATED COMPACTION PHASE COMPLETED: approved base-S representation, candidate from actual isolated apply and field-by-field proof against full replay. Publication/recovery reuse B/C in test directories; sources and previous generations retained, no WAL repair in D proofs. PrepareCompaction is memory-only; private orchestration has no runtime callers. StartAPIWithSnapshotRecovery unchanged. C-01/OQ-05 confirmed, isolated C-02/OQ-01 evidence added; overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 open. InstallSnapshot, live compaction, GC and prefix deletion unimplemented; M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
 snapshotinstall is an isolated owner model with no listener/timer/service attachment. Its mutex serializes protocol/lifecycle, one worker controls real apply, and a borrowed stable storage lock covers publication and writer adoption. Explicit transfer steps coordinate snapshot then ordinary suffix exchange for one synthetic follower. This tests dormant components without changing ordinary node wiring or promising live waiter/admission integration.
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
 Node explicitly injects E's bounded immutable transfer controller into the existing service. Shared Chunks serves both E and F, with one staging buffer; no second consensus owner or HTTP server. The serial owner excludes RPC/proposal/lifecycle interleavings during installation without a core mutex over I/O. One stable application-runtime object versions old waiters while the collector/applier is replaced; ordinary client capability lookup is immutable.
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Two distinct barriers: Park/drain/copy/Release in the owner worker, then after asynchronous encoding, serial owner plus WAL.mu/LOCK for final view/publication/adoption. No Raft/map mutex spans encoding or I/O. One request/preparation slot; shutdown joins it. Transparent diagnostic capture is owner-only. Temporary-root validation resolves symlinks and matches configuration with the owned storage directory.
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 

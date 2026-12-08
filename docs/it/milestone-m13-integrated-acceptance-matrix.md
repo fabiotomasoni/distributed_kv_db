@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-integrated-acceptance-matrix.md) · [Reporting M.5](milestone-m13-ac016-acceptance-reporting.md)
 
-1 dicembre 2026. **Gate 1: INTEGRATED ACCEPTANCE TESTING AUTHORIZED**, per il sottoinsieme controllato sotto definito. Matrice redatta prima di nuovo codice/scenari N. Non è accettazione integrale M13 o autorizzazione a modificare recovery/modelli.
+REV-009. **Gate 1: INTEGRATED ACCEPTANCE TESTING AUTHORIZED**, per il sottoinsieme controllato sotto definito. Matrice redatta prima di nuovo codice/scenari N. Non è accettazione integrale M13 o autorizzazione a modificare recovery/modelli.
 
 ## Baseline e fonti
 

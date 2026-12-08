@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m14-initial-increment.md)
 
-5 December 2026. **M14 FIRST INCREMENT COMPLETED**. First usable NFR-001/AC-021/T-021 component; overall M14 **PARTIALLY COMPLETED**, C-03 **CONDITIONALLY READY**. This describes the deliverable, not a PASS for every examined property. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**.
+REV-010. **M14 FIRST INCREMENT COMPLETED**. First usable NFR-001/AC-021/T-021 component; overall M14 **PARTIALLY COMPLETED**, C-03 **CONDITIONALLY READY**. This describes the deliverable, not a PASS for every examined property. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**.
 
 ## Baseline and official scope
 

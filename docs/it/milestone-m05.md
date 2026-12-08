@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m05.md)
 
-**20 novembre 2026 — COMPLETED per M05 ufficiale. M06 NOT STARTED.**
+**REV-003 — COMPLETED per M05 ufficiale. M06 NOT STARTED.**
 
 ## Perimetro ufficiale e verifica prerequisiti
 

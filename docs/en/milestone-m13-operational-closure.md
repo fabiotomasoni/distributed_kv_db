@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-operational-closure.md) · [Previous acceptance](milestone-m13-final-acceptance.md)
 
-5 December 2026. **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**. OP-M13-01/02 are approved by the project-owner mandate; this report records implementation/evidence without approving further runtime options. Runtime GC disabled. M14/M15 not started.
+REV-010. **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**. OP-M13-01/02 are approved by the project-owner mandate; this report records implementation/evidence without approving further runtime options. Runtime GC disabled. M14/M15 not started.
 
 ## Baseline and ratified decisions
 

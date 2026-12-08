@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m03.md)
 
-**20 novembre 2026 — COMPLETED nel perimetro ufficiale di storage locale M03. M04 NON INIZIATA.**
+**REV-003 — COMPLETED nel perimetro ufficiale di storage locale M03. M04 NON INIZIATA.**
 
 ## Obiettivo e confine effettivo
 
@@ -87,6 +87,6 @@ Aggiornate relazioni M03 bilingui e indici pertinenti, contratti architettura/st
 
 Verifica documentale: 112 file Markdown, 55 coppie linguistiche, 1309 link relativi, 98 tabelle e 19 coppie identiche di esempi tecnici non Mermaid; zero errori strutturali. Controllati link reciproci, titoli/ID, esempi JSON e fence codice. Traduzione semantica rivista localmente; nessuna certificazione esterna o rendering Mermaid. Aggiornati README.md/docs/README.md condivisi e, per lingua, README.md, architecture.md, canonical-formats.md, storage-and-recovery.md, failure-model.md, adr/ADR-005-persistence-strategy.md, implementation-roadmap.md, testing-strategy.md, acceptance-criteria.md, traceability.md, architecture-review.md, macos-storage-contract.md e milestone-m03-preliminary.md, insieme a questa relazione.
 
-## Addendum regressione M04 — 20 novembre 2026
+## Addendum regressione M04 — REV-003
 
 La relazione sopra registra la consegna M03. Durante [M04](milestone-m04.md), TestIncompleteTailWithWrongSequenceFailsClosed ha riprodotto un frame finale incompleto con sequenza fisica già leggibile duplicata/con salto ma classificato riparabile. reader.go ora lo rifiuta prima di ogni troncamento, inclusi header parziali di 20 byte. I test Replay/Open verificano rifiuto e byte WAL invariati per sequenze 1/3 e tagli 20/25. WAL ha ora 18 test principali; regressione completa e race mirate superate. Nessuna modifica formato o modello durabilità. M04 è ora completata; M05 non iniziata.

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/network-protocol.md)
 
-**20 novembre 2026 — trasporto peer, elezioni, replica e propagazione commit M04–M07 implementati e verificati; effetti client/snapshot futuri.**
+**REV-003 — trasporto peer, elezioni, replica e propagazione commit M04–M07 implementati e verificati; effetti client/snapshot futuri.**
 
 ## Trasporto e indirizzi
 
@@ -88,25 +88,25 @@ StartCommitted abilita [M07](milestone-m07.md): AppendEntries uscente trasporta 
 
 La [revisione pre-M13](pre-m13-review.md) mantiene schema/limiti peer esistenti e precisa il fence finale: drain apply, nuova verifica S contro LastApplied e termine/leader, conservazione del suffisso soltanto con match (S,termS), nessuna distruzione del committed e voto locale aggiornato. installed_index segue pubblicazione durevole e sostituzione atomica KV/sessioni; chunk ack non prova replica. Se S diventa obsolete durante transfer usare resume e successiva AppendEntries verificata, senza inventare matchIndex. Nessun handler InstallSnapshot o transfer manager implementato qui.
 
-## M13 Fase E — 23 novembre 2026
+## M13 Fase E — REV-006
 
 La [Fase E](milestone-m13-installsnapshot-preliminary.md) è **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: ricevente/controller dormienti, chunk M04 esistenti, persistenza reale M05 di termine/voto, suffisso locale coerente, pubblicazione B sotto LOCK continuo, KV/sessioni nuovi e apply epoch, ACK finale correlato e catch-up deterministico del suffisso verificati in isolamento. Nessuna integrazione ordinaria node/service/server/transport. C-01/OQ-05 confermato; aggiunte evidenze isolate C-02/OQ-01 e C-03, entrambi complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. InstallSnapshot runtime, compaction live, GC ed eliminazione prefissi non attivati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
 Il modello dormiente snapshotinstall riusa tutti i campi richiesta/risposta esistenti; il vincolo generazione resta locale. Chunk raw <=64 KiB, immagine <=8 MiB, un buffer staging, offset esatto o retry byte identico, scadenza inattiva 5 s. Ricezione chunk solo in memoria, mai avanzamento matchIndex. installed_index segue CURRENT durevole, adozione writer, sostituzione KV/sessioni e applicazione suffisso committed. ACK finale perso: obsolete/resume con termine verificato localmente e successivo AppendEntries positivo prima del progresso match. Termini non validi/superiori/inferiori passano da core/WAL reali; effetti Snapshot ordinari ancora unsupported.
 
-## M13 Fase F — 29 novembre 2026
+## M13 Fase F — REV-007
 
 La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
 
 F riusa wire M04/E esatto e deadline/limiti trasporto esistenti. Un worker peer coordina flight append/snapshot. Ricezione parziale mai progresso match; installed_index segue pubblicazione persistente e handoff memoria accoppiata. ACK finale perso usa obsolete/resume e poi AppendEntries ordinario verificato. Risposte superiori sempre tramite persistenza M05; progresso richiede anche termine/generazione/RPC correnti. Nessun endpoint HTTP/schema configurazione aggiuntivo.
 
-## M13 Fase G — 29 novembre 2026
+## M13 Fase G — REV-007
 
 La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
 Nessuna modifica schema RPC o deadline. G può conservare trasferimento vecchio occupato attraverso proprio switch; byte/ID/generazione sorgente non cambiano durante il flight. Correlazione esatta e termine corrente obbligatori; switch locale non inventa match remoto. Vecchio ACK/resume può richiedere altro trasferimento alla nuova base. Test reale a tre nodi perde vecchia risposta finale durante switch e verifica convergenza successiva immagine nuova/suffisso.
 
-## M13 Fase H — 29 novembre 2026
+## M13 Fase H — REV-007
 
 La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 

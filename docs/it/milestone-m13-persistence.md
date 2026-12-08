@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-persistence.md)
 
-**23 novembre 2026 — PERSISTENCE PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14: NON INIZIATA.** Baseline Git pulita `60e2a2c` (Fase A già registrata nella cronologia prima di questo incarico). Nessun commit effettuato in Fase B.
+**REV-006 — PERSISTENCE PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14: NON INIZIATA.** Baseline Git pulita `60e2a2c` (Fase A già registrata nella cronologia prima di questo incarico). Nessun commit effettuato in Fase B.
 
 ## Stato iniziale e mandato
 

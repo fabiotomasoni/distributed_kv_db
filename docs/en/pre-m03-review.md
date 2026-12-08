@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/pre-m03-review.md)
 
-**19 November 2026 — CONDITIONALLY READY. M03 NOT STARTED.**
+**REV-002 — CONDITIONALLY READY. M03 NOT STARTED.**
 
 ## Scope, baseline and decision
 

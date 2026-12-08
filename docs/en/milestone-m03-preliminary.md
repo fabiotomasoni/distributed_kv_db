@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m03-preliminary.md)
 
-**19 November 2026 — GATE C-02 VERIFIED for the tested local platform contract. M03 overall: PARTIALLY COMPLETED.**
+**REV-002 — GATE C-02 VERIFIED for the tested local platform contract. M03 overall: PARTIALLY COMPLETED.**
 
 ## Official scope and authorization
 
@@ -76,9 +76,9 @@ Modified documentation in each language: README.md, acceptance-criteria.md, adr/
 
 ## Subsequent M03 completion
 
-20 November 2026: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
+REV-003: [M03 COMPLETED locally](milestone-m03.md), with synchronous WAL, persistent transition validation, bounded reader/log recovery, explicit bootstrap and fault/process evidence. C-01/C-02 retain their resolved/verified local scope. No machine apply, consensus, full snapshot/rotation or M04 code. Prior partial/proposed statements describe their historical phase; end-to-end/physical durability remains unverified at later gates.
 
-## Revalidation after repeated preliminary assignment — 20 November 2026
+## Revalidation after repeated preliminary assignment — REV-003
 
 **GATE C-02 VERIFIED, reconfirmed. Current overall M03 status remains COMPLETED under its separately authorized [WAL/recovery assignment](milestone-m03.md).**
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m02.md)
 
-**Status: COMPLETED — 19 November 2026. Local M02 subset only; no distributed guarantees.**
+**Status: COMPLETED — REV-002. Local M02 subset only; no distributed guarantees.**
 
 ## Scope and resolved discrepancy
 

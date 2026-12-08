@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m09.md)
 
-**22 novembre 2026 — COMPLETED nel perimetro ufficiale M09. M10 NON INIZIATA.**
+**REV-005 — COMPLETED nel perimetro ufficiale M09. M10 NON INIZIATA.**
 
 ## Scope ufficiale e prerequisiti
 

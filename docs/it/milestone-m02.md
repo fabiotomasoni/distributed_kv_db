@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m02.md)
 
-**Stato: COMPLETED — 19 novembre 2026. Solo sottoinsieme locale M02; nessuna garanzia distribuita.**
+**Stato: COMPLETED — REV-002. Solo sottoinsieme locale M02; nessuna garanzia distribuita.**
 
 ## Ambito e discrepanza risolta
 

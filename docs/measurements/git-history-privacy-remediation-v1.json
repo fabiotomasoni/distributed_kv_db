@@ -1,0 +1,642 @@
+{
+  "version": 1,
+  "revision": "REV-014",
+  "verdict": "HISTORY REMEDIATION BLOCKED \u2014 EXACT ISSUE IDENTIFIED",
+  "baseline_head": "483b57953da10189a0f8c2198437b713ff51149b",
+  "branch": "main",
+  "initial_changes_preserved": 210,
+  "remote": {
+    "name": "origin",
+    "credential_free_url": "https://github.com/fabiotomasoni/distributed_kv_db.git",
+    "cached_main": "483b57953da10189a0f8c2198437b713ff51149b",
+    "local_reflog_last_action": "update by push",
+    "visibility": "UNKNOWN",
+    "server_branches_tags": "UNKNOWN",
+    "branch_protections": "UNKNOWN",
+    "forks_collaborators_prs": "UNKNOWN",
+    "network_contacted": false,
+    "cached_tags": 0,
+    "cached_pr_refs": 0,
+    "local_signed_commits": 0,
+    "proposed_publish_refs": [
+      "refs/heads/main"
+    ],
+    "private_tree_refs_excluded": 2
+  },
+  "inventory": {
+    "objects": {
+      "commit": 52,
+      "tree": 464,
+      "blob": 1630
+    },
+    "findings": [
+      {
+        "path": "internal/raft/live_switch_test.go",
+        "blob": "be5a4efde0de29d5262d5510b1ecdbec44050727",
+        "findings": [
+          {
+            "type": "home",
+            "line": 380
+          },
+          {
+            "type": "home",
+            "line": 380
+          },
+          {
+            "type": "home",
+            "line": 380
+          }
+        ],
+        "proposed_method": "exact original-blob payload replacement; test constant-only exception",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007",
+          "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+          "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+          "a25fa91e26fe78944b4869119cf5cb7116736c50",
+          "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+          "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+          "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+          "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+          "714ae73c63500e6888f3e7d913154f2133099d9e",
+          "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+          "d9652a5f76327146378f179877cd262d92d603f3",
+          "e536cd65de889b9ae4bd678ad8238938cc619cec",
+          "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+          "0e77abe66f2377e0a2f132daca45cf827a699701",
+          "cea50ad9b16c01a00915b5fa95901837635208ed",
+          "f6e2b05649f8726046a1bed37980097847202352",
+          "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+          "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+          "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+          "d8263860ece1d4b59a0114323bbef93ca27ee302",
+          "784050e428883c27c30aa173bf12bf38a0998e8f",
+          "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+          "11298e973cdd6c18addc495fb60baa85953c8bce",
+          "6ccf643a370d0c926bff544d38f663679b9c46bf"
+        ]
+      },
+      {
+        "path": "docs/en/milestone-m14-final-acceptance.md",
+        "blob": "acd02cc302a891001ca28392c72a7e6759ffe57f",
+        "findings": [
+          {
+            "type": "machine_temporary",
+            "line": 82
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007",
+          "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+          "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0"
+        ]
+      },
+      {
+        "path": "docs/it/milestone-m14-final-acceptance.md",
+        "blob": "b5d7e9d82f3c7ec9b655440fa0c122f620792edb",
+        "findings": [
+          {
+            "type": "machine_temporary",
+            "line": 82
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007",
+          "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+          "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0"
+        ]
+      },
+      {
+        "path": "docs/measurements/final-project-organization-v1.json",
+        "blob": "92a6c7d81567b3e79fb13a995b3a78e0b0eb6670",
+        "findings": [
+          {
+            "type": "home",
+            "line": 64
+          },
+          {
+            "type": "machine_temporary",
+            "line": 53
+          },
+          {
+            "type": "machine_temporary",
+            "line": 65
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab"
+        ]
+      },
+      {
+        "path": "docs/measurements/m15-baseline-v1.json",
+        "blob": "885c6caadded6ddbd5756a6483d13d7659ef71d2",
+        "findings": [
+          {
+            "type": "machine_temporary",
+            "line": 1
+          },
+          {
+            "type": "machine_temporary",
+            "line": 1
+          },
+          {
+            "type": "machine_temporary",
+            "line": 1
+          },
+          {
+            "type": "machine_temporary",
+            "line": 1
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007",
+          "a06fa227d2d520fa1c5da9b7d1681711fab107ae"
+        ]
+      },
+      {
+        "path": "docs/measurements/m16-delivery-inventory-v1.json",
+        "blob": "1729f63180de04987f0d0ac8703d892ebd263ffa",
+        "findings": [
+          {
+            "type": "home",
+            "line": 10
+          },
+          {
+            "type": "home",
+            "line": 11
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007"
+        ]
+      },
+      {
+        "path": "docs/measurements/m16-demo-v1.json",
+        "blob": "eb789ab86e3fd7daad73c7f9947d37ae76d36c22",
+        "findings": [
+          {
+            "type": "machine_temporary",
+            "line": 2423
+          },
+          {
+            "type": "machine_temporary",
+            "line": 2458
+          },
+          {
+            "type": "machine_temporary",
+            "line": 2493
+          },
+          {
+            "type": "machine_temporary",
+            "line": 2907
+          },
+          {
+            "type": "machine_temporary",
+            "line": 2939
+          },
+          {
+            "type": "machine_temporary",
+            "line": 2971
+          },
+          {
+            "type": "machine_temporary",
+            "line": 3248
+          },
+          {
+            "type": "machine_temporary",
+            "line": 3263
+          },
+          {
+            "type": "machine_temporary",
+            "line": 3278
+          }
+        ],
+        "proposed_method": "exact original-blob report-metadata replacement",
+        "commits_containing_blob": [
+          "483b57953da10189a0f8c2198437b713ff51149b",
+          "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+          "56b3dd738c36837f8876da4de7aeed33de377007"
+        ]
+      }
+    ],
+    "binary_versions": [
+      {
+        "object": "8579d27d97f768612f2ac74dd8b1356ab723459c",
+        "path": ".DS_Store",
+        "bytes": 8196
+      },
+      {
+        "object": "409a1fe62750ca336b454858a058521a00da2b17",
+        "path": "docs/.DS_Store",
+        "bytes": 6148
+      },
+      {
+        "object": "9c6658e4bc3a47b2ef4c1b837c1801278d30816a",
+        "path": "docs/it/.DS_Store",
+        "bytes": 8196
+      },
+      {
+        "object": "e7ee7b3f68749df186d575d98d8a4ef6e34f02a4",
+        "path": "internal/.DS_Store",
+        "bytes": 6148
+      },
+      {
+        "object": "4019291fd4e7ec331197e41ec532f4f35ebaf751",
+        "path": ".DS_Store",
+        "bytes": 6148
+      }
+    ],
+    "commits": [
+      "483b57953da10189a0f8c2198437b713ff51149b",
+      "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+      "56b3dd738c36837f8876da4de7aeed33de377007",
+      "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+      "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+      "a25fa91e26fe78944b4869119cf5cb7116736c50",
+      "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+      "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+      "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+      "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+      "714ae73c63500e6888f3e7d913154f2133099d9e",
+      "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+      "d9652a5f76327146378f179877cd262d92d603f3",
+      "e536cd65de889b9ae4bd678ad8238938cc619cec",
+      "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+      "0e77abe66f2377e0a2f132daca45cf827a699701",
+      "cea50ad9b16c01a00915b5fa95901837635208ed",
+      "f6e2b05649f8726046a1bed37980097847202352",
+      "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+      "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+      "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+      "d8263860ece1d4b59a0114323bbef93ca27ee302",
+      "784050e428883c27c30aa173bf12bf38a0998e8f",
+      "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+      "11298e973cdd6c18addc495fb60baa85953c8bce",
+      "6ccf643a370d0c926bff544d38f663679b9c46bf",
+      "b9b1008a32fe18a5e435934ee8f1834292c4fc60",
+      "017c0fc875d07cdae7729d0af4e01d5e5c126e01",
+      "b9ebde773443f78ab43a3bb04e4f72305f64ff49",
+      "243a48ab7bd7373a7911698bd4312b8ec0f40bbc",
+      "c0e00d0d47a01e452137c28c527611b50b622b8d",
+      "60e2a2ce35aeaa70fd2a37a2d6ddc07517b1be9c",
+      "cce883db4d3076ac13a23a4f09a6a6d9afdf7eb1",
+      "a886b66c3a84aace887f80b9ecb4bcc0972389ce",
+      "dbafd182c12c8228ed435144524da63be2ade0ef",
+      "18a2932b0e09f47904e61aef6f0784b412fabd35",
+      "3dd071af606ed01b4dc0e1df2994fe197060a341",
+      "4062142c832efb1cc01c9f9355d58168f9cb988c",
+      "6e30675835d75893adb256a1fda05f217634e731",
+      "be097f4800a858a64fc552b2431003821f9ecbba",
+      "937ec7965cb3b8cf212db6501f50173e8ddbfddf",
+      "19703fd1016124dd7d768ee65ba6bd2bcfbbc25d",
+      "05898d7187f665207d3270a20b880f8245f96a19",
+      "79d24f0305fc97a7999abc0ce248f7aa25d97ff8",
+      "d95e4a31e347585dbc0c496b257c9a0386acd0d6",
+      "3b9a271895dc54a4a87708ff7f298cc4ec6de963",
+      "d4a3f673c91b38b75189b0c9537a489f5e52423a",
+      "f16f5bb3a261a89aee19fa723a6af8521e613fa5",
+      "d23bb3db83d153ffd53d0e83d6a01d7b9dccac68",
+      "9a73963d787ca5fef029653ef3e49a62841f8014",
+      "e131688abab5c1e4abe9ad74840ee165ef8380d9",
+      "ded0071a5d990ac9d2a6f7212a777f2f147b80cc"
+    ],
+    "finder_paths_with_commits": {
+      ".DS_Store": [
+        "483b57953da10189a0f8c2198437b713ff51149b",
+        "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+        "56b3dd738c36837f8876da4de7aeed33de377007",
+        "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+        "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+        "a25fa91e26fe78944b4869119cf5cb7116736c50",
+        "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+        "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+        "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+        "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+        "714ae73c63500e6888f3e7d913154f2133099d9e",
+        "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+        "d9652a5f76327146378f179877cd262d92d603f3",
+        "e536cd65de889b9ae4bd678ad8238938cc619cec",
+        "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+        "0e77abe66f2377e0a2f132daca45cf827a699701",
+        "cea50ad9b16c01a00915b5fa95901837635208ed",
+        "f6e2b05649f8726046a1bed37980097847202352",
+        "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+        "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+        "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+        "d8263860ece1d4b59a0114323bbef93ca27ee302",
+        "784050e428883c27c30aa173bf12bf38a0998e8f",
+        "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+        "11298e973cdd6c18addc495fb60baa85953c8bce",
+        "6ccf643a370d0c926bff544d38f663679b9c46bf",
+        "b9b1008a32fe18a5e435934ee8f1834292c4fc60",
+        "017c0fc875d07cdae7729d0af4e01d5e5c126e01",
+        "b9ebde773443f78ab43a3bb04e4f72305f64ff49",
+        "243a48ab7bd7373a7911698bd4312b8ec0f40bbc",
+        "c0e00d0d47a01e452137c28c527611b50b622b8d",
+        "60e2a2ce35aeaa70fd2a37a2d6ddc07517b1be9c",
+        "cce883db4d3076ac13a23a4f09a6a6d9afdf7eb1",
+        "a886b66c3a84aace887f80b9ecb4bcc0972389ce",
+        "dbafd182c12c8228ed435144524da63be2ade0ef",
+        "18a2932b0e09f47904e61aef6f0784b412fabd35",
+        "3dd071af606ed01b4dc0e1df2994fe197060a341",
+        "4062142c832efb1cc01c9f9355d58168f9cb988c",
+        "6e30675835d75893adb256a1fda05f217634e731",
+        "be097f4800a858a64fc552b2431003821f9ecbba",
+        "937ec7965cb3b8cf212db6501f50173e8ddbfddf",
+        "19703fd1016124dd7d768ee65ba6bd2bcfbbc25d",
+        "05898d7187f665207d3270a20b880f8245f96a19",
+        "79d24f0305fc97a7999abc0ce248f7aa25d97ff8",
+        "d95e4a31e347585dbc0c496b257c9a0386acd0d6",
+        "3b9a271895dc54a4a87708ff7f298cc4ec6de963",
+        "d4a3f673c91b38b75189b0c9537a489f5e52423a",
+        "f16f5bb3a261a89aee19fa723a6af8521e613fa5",
+        "d23bb3db83d153ffd53d0e83d6a01d7b9dccac68",
+        "9a73963d787ca5fef029653ef3e49a62841f8014",
+        "e131688abab5c1e4abe9ad74840ee165ef8380d9",
+        "ded0071a5d990ac9d2a6f7212a777f2f147b80cc"
+      ],
+      "docs/.DS_Store": [
+        "483b57953da10189a0f8c2198437b713ff51149b",
+        "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+        "56b3dd738c36837f8876da4de7aeed33de377007",
+        "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+        "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+        "a25fa91e26fe78944b4869119cf5cb7116736c50",
+        "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+        "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+        "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+        "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+        "714ae73c63500e6888f3e7d913154f2133099d9e",
+        "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+        "d9652a5f76327146378f179877cd262d92d603f3",
+        "e536cd65de889b9ae4bd678ad8238938cc619cec",
+        "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+        "0e77abe66f2377e0a2f132daca45cf827a699701",
+        "cea50ad9b16c01a00915b5fa95901837635208ed",
+        "f6e2b05649f8726046a1bed37980097847202352",
+        "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+        "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+        "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+        "d8263860ece1d4b59a0114323bbef93ca27ee302",
+        "784050e428883c27c30aa173bf12bf38a0998e8f",
+        "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+        "11298e973cdd6c18addc495fb60baa85953c8bce",
+        "6ccf643a370d0c926bff544d38f663679b9c46bf",
+        "b9b1008a32fe18a5e435934ee8f1834292c4fc60",
+        "017c0fc875d07cdae7729d0af4e01d5e5c126e01",
+        "b9ebde773443f78ab43a3bb04e4f72305f64ff49",
+        "243a48ab7bd7373a7911698bd4312b8ec0f40bbc",
+        "c0e00d0d47a01e452137c28c527611b50b622b8d",
+        "60e2a2ce35aeaa70fd2a37a2d6ddc07517b1be9c",
+        "cce883db4d3076ac13a23a4f09a6a6d9afdf7eb1",
+        "a886b66c3a84aace887f80b9ecb4bcc0972389ce",
+        "dbafd182c12c8228ed435144524da63be2ade0ef",
+        "18a2932b0e09f47904e61aef6f0784b412fabd35",
+        "3dd071af606ed01b4dc0e1df2994fe197060a341",
+        "4062142c832efb1cc01c9f9355d58168f9cb988c",
+        "6e30675835d75893adb256a1fda05f217634e731",
+        "be097f4800a858a64fc552b2431003821f9ecbba",
+        "937ec7965cb3b8cf212db6501f50173e8ddbfddf",
+        "19703fd1016124dd7d768ee65ba6bd2bcfbbc25d",
+        "05898d7187f665207d3270a20b880f8245f96a19",
+        "79d24f0305fc97a7999abc0ce248f7aa25d97ff8",
+        "d95e4a31e347585dbc0c496b257c9a0386acd0d6",
+        "3b9a271895dc54a4a87708ff7f298cc4ec6de963",
+        "d4a3f673c91b38b75189b0c9537a489f5e52423a",
+        "f16f5bb3a261a89aee19fa723a6af8521e613fa5",
+        "d23bb3db83d153ffd53d0e83d6a01d7b9dccac68",
+        "9a73963d787ca5fef029653ef3e49a62841f8014",
+        "e131688abab5c1e4abe9ad74840ee165ef8380d9",
+        "ded0071a5d990ac9d2a6f7212a777f2f147b80cc"
+      ],
+      "docs/it/.DS_Store": [
+        "483b57953da10189a0f8c2198437b713ff51149b",
+        "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+        "56b3dd738c36837f8876da4de7aeed33de377007",
+        "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+        "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+        "a25fa91e26fe78944b4869119cf5cb7116736c50",
+        "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+        "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+        "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+        "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+        "714ae73c63500e6888f3e7d913154f2133099d9e",
+        "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+        "d9652a5f76327146378f179877cd262d92d603f3",
+        "e536cd65de889b9ae4bd678ad8238938cc619cec",
+        "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+        "0e77abe66f2377e0a2f132daca45cf827a699701",
+        "cea50ad9b16c01a00915b5fa95901837635208ed",
+        "f6e2b05649f8726046a1bed37980097847202352",
+        "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+        "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+        "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+        "d8263860ece1d4b59a0114323bbef93ca27ee302",
+        "784050e428883c27c30aa173bf12bf38a0998e8f",
+        "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+        "11298e973cdd6c18addc495fb60baa85953c8bce",
+        "6ccf643a370d0c926bff544d38f663679b9c46bf",
+        "b9b1008a32fe18a5e435934ee8f1834292c4fc60",
+        "017c0fc875d07cdae7729d0af4e01d5e5c126e01",
+        "b9ebde773443f78ab43a3bb04e4f72305f64ff49",
+        "243a48ab7bd7373a7911698bd4312b8ec0f40bbc",
+        "c0e00d0d47a01e452137c28c527611b50b622b8d",
+        "60e2a2ce35aeaa70fd2a37a2d6ddc07517b1be9c",
+        "cce883db4d3076ac13a23a4f09a6a6d9afdf7eb1",
+        "a886b66c3a84aace887f80b9ecb4bcc0972389ce",
+        "dbafd182c12c8228ed435144524da63be2ade0ef",
+        "18a2932b0e09f47904e61aef6f0784b412fabd35",
+        "3dd071af606ed01b4dc0e1df2994fe197060a341",
+        "4062142c832efb1cc01c9f9355d58168f9cb988c",
+        "6e30675835d75893adb256a1fda05f217634e731",
+        "be097f4800a858a64fc552b2431003821f9ecbba",
+        "937ec7965cb3b8cf212db6501f50173e8ddbfddf",
+        "19703fd1016124dd7d768ee65ba6bd2bcfbbc25d",
+        "05898d7187f665207d3270a20b880f8245f96a19",
+        "79d24f0305fc97a7999abc0ce248f7aa25d97ff8",
+        "d95e4a31e347585dbc0c496b257c9a0386acd0d6",
+        "3b9a271895dc54a4a87708ff7f298cc4ec6de963",
+        "d4a3f673c91b38b75189b0c9537a489f5e52423a",
+        "f16f5bb3a261a89aee19fa723a6af8521e613fa5",
+        "d23bb3db83d153ffd53d0e83d6a01d7b9dccac68",
+        "9a73963d787ca5fef029653ef3e49a62841f8014",
+        "e131688abab5c1e4abe9ad74840ee165ef8380d9",
+        "ded0071a5d990ac9d2a6f7212a777f2f147b80cc"
+      ],
+      "internal/.DS_Store": [
+        "483b57953da10189a0f8c2198437b713ff51149b",
+        "0917e0eaaceb01db7f037ec07c18f68034d94bab",
+        "56b3dd738c36837f8876da4de7aeed33de377007",
+        "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+        "3d5e8e0a765e9d3ca9a0ebea49835088d94298c0",
+        "a25fa91e26fe78944b4869119cf5cb7116736c50",
+        "08ab2fc4c0c8ea7ab8f57616c0f198a154d00edf",
+        "3d5ea00f874ea7154e8ee0240368154c02b30c23",
+        "3fa2d20872ba7bc2d9008c1e393c2a25def11a13",
+        "0dff070885bb32a2677ec4b55a9bc92dce3d4011",
+        "714ae73c63500e6888f3e7d913154f2133099d9e",
+        "87dbcf22c6bf3c4355888f6a0eb295c02ae1579b",
+        "d9652a5f76327146378f179877cd262d92d603f3",
+        "e536cd65de889b9ae4bd678ad8238938cc619cec",
+        "03c5489bf6c233d9ce1f1834da239bdd676e4399",
+        "0e77abe66f2377e0a2f132daca45cf827a699701",
+        "cea50ad9b16c01a00915b5fa95901837635208ed",
+        "f6e2b05649f8726046a1bed37980097847202352",
+        "abd3dcfdf73dd5ddb4fec065532689b9e87635c8",
+        "7f1a1d61cf1f2121194747dca9d723419b8aa3c3",
+        "4dd9d9b2c58ba5e381e63d1f035d471dfeea0b1f",
+        "d8263860ece1d4b59a0114323bbef93ca27ee302",
+        "784050e428883c27c30aa173bf12bf38a0998e8f",
+        "39d04fbbe7d4ea9adee487f0ed9e72d143e185cb",
+        "11298e973cdd6c18addc495fb60baa85953c8bce",
+        "6ccf643a370d0c926bff544d38f663679b9c46bf",
+        "b9b1008a32fe18a5e435934ee8f1834292c4fc60",
+        "017c0fc875d07cdae7729d0af4e01d5e5c126e01",
+        "b9ebde773443f78ab43a3bb04e4f72305f64ff49",
+        "243a48ab7bd7373a7911698bd4312b8ec0f40bbc",
+        "c0e00d0d47a01e452137c28c527611b50b622b8d",
+        "60e2a2ce35aeaa70fd2a37a2d6ddc07517b1be9c",
+        "cce883db4d3076ac13a23a4f09a6a6d9afdf7eb1",
+        "a886b66c3a84aace887f80b9ecb4bcc0972389ce",
+        "dbafd182c12c8228ed435144524da63be2ade0ef",
+        "18a2932b0e09f47904e61aef6f0784b412fabd35",
+        "3dd071af606ed01b4dc0e1df2994fe197060a341",
+        "4062142c832efb1cc01c9f9355d58168f9cb988c",
+        "6e30675835d75893adb256a1fda05f217634e731",
+        "be097f4800a858a64fc552b2431003821f9ecbba",
+        "937ec7965cb3b8cf212db6501f50173e8ddbfddf",
+        "19703fd1016124dd7d768ee65ba6bd2bcfbbc25d",
+        "05898d7187f665207d3270a20b880f8245f96a19",
+        "79d24f0305fc97a7999abc0ce248f7aa25d97ff8",
+        "d95e4a31e347585dbc0c496b257c9a0386acd0d6",
+        "3b9a271895dc54a4a87708ff7f298cc4ec6de963",
+        "d4a3f673c91b38b75189b0c9537a489f5e52423a"
+      ]
+    },
+    "exact_unique_sensitive_literals": 15,
+    "global_replace_text_safe": false,
+    "global_replace_text_collision": "actual checkout path also occurs three times in a negative test; source logic must remain unchanged",
+    "proposed_ref_scope": [
+      "refs/heads/main"
+    ],
+    "cached_remote_main": "483b57953da10189a0f8c2198437b713ff51149b",
+    "local_tags": [],
+    "cached_pr_refs": [],
+    "commit_map": "NOT GENERATED; git-filter-repo unavailable; trial not rewritten",
+    "trial_clean": true,
+    "projection": "current uncommitted sanitized source plus one explicit test constant-only privacy patch; not rewritten history"
+  },
+  "backup": {
+    "status": "PASS",
+    "location": "<PRIVATE_BACKUP>",
+    "files": 1155,
+    "byte_copy_verified": true,
+    "original_index_sha256": "1a82f0c624e5e957a68a8aaeb612ef975542d6d8d033fcb471083bffb3d28e9d",
+    "fsck_exit_code": 0,
+    "all_refs_and_dirty_files_preserved": true,
+    "modes": "0700 directories/executables, 0600 ordinary files; private manifest records original modes"
+  },
+  "tool": {
+    "git_filter_repo": "UNAVAILABLE",
+    "git_command_exit_code": 1,
+    "python_module": false,
+    "offline_search": "no accessible usable candidate found; search had unreadable locations",
+    "download_attempted": false
+  },
+  "trial": {
+    "clone": "clean original HEAD, no hardlinks, NOT REWRITTEN",
+    "commit_map": "NOT GENERATED",
+    "global_replace_text_safe": false,
+    "private_payloads": "seven exact old-blob replacements prepared outside repository; no generic source substitution",
+    "projection_test": {
+      "command": [
+        "go",
+        "test",
+        "-p=1",
+        "./internal/raft",
+        "-run",
+        "^TestLiveSwitchGuardAndDefaultDisabled$",
+        "-count=1",
+        "-v",
+        "-timeout=30s"
+      ],
+      "exit_code": 0,
+      "seconds": 2.129503834003117,
+      "scope": "uncommitted source projection, exact negative-test constant privacy replacement only; not rewritten history"
+    },
+    "full_rewritten_regressions": "NOT RUN",
+    "rewritten_history_scan": "NOT RUN"
+  },
+  "source_test_classification_correction": {
+    "path": "internal/raft/live_switch_test.go",
+    "line": 380,
+    "actual_private_path_occurrences": 3,
+    "previous_generic_false_positive_classification": "incorrect",
+    "projection_change": "three exact constants only; /workspace/quorumkv; no test logic/assertion changes",
+    "active_source_modified": false
+  },
+  "human_only_remote_commands_executed": false,
+  "commits_created": 0,
+  "pushes": 0,
+  "history_rewrites": 0,
+  "additional_euros": 0,
+  "original_integrity": {
+    "baseline_working_files_changed": [],
+    "index_unchanged": true,
+    "head_unchanged": true,
+    "cached_remote_unchanged": true
+  },
+  "documentation_check": {
+    "version": 1,
+    "test": "T-027",
+    "language_pairs": 100,
+    "relative_links": 3326,
+    "non_mermaid_block_pairs": 64,
+    "diagram_pairs_structural_only": 9,
+    "historical_placeholder_equivalences": [
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 0,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      },
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 1,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      },
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 2,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      }
+    ],
+    "errors": [],
+    "result": "PASS",
+    "limits": "Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately."
+  },
+  "new_files_only": [
+    "docs/en/final-git-history-privacy-remediation.md",
+    "docs/it/final-git-history-privacy-remediation.md",
+    "docs/measurements/git-history-privacy-remediation-v1.json"
+  ],
+  "process_check": {
+    "status": "PASS",
+    "residual_server_test_processes": []
+  },
+  "report_shell_blocks_syntax": "PASS; sh -n only; no commit/remote command executed"
+}

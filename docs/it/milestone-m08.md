@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m08.md)
 
-**21 novembre 2026 — COMPLETED nel perimetro ufficiale M08. M09 NON INIZIATA.**
+**REV-004 — COMPLETED nel perimetro ufficiale M08. M09 NON INIZIATA.**
 
 ## Scope ufficiale e revisione bloccante M07
 

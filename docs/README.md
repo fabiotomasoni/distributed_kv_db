@@ -1,9 +1,11 @@
 # QuorumKV — Documentation / Documentazione
 
-**Stato corrente / Current state — 8 December / dicembre 2026: M01–M16 COMPLETED nei perimetri documentati / within documented scopes.** [M16 IT](it/milestone-m16-acceptance.md) · [M16 EN](en/milestone-m16-acceptance.md). Le sezioni datate seguenti conservano la storia / Dated sections below retain historical outcomes.
+**REV-013 — QUORUMKV — FINAL CLOSURE BLOCKED.** [Privacy e chiusura IT](it/final-release-security-and-closure.md) · [Privacy and closure EN](en/final-release-security-and-closure.md).
+
+**Stato corrente / Current state — REV-012: M01–M16 COMPLETED nei perimetri documentati / within documented scopes.** [M16 IT](it/milestone-m16-acceptance.md) · [M16 EN](en/milestone-m16-acceptance.md). Le sezioni datate seguenti conservano la storia / Dated sections below retain historical outcomes.
 GC runtime disabilitata / Runtime GC disabled.
 
-**M01–M12 COMPLETED — 29 November / novembre 2026. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Automatic compaction and GC disabled / disabilitati.**
+**M01–M12 COMPLETED — REV-007. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Automatic compaction and GC disabled / disabilitati.**
 
 [Italiano: documentazione completa](it/README.md) · [English: complete documentation](en/README.md)
 
@@ -41,7 +43,7 @@ Two equivalent paths with specifications, requirements, ADRs, diagrams, planned 
 
 [M13 Fase F: InstallSnapshot runtime controllato](it/milestone-m13-installsnapshot-runtime.md) · [M13 Phase F: controlled runtime InstallSnapshot](en/milestone-m13-installsnapshot-runtime.md)
 
-29 November / novembre 2026: explicit F RPC integration verified / integrazione RPC F esplicita verificata. Ordinary startup unchanged / avvio ordinario invariato. M13 PARTIALLY COMPLETED; live compaction, deletion and GC disabled / disabilitati.
+REV-007: explicit F RPC integration verified / integrazione RPC F esplicita verificata. Ordinary startup unchanged / avvio ordinario invariato. M13 PARTIALLY COMPLETED; live compaction, deletion and GC disabled / disabilitati.
 
 [M13 Fase G: switch live non distruttivo](it/milestone-m13-live-switch.md) · [M13 Phase G: non-destructive live switch](en/milestone-m13-live-switch.md)
 

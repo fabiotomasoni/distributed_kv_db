@@ -4,7 +4,7 @@
 
 ## Incarico, perimetro e decisione
 
-**22 novembre 2026 — CONDITIONALLY READY. M13 e M14 NON INIZIATE.** Baseline Git pulita dbafd18. Questo incarico autorizza revisione M12, correzioni dimostrabili e contratti progettuali; non writer snapshot, cattura/esportazione di produzione, compaction, InstallSnapshot o recovery stateful. Nessuna di queste funzioni viene implementata qui.
+**REV-005 — CONDITIONALLY READY. M13 e M14 NON INIZIATE.** Baseline Git pulita dbafd18. Questo incarico autorizza revisione M12, correzioni dimostrabili e contratti progettuali; non writer snapshot, cattura/esportazione di produzione, compaction, InstallSnapshot o recovery stateful. Nessuna di queste funzioni viene implementata qui.
 
 Le roadmap italiana e inglese assegnano M13 a snapshot e compaction: generazioni atomiche, installazione e fixture crash, T-015/T-016/T-026. Requisiti FR-015/AC-015/T-015, FR-016/AC-016/T-016 e parte M13 NFR-006/AC-026/T-026; WAL/recovery FR-013/FR-014 e sessioni FR-011 sono dipendenze. M14 conserva T-021/T-022/T-024/T-030/T-031 e il checker generale; misure RAM/CPU e benchmark restano M15. La matrice seguente usa esclusivamente C-01/OQ-05, C-02/OQ-01 e C-03 dell'audit originale. Chiusura del design non equivale a validazione snapshot eseguibile.
 

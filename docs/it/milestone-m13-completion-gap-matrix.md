@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-completion-gap-matrix.md) · [Contratto trigger e proposta](milestone-m13-compaction-trigger.md)
 
-30 novembre 2026. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED. M13 PARTIALLY COMPLETED.** Questa matrice distingue requisiti originali, risultati dei profili controllati e accettazione complessiva. Le etichette delle attività successive sono organizzative interne a M13, non nuove milestone o nuovi identificatori normativi.
+REV-008. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED. M13 PARTIALLY COMPLETED.** Questa matrice distingue requisiti originali, risultati dei profili controllati e accettazione complessiva. Le etichette delle attività successive sono organizzative interne a M13, non nuove milestone o nuovi identificatori normativi.
 
 ## Baseline, autorità e metodo
 

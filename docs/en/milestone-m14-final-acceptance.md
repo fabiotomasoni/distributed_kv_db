@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m14-final-acceptance.md)
 
-8 December 2026. **M14 COMPLETED — ACCEPTANCE VERIFIED**. This report closes only the original M14 verification scope. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 has not started. Additional cost **€0**.
+REV-012. **M14 COMPLETED — ACCEPTANCE VERIFIED**. This report closes only the original M14 verification scope. M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 has not started. Additional cost **€0**.
 
 ## Baseline and original obligations
 

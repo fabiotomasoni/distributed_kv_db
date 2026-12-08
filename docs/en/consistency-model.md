@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/consistency-model.md)
 
-**22 November 2026 — logged GET and PUT/DELETE baseline implemented; full future session/CAS/checker contract remains gated.**
+**REV-005 — logged GET and PUT/DELETE baseline implemented; full future session/CAS/checker contract remains gated.**
 
 ## Observable contract
 

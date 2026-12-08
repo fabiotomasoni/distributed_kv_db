@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m06.md)
 
-**20 November 2026 — COMPLETED for official M06. M07 NOT STARTED.**
+**REV-003 — COMPLETED for official M06. M07 NOT STARTED.**
 
 ## Scope resolution and prerequisites
 
@@ -77,7 +77,7 @@ Additional budget **€0**, local standard-library work with existing tools. Two
 <details>
 <summary>Original preliminary report, before scope confirmation</summary>
 
-**20 November 2026 — M06 BLOCKED pending required scope clarification; implementation NOT STARTED. M05 preliminary review passed within the limits below.**
+**REV-003 — M06 BLOCKED pending required scope clarification; implementation NOT STARTED. M05 preliminary review passed within the limits below.**
 
 ## Official scope and discrepancy
 

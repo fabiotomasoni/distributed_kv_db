@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m14-final-acceptance.md)
 
-8 dicembre 2026. **M14 COMPLETED — ACCEPTANCE VERIFIED**. Questa relazione chiude soltanto il perimetro originale di verifica M14. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 non è iniziata. Costo aggiuntivo **€0**.
+REV-012. **M14 COMPLETED — ACCEPTANCE VERIFIED**. Questa relazione chiude soltanto il perimetro originale di verifica M14. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 non è iniziata. Costo aggiuntivo **€0**.
 
 ## Baseline e obblighi originali
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/api-specification.md)
 
-**22 November 2026 — v2 profile implements PUT/GET/DELETE/CAS and replicated sessions; legacy v1 keeps M10 semantics.**
+**REV-005 — v2 profile implements PUT/GET/DELETE/CAS and replicated sessions; legacy v1 keeps M10 semantics.**
 
 ## Proposed HTTP contract
 

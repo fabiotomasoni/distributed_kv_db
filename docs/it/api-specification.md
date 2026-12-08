@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/api-specification.md)
 
-**22 novembre 2026 — profilo v2 implementa PUT/GET/DELETE/CAS e sessioni replicate; v1 legacy mantiene semantica M10.**
+**REV-005 — profilo v2 implementa PUT/GET/DELETE/CAS e sessioni replicate; v1 legacy mantiene semantica M10.**
 
 ## Contratto HTTP proposto
 

@@ -2,9 +2,9 @@
 
 [Indice](README.md) · [English](../en/acceptance-criteria.md)
 
-**Lettura corrente — 8 dicembre 2026:** M01–M16 accettate nei perimetri documentati. [Audit finale e registro completo requisiti/evidenze](final-project-organization-review.md). Le affermazioni datate seguenti registrano design/fase originari, non lo stato implementativo attuale. Per i comandi correnti usare [operatività managed v2](milestone-m13-operational-closure.md) e [demo M16](milestone-m16-acceptance.md); contratti originali ed esiti storici conservati.
+**Lettura corrente — REV-012:** M01–M16 accettate nei perimetri documentati. [Audit finale e registro completo requisiti/evidenze](final-project-organization-review.md). Le affermazioni datate seguenti registrano design/fase originari, non lo stato implementativo attuale. Per i comandi correnti usare [operatività managed v2](milestone-m13-operational-closure.md) e [demo M16](milestone-m16-acceptance.md); contratti originali ed esiti storici conservati.
 
-**Aggiornamento: 19 novembre 2026 — M01 locale implementata e verificata; le specifiche distribuite restano progettuali.**
+**Aggiornamento: REV-002 — M01 locale implementata e verificata; le specifiche distribuite restano progettuali.**
 
 ## Regola di accettazione
 
@@ -115,42 +115,42 @@ La [revisione pre-M13](pre-m13-review.md) classifica C-01/OQ-05 RESOLVED nel des
 
 [Relazione M13 Fase A](milestone-m13-preliminary.md): PRELIMINARY PHASE COMPLETED, M13 complessiva PARTIALLY COMPLETED. T-015/AC-015: codec, copia atomica e restore isolato/sessioni verificati, non trasferimento a follower o cambio termine durante install. T-016/AC-016: integrità immagini e rifiuti verificati; nessuna nuova pubblicazione, generazione, switch o crash recovery, criterio aperto. T-026/AC-026: limiti logici 4 MiB/10000 chiavi/16 KiB valori/1024 sessioni, immagine <=8 MiB e controllo copia a capacità uno verificati in memoria; picco directory, riserve fisiche, RAM/CPU/SSD non misurati. C-01 design RESOLVED e conformance codec isolata verificata; estensione C-02/OQ-01 e C-03 snapshot CONDITIONALLY READY. Nessun gate completo chiuso dal solo sottoinsieme; M14 non iniziata.
 
-## M13 Fase B — 23 novembre 2026
+## M13 Fase B — REV-006
 
 La [Fase B](milestone-m13-persistence.md) aggiunge evidenze isolate su scrittura/rilettura, CURRENT, generazioni conservate, recovery nuovo senza replay del suffisso, 16 cutpoint e due uscite processo pre/post rename. T-015/AC-015/FR-015: persistenza e dedup, non trasferimento/installazione. T-016/AC-016/FR-016: pubblicazione isolata, non cleanup/compaction/switch live. T-026/AC-026/NFR-006: riserva old+new+staging e quote simulate, non report RSS/CPU o ammissione runtime. C-01/OQ-05 RESOLVED; C-02/OQ-01 isolato VERIFIED ma integrazione e C-03 CONDITIONALLY READY. M13 PARTIALLY COMPLETED, criteri completi aperti, M14 non iniziata.
 
-## M13 Fase C — 23 novembre 2026
+## M13 Fase C — REV-006
 
 La [Fase C](milestone-m13-runtime-recovery.md) è RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted ripristina S e applica soltanto S+1..C con M02, poi drena/chiude il worker isolato prima del nuovo applier a C. WAL e snapshot sono validati sotto LOCK continuo. L'avvio è esplicito via node.StartAPIWithSnapshotRecovery per v2; StartAPI/CLI ordinari mantengono il guard base zero. Nessun fallback con CURRENT/snapshot corrotti. KV/sessioni, hard state e A=L=C verificati con crash/restart follower/leader/tutti processi. C-01/OQ-05 confermato; sottoinsieme recovery C-02/OQ-01 verificato, C-02/C-03 complessivi CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti: compaction, cleanup e InstallSnapshot non implementati. M13 PARTIALLY COMPLETED, M14 non iniziata.
 
-## M13 Fase D — 23 novembre 2026
+## M13 Fase D — REV-006
 
 La [Fase D](milestone-m13-compaction-preliminary.md) è ISOLATED COMPACTION PHASE COMPLETED: rappresentazione base-S approvata, candidata da apply reale isolato e prova campo per campo contro replay completo. Pubblicazione/recovery riusano B/C in directory dei test; sorgenti e generazioni precedenti conservate, nessuna riparazione del WAL nella prova D. PrepareCompaction è solo in memoria; orchestrazione privata senza chiamanti runtime. StartAPIWithSnapshotRecovery invariato. C-01/OQ-05 confermato, evidenze isolate C-02/OQ-01 aggiunte; C-02/C-03 complessivi CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 completi aperti. InstallSnapshot, compaction live, GC e cancellazione prefissi non implementati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
-## M13 Fase E — 23 novembre 2026
+## M13 Fase E — REV-006
 
 La [Fase E](milestone-m13-installsnapshot-preliminary.md) è **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: ricevente/controller dormienti, chunk M04 esistenti, persistenza reale M05 di termine/voto, suffisso locale coerente, pubblicazione B sotto LOCK continuo, KV/sessioni nuovi e apply epoch, ACK finale correlato e catch-up deterministico del suffisso verificati in isolamento. Nessuna integrazione ordinaria node/service/server/transport. C-01/OQ-05 confermato; aggiunte evidenze isolate C-02/OQ-01 e C-03, entrambi complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. InstallSnapshot runtime, compaction live, GC ed eliminazione prefissi non attivati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
 Definizioni ufficiali complete invariate: T-015 richiede installazione follower molto arretrato con retry chunk/cambio termine; T-016 cutpoint pubblicazione **e cleanup**; T-026 errori quote dataset/code/disco con evidenze RSS, CPU e spazio di picco. E aggiunge trasferimento/epoch/suffisso/dedup isolati e guasti persistenza/handoff alle evidenze A–D. Restano integrazione RPC/replica ordinaria, compaction/eliminazione/GC live, interazioni quote runtime e report risorse misurato. Stato logico compattato abilita il trasferimento; GC non serve alla ricezione isolata, ma cleanup deve esistere prima di superarne il criterio di sicurezza. Matrice dettagliata e risultati reali nel report E.
 
-## M13 Fase F — 29 novembre 2026
+## M13 Fase F — REV-007
 
 La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
 
 Obiettivi ufficiali invariati: T-015 installazione molto arretrata con retry chunk/cambio termine; T-016 ogni cutpoint pubblicazione/cleanup; T-026 rifiuto deterministico dataset/code/disco ed evidenze RSS/CPU/spazio picco. F aggiunge RPC controllato, handoff concorrente, recovery processo reale e prosecuzione CAS originale/GET nuovo alle prove A–E. Restano aperti fault runtime combinati più estesi, compaction/eliminazione/cleanup live ed evidenze risorse complete. GC non serve per trasferire immagine preparata, ma la sua safety cleanup non passa prima dell'implementazione. Report distingue test rete reali da regressioni fault isolate.
 
-## M13 Fase G — 29 novembre 2026
+## M13 Fase G — REV-007
 
 La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
 Obiettivi ufficiali invariati: T-015 follower arretrato/retry chunk/cambio termine; T-016 ogni cutpoint pubblicazione E cleanup; T-026 errori quote più RSS/CPU/spazio picco. Evidenze A–F estese con metadati/suffisso barriera live finale, mappe non riavvolte, trasferimento occupato, restart tutti nodi e confronti fault processo. Criteri completi aperti per accettazione combinata, eliminazione/cleanup e report risorse. Report G separa switch safety, replication safety e deletion safety non verificata, fornendo prerequisiti osservabili/matrice test per futura GC autorizzata senza scegliere retention nuova.
 
-## M13 Fase H — 29 novembre 2026
+## M13 Fase H — REV-007
 
 La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
 T-015 ufficiale richiede ancora installazione molto arretrata con retry chunk/cambio termine; T-016 ogni cutpoint pubblicazione/cleanup; T-026 errori quote più RSS/CPU/spazio picco. H aggiunge pianificazione deterministica limitata, protezione dipendenze dichiarate e test osservazioni obsolete alle prove A–G. Cleanup/eliminazione/recovery GC parziale e coordinamento pin runtime NOT RUN; nessun criterio completo chiuso. Primo prerequisito successivo è protocollo retention/eleggibilità/proprietà approvato, non planner verde o regola numerica dedotta dalla pressione disco.
 
-## Accettazione operativa M13 — 5 dicembre 2026
+## Accettazione operativa M13 — REV-010
 
 **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**, nei limiti del [pacchetto conclusivo operativo](milestone-m13-operational-closure.md). T-015/AC-015 M13 verificati, T-016/AC-016 verificati nel dominio finito dichiarato e nuovi test fencing/startup/GC offline; T-026/AC-026 sottoinsieme M13 quote/picco/install/compaction verificato. Parte RAM/CPU e report completo T-026/AC-026 restano OPEN a M15 secondo roadmap. Le definizioni originali sopra non cambiano. Preservati66 tagli/1788 immagini/12 P2 negative e CRC-A13 fail-closed; nessun PASS della recuperabilità totale dedotto da P1-finale. Runtime GC, root arbitrarie, garanzie fisiche e checker generale M14 non sono accettati qui.

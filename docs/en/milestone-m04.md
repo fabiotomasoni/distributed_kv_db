@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m04.md)
 
-**20 November 2026 — COMPLETED within the official M04 scope. M05 NOT STARTED.**
+**REV-003 — COMPLETED within the official M04 scope. M05 NOT STARTED.**
 
 ## Scope, prerequisites and decision
 
@@ -92,6 +92,6 @@ Budget **€0 additional**, local standard-library work only, no paid/cloud/API/
 
 Documentation checks: 116 Markdown files, 57 language pairs, relative links, table/fence structure, technical example parity and reciprocal language links checked without structural errors. Semantic equivalence reviewed locally; no external certification or visual Mermaid rendering.
 
-## M05 handoff follow-up — 20 November 2026
+## M05 handoff follow-up — REV-003
 
 The M04 report above records its handoff. [M05 is now completed](milestone-m05.md) using the existing configuration/protocol/transport/storage interfaces; only node lifecycle gains the optional election integration. M04 implementations/fixtures and the WAL sequence-tail regression are unchanged and pass again. M06 not started.

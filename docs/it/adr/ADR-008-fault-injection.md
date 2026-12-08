@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-008-fault-injection.md)
 
-**22 novembre 2026 — profilo M12 implementato e verificato; sezioni progettuali storiche precisate dal contratto M12 in fondo.**
+**REV-005 — profilo M12 implementato e verificato; sezioni progettuali storiche precisate dal contratto M12 in fondo.**
 
 ## Identificatore e stato
 
-**ADR-008 — Fault injection locale deterministica**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-008 — Fault injection locale deterministica**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 
@@ -54,7 +54,7 @@ Separati ProcessCrash e SystemCrashModel: write non sincronizzate possono soprav
 
 ## Evidenze implementative M02
 
-19 novembre 2026: [M02](../milestone-m02.md) aggiunge piccoli clock manuale e fake transport/storage solo nei test e una dipendenza Machine bloccabile. Ritardo controllato, rifiuto, consegna duplicata e cleanup worker verificati senza I/O del sistema o sleep casuali. Nessun replay seed/trace completo, cutpoint storage o modello crash implementato; AC-028 resta aperto a M12 e questo ADR resta Proposed.
+REV-002: [M02](../milestone-m02.md) aggiunge piccoli clock manuale e fake transport/storage solo nei test e una dipendenza Machine bloccabile. Ritardo controllato, rifiuto, consegna duplicata e cleanup worker verificati senza I/O del sistema o sleep casuali. Nessun replay seed/trace completo, cutpoint storage o modello crash implementato; AC-028 resta aperto a M12 e questo ADR resta Proposed.
 
 ## Evidenze implementazione M07
 
@@ -62,4 +62,4 @@ Separati ProcessCrash e SystemCrashModel: write non sincronizzate possono soprav
 
 ## Decisione M12 accettata ed evidenze
 
-22 novembre 2026: decisione Accepted nel profilo limitato [M12](../milestone-m12.md). Core invariato, scheduler esplicito, draw tape versionato e manifest completo, replay senza nuove scelte e prima divergenza, wrapper WAL con modelli ProcessCrash/SystemCrashModel separati e M02 reale. I/O storage sincrono come il driver corrente; nessuna simulazione snapshot/generazione M13. Il binario separato impedisce fault nel server ordinario. Log/metriche operativi limitati non sono oracoli; trace invarianti non campionate. Riduzione locale di azioni preserva solo il predicato/precondizioni forniti, non sostituisce checker M14. Regressioni e casi reali complementari passano; nessuna dimostrazione OS/alimentazione.
+REV-005: decisione Accepted nel profilo limitato [M12](../milestone-m12.md). Core invariato, scheduler esplicito, draw tape versionato e manifest completo, replay senza nuove scelte e prima divergenza, wrapper WAL con modelli ProcessCrash/SystemCrashModel separati e M02 reale. I/O storage sincrono come il driver corrente; nessuna simulazione snapshot/generazione M13. Il binario separato impedisce fault nel server ordinario. Log/metriche operativi limitati non sono oracoli; trace invarianti non campionate. Riduzione locale di azioni preserva solo il predicato/precondizioni forniti, non sostituisce checker M14. Regressioni e casi reali complementari passano; nessuna dimostrazione OS/alimentazione.

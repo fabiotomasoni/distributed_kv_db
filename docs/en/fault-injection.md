@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/fault-injection.md)
 
-**22 November 2026 — M12 profile implemented and checked; historical design sections are qualified by the M12 contract below.**
+**REV-005 — M12 profile implemented and checked; historical design sections are qualified by the M12 contract below.**
 
 ## Adapters and authority
 

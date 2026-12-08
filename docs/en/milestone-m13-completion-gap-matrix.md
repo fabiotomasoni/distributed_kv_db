@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-completion-gap-matrix.md) · [Trigger contract and proposal](milestone-m13-compaction-trigger.md)
 
-30 November 2026. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED. M13 PARTIALLY COMPLETED.** This matrix separates original requirements, controlled-profile results and overall acceptance. Names of future activities are organizational labels inside M13, not new milestones or normative identifiers.
+REV-008. **AUDIT COMPLETED — TRIGGER APPROVAL REQUIRED. M13 PARTIALLY COMPLETED.** This matrix separates original requirements, controlled-profile results and overall acceptance. Names of future activities are organizational labels inside M13, not new milestones or normative identifiers.
 
 ## Baseline, authority and method
 

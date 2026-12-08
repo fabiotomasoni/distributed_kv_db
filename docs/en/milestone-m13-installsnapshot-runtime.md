@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-installsnapshot-runtime.md)
 
-**29 November 2026 — CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED. M13 overall: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean entry revision `017c0fc`, after the owner recorded Phase E. No commit performed in this assignment.
+**REV-007 — CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED. M13 overall: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean entry revision `017c0fc`, after the owner recorded Phase E. No commit performed in this assignment.
 
 ## Scope, authorization and initial gates
 

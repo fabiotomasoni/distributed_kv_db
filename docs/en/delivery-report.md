@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/delivery-report.md)
 
-**Status: pre-implementation design, revision 0.2 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.2 — REV-001. No functionality or measurement has been verified.**
 
 ## Initial 0.1 outcome and architecture
 

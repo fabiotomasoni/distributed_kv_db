@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-gc-runtime-readiness.md)
 
-**30 novembre 2026 — RUNTIME GC READINESS PHASE COMPLETED. M13 PARTIALLY COMPLETED. Eliminazione runtime BLOCKED; M14 NOT STARTED.** Git iniziale pulito, HEAD `784050e` (GC isolata). Modifiche finali non committate: codice/test Fase I e documentazione bilingue; nessuna modifica preesistente sovrascritta e nessun commit Git.
+**REV-008 — RUNTIME GC READINESS PHASE COMPLETED. M13 PARTIALLY COMPLETED. Eliminazione runtime BLOCKED; M14 NOT STARTED.** Git iniziale pulito, HEAD `784050e` (GC isolata). Modifiche finali non committate: codice/test Fase I e documentazione bilingue; nessuna modifica preesistente sovrascritta e nessun commit Git.
 
 ## Gate autorizzativo e baseline esaminata
 

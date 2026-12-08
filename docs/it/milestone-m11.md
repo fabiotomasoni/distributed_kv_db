@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m11.md)
 
-**22 novembre 2026 — COMPLETED nel profilo sessioni v2. M12 NON INIZIATA.**
+**REV-005 — COMPLETED nel profilo sessioni v2. M12 NON INIZIATA.**
 
 ## Perimetro ufficiale e revisione M10
 

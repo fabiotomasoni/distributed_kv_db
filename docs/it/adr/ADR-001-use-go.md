@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-001-use-go.md)
 
-**Stato: progetto pre-implementativo, revisione 0.1 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.1 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Identificatore e stato
 
-**ADR-001 — Usare Go e libreria standard**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-001 — Usare Go e libreria standard**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 

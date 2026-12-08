@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m12.md)
 
-**22 novembre 2026 — COMPLETED. M13 NON INIZIATA.**
+**REV-005 — COMPLETED. M13 NON INIZIATA.**
 
 ## Perimetro ufficiale e gate
 

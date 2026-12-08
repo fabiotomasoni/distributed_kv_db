@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-004-network-transport.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Identificatore e stato
 
-**ADR-004 — Trasporto HTTP/JSON locale**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-004 — Trasporto HTTP/JSON locale**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 
@@ -52,10 +52,10 @@ M04/M08: fixture interoperabili e OpenAPI client prima di stabilità API. Se i g
 
 HTTP/JSON resta adeguato. Cap client corretto da 32 a 48 KiB per CAS con due valori massimi; cap peer invariato. Decode rigoroso richiede scansione duplicate key, UTF-8, nomi esatti e fine documento, oltre al decode standard. T-003/T-009 devono esercitare i limiti. Nessun nuovo pacchetto esterno.
 
-## Evidenze implementazione M04 — 20 novembre 2026
+## Evidenze implementazione M04 — REV-003
 
 [M04](../milestone-m04.md) implementa la decisione tramite [configurazione/hash](../configuration.md) immutabili, fixture protocollo rigorose e HTTP loopback limitato con libreria standard. Identità storage/LOCK precedono bind di produzione; shutdown drena prima del rilascio. Nessun DNS/proxy/redirect/compressione o dipendenza esterna. Una RPC in uscita per peer, socket/deadline limitati. Decisioni callback e futuri timing/replica Raft restano fuori M04. Motivazioni originali e limiti loopback fidato invariati.
 
-## Evidenze implementazione M08 — 21 novembre 2026
+## Evidenze implementazione M08 — REV-004
 
 [M08](../milestone-m08.md) aggiunge HTTP PUT/DELETE e [sottoinsieme OpenAPI](../../openapi/m08.json) verificato offline con fixture HTTP comuni. Porte peer/client configurate distinte richiedono due server standard library che condividono limitatore socket accettati M04; nessun protocollo RPC indipendente. Cap JSON client resta 48 KiB. Solo hint membri configurati, niente forwarding/redirect/proxy. C-01 soddisfatto per sottoinsieme M08; GET/CAS e stabilità API finale restano gate successivi.

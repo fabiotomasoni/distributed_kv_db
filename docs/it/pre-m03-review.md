@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/pre-m03-review.md)
 
-**19 novembre 2026 — CONDITIONALLY READY. M03 NON INIZIATA.**
+**REV-002 — CONDITIONALLY READY. M03 NON INIZIATA.**
 
 ## Ambito, baseline e decisione
 

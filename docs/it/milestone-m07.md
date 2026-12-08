@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m07.md)
 
-**20 novembre 2026 — COMPLETED nel perimetro ufficiale M07. M08 NOT STARTED.**
+**REV-003 — COMPLETED nel perimetro ufficiale M07. M08 NOT STARTED.**
 
 ## Perimetro, prerequisiti e revisione M06
 

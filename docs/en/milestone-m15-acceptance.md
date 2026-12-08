@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m15-acceptance.md)
 
-8 December 2026. **M15 COMPLETED — ACCEPTANCE VERIFIED**, within the original NFR-005/AC-025/T-025 and NFR-006/AC-026/T-026 scope. M13 and M14 retain their documented acceptance. M16 has not started. Additional cost **€0**. No performance optimization or production-code change.
+REV-012. **M15 COMPLETED — ACCEPTANCE VERIFIED**, within the original NFR-005/AC-025/T-025 and NFR-006/AC-026/T-026 scope. M13 and M14 retain their documented acceptance. M16 has not started. Additional cost **€0**. No performance optimization or production-code change.
 
 ## Baseline and deliverables
 

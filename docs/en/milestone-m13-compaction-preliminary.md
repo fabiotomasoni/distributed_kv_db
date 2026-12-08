@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-compaction-preliminary.md)
 
-**23 November 2026 — ISOLATED COMPACTION PHASE COMPLETED. Overall M13: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean Git baseline `243a48a`; Phases A–B–C already recorded in history before the assignment. No commit performed in this phase.
+**REV-006 — ISOLATED COMPACTION PHASE COMPLETED. Overall M13: PARTIALLY COMPLETED. M14 NOT STARTED.** Clean Git baseline `243a48a`; Phases A–B–C already recorded in history before the assignment. No commit performed in this phase.
 
 ## Prior authorization check
 

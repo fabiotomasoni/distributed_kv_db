@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-installsnapshot-preliminary.md)
 
-**23 novembre 2026 — ISOLATED INSTALLSNAPSHOT PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NOT STARTED.** Revisione iniziale pulita `b9ebde7`; nessun commit Git eseguito in questo incarico.
+**REV-006 — ISOLATED INSTALLSNAPSHOT PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NOT STARTED.** Revisione iniziale pulita `b9ebde7`; nessun commit Git eseguito in questo incarico.
 
 ## Autorizzazione e perimetro ufficiale
 

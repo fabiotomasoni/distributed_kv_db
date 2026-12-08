@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/canonical-formats.md)
 
-**19 November 2026 — normative v1 baseline; local WAL/log recovery implemented; general snapshots and distributed integration remain future work.**
+**REV-002 — normative v1 baseline; local WAL/log recovery implemented; general snapshots and distributed integration remain future work.**
 
 ## Boundary and compatibility
 
@@ -125,33 +125,33 @@ The [pre-M13 review](pre-m13-review.md) retains QSN1/payload format_version=1, C
 
 Encode validates quotas/sums/unions and sorts private array copies without mutating callers. Decode first checks <=8 MiB framing/digest, then streams fields/records with validated <=10000/1024 counts before accepting rows; no JSON object graph allocated from unchecked declared counts. Rejects truncation, trailing bytes, versions, fields/order/duplicates, noncanonical Base64/numbers, result unions and indices outside [1,S]. Partial results are discarded; final canonical round-trip must equal all source bytes. Returned values/records do not alias the source buffer. One in-memory 4 MiB logical-limit case, 1024 sessions and key/value limits tested; not RSS or physical-storage measurement. Isolated C-01 conformance verified, runtime integration and complete T-015/T-016 remain open.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [isolated Phase B path](milestone-m13-persistence.md) reuses QSN1/payload v1, IDENTITY v2 and CURRENT v1: CURRENT is the authoritative manifest, gen-N contains only snapshot and wal. No third manifest, field or codec. New N exceeds every recognized name including staging, without reuse/overflow; scanning never selects recovery. WAL sequence 1 contains current hard state/commit=S, complete suffix and C checkpoint. Persisted bytes, whole-file hash/base/config/profile verified. Previous fixtures unchanged; full T-015/T-016 open.
 
-## M13 Phase D — 23 November 2026
+## M13 Phase D — REV-006
 
 [Phase D](milestone-m13-compaction-preliminary.md) is ISOLATED COMPACTION PHASE COMPLETED: approved base-S representation, candidate from actual isolated apply and field-by-field proof against full replay. Publication/recovery reuse B/C in test directories; sources and previous generations retained, no WAL repair in D proofs. PrepareCompaction is memory-only; private orchestration has no runtime callers. StartAPIWithSnapshotRecovery unchanged. C-01/OQ-05 confirmed, isolated C-02/OQ-01 evidence added; overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 open. InstallSnapshot, live compaction, GC and prefix deletion unimplemented; M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
 No new fixture, schema or version: QSN1/payload v1, CURRENT v1 and operational identity/config v2. Complete-file SHA256 (trailer included) is snapshot_id/sha256 on the approved wire and snapshot_sha256 in CURRENT, distinct from the internal digest. gen-N contains snapshot and wal only; current local term/vote, base pair and coherent suffix/checkpoint are reread/validated. Codec MaxUint64 support does not imply core activation at an unrepresentable nextIndex.
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
 No new wire/container/application version or fixture. Full-file QSN1 digest binds selected CURRENT, immutable source and Snapshot identity. New generations still contain only snapshot and wal. F reuses all canonical validation and v2 session rows; no migration.
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 Encodings and fixtures are unchanged. Live capture uses the same canonical snapshot with complete v2 sessions, and final generationWAL validates the boundary and complete retained suffix with current local hard state. Physical sequence restart at 1 is not a Raft index reset. Source identity/profile and authoritative CURRENT checks stay mandatory.
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 

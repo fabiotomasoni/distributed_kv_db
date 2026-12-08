@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-crash-model-counterexample-triage.md) · [M.2](milestone-m13-snapshot-namespace-model-implementation.md) · [Contratto M.1a ratificato](milestone-m13-snapshot-namespace-crash-model.md)
 
-1 dicembre 2026. **COUNTEREXAMPLE TRIAGE COMPLETED — ACCEPTANCE DECISION REQUIRED.** Il caso CRC è **B — Expected fail-closed recovery** nella tassonomia dell'incarico M.3. Non è confermata una violazione di safety di dati/voti garantiti, né un difetto del modello o dell'oracolo nei casi analizzati. P2 resta falso nelle immagini negative: disponibilità/recovery autorevole non superati. M13 resta **PARTIALLY COMPLETED**, T-016 completo OPEN/PARTIAL. Questo triage non modifica i risultati negativi M.2.
+REV-009. **COUNTEREXAMPLE TRIAGE COMPLETED — ACCEPTANCE DECISION REQUIRED.** Il caso CRC è **B — Expected fail-closed recovery** nella tassonomia dell'incarico M.3. Non è confermata una violazione di safety di dati/voti garantiti, né un difetto del modello o dell'oracolo nei casi analizzati. P2 resta falso nelle immagini negative: disponibilità/recovery autorevole non superati. M13 resta **PARTIALLY COMPLETED**, T-016 completo OPEN/PARTIAL. Questo triage non modifica i risultati negativi M.2.
 
 ## Baseline, fonti e lavoro eseguito
 

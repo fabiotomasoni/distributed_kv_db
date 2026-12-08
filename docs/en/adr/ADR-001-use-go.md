@@ -2,11 +2,11 @@
 
 [Index](../README.md) · [Italiano](../../it/adr/ADR-001-use-go.md)
 
-**Status: pre-implementation design, revision 0.1 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.1 — REV-001. No functionality or measurement has been verified.**
 
 ## Identifier and status
 
-**ADR-001 — Use Go and the standard library**. Status **Proposed**, 18 November 2026. Design decision to confirm at the stated gates, not implementation evidence.
+**ADR-001 — Use Go and the standard library**. Status **Proposed**, REV-001. Design decision to confirm at the stated gates, not implementation evidence.
 
 ## Context
 

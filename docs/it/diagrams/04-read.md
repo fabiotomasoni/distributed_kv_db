@@ -2,7 +2,7 @@
 
 [Indice](../README.md) · [English](../../en/diagrams/04-read.md)
 
-**Stato: progetto pre-implementativo, revisione 0.1 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.1 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Vista progettuale
 

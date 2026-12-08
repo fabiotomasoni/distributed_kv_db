@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-compaction-trigger-implementation.md) · [Contratto L/L.2 ratificato](milestone-m13-compaction-trigger.md) · [Matrice residui storica L](milestone-m13-completion-gap-matrix.md)
 
-1 dicembre 2026. **CONTROLLED COMPACTION TRIGGER PHASE COMPLETED. M13 PARTIALLY COMPLETED.** Questo esito riguarda soltanto l'harness esplicito v2 su root temporanee private. Non autorizza l'avvio operativo, GC runtime, cancellazione dei WAL o M14. Le sezioni L/L.2 marcate PROPOSED/NOT RUN sono registri storici; questa relazione registra la successiva approvazione e le prove L.3.
+REV-009. **CONTROLLED COMPACTION TRIGGER PHASE COMPLETED. M13 PARTIALLY COMPLETED.** Questo esito riguarda soltanto l'harness esplicito v2 su root temporanee private. Non autorizza l'avvio operativo, GC runtime, cancellazione dei WAL o M14. Le sezioni L/L.2 marcate PROPOSED/NOT RUN sono registri storici; questa relazione registra la successiva approvazione e le prove L.3.
 
 ## Baseline e ratifica
 
@@ -23,7 +23,7 @@ L'incarico del responsabile ratifica individualmente il seguente registro, ora *
 
 ## Contratto implementato
 
-Il contratto completo, incluse tutte le partizioni delle 24 transizioni e le categorie A–H, è la [revisione L.2 ratificata](milestone-m13-compaction-trigger.md#revisione-l2--1-dicembre-2026-contratto-volatile-completo-proposed). Nessuna nuova soglia, stato sostanziale, regola di retention o formato persistente lo sostituisce.
+Il contratto completo, incluse tutte le partizioni delle 24 transizioni e le categorie A–H, è la [revisione L.2 ratificata](milestone-m13-compaction-trigger.md#revisione-l2--rev-009-contratto-volatile-completo-proposed). Nessuna nuova soglia, stato sostanziale, regola di retention o formato persistente lo sostituisce.
 
 Condizione: **`(B >= 6291456 OR A-b >= 2000) AND A>b`**, con `b<=A<=L<=C<=N`: A LastApplied, L ScheduledApplyIndex, C CommitIndex, N ultimo indice, b confine autorevole. B comprende header e tutti i frame del WAL corrente, anche hard state, commit e suffisso speculativo: non vecchie generazioni o staging. L'handle aperto deve corrispondere al file nominato, con dimensione fisica uguale al conteggio posseduto. CURRENT, identità, immagine/digest e generazione sono riletti e verificati. Non si sostituiscono misure ignote con zero; underflow, overflow e regressione del clock sono controllati. Il suffisso speculativo non viene applicato per creare progresso. Dopo successo la nuova base viene ricampionata; con A=b non parte un altro tentativo.
 

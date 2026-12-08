@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m14-initial-increment.md)
 
-5 dicembre 2026. **M14 FIRST INCREMENT COMPLETED**. Primo componente utilizzabile di NFR-001/AC-021/T-021; M14 complessiva **PARTIALLY COMPLETED**, C-03 **CONDITIONALLY READY**. Questo stato riguarda il deliverable, non significa che ogni proprietà esaminata sia PASS. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**.
+REV-010. **M14 FIRST INCREMENT COMPLETED**. Primo componente utilizzabile di NFR-001/AC-021/T-021; M14 complessiva **PARTIALLY COMPLETED**, C-03 **CONDITIONALLY READY**. Questo stato riguarda il deliverable, non significa che ogni proprietà esaminata sia PASS. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**.
 
 ## Baseline e perimetro ufficiale
 

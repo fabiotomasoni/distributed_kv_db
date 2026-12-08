@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-compaction-trigger-implementation.md) · [Ratified L/L.2 contract](milestone-m13-compaction-trigger.md) · [Historical L gap matrix](milestone-m13-completion-gap-matrix.md)
 
-1 December 2026. **CONTROLLED COMPACTION TRIGGER PHASE COMPLETED. M13 PARTIALLY COMPLETED.** This outcome covers only the explicit v2 harness on private temporary roots. It does not authorize operational startup, runtime GC, WAL deletion or M14. L/L.2 sections marked PROPOSED/NOT RUN are historical records; this report records subsequent approval and L.3 evidence.
+REV-009. **CONTROLLED COMPACTION TRIGGER PHASE COMPLETED. M13 PARTIALLY COMPLETED.** This outcome covers only the explicit v2 harness on private temporary roots. It does not authorize operational startup, runtime GC, WAL deletion or M14. L/L.2 sections marked PROPOSED/NOT RUN are historical records; this report records subsequent approval and L.3 evidence.
 
 ## Baseline and ratification
 

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/failure-model.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Modello
 
@@ -77,37 +77,37 @@ La [matrice pre-M13](pre-m13-review.md) assegna a T-015/T-016/T-026 errori cattu
 
 [Fase A](milestone-m13-preliminary.md) verifica frame snapshot troncati/corrotti, lunghezze/count/versioni invalide, copie senza alias, metadati incoerenti, freeze prima del completamento, cancellazione/chiusura durante copy e panic del controllo. Nessun effetto di scrittura, eliminazione o installazione. Il worker non interrompe Apply/callback già accettati per far sembrare concluso uno shutdown; attesa scaduta non trasferisce ownership. Le chiamate fidate devono terminare come Machine.Apply. Le prove reali di crash fra generazione/CURRENT/cleanup e token/epoche runtime sono ancora T-015/T-016 futuri. Nessuna garanzia nuova OS/alimentazione.
 
-## M13 Fase B — 23 novembre 2026
+## M13 Fase B — REV-006
 
 Le [prove Fase B](milestone-m13-persistence.md) distinguono write parziali/errori, gen-N pronta e selezione CURRENT, errori incerti dopo tentativo rename e uscita processo con OS vivo. Un errore non produce successo; owner failed, candidati e generazioni precedenti conservati; recovery non usa fallback. Solo coda WAL finale strutturalmente incompleta riparabile dopo validazione, corruzione completa fatale. Cleanup/switch/installazione e crash OS/alimentazione non verificati. T-015/T-016/T-026 restano aperti.
 
-## M13 Fase C — 23 novembre 2026
+## M13 Fase C — REV-006
 
 La [Fase C](milestone-m13-runtime-recovery.md) è RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted ripristina S e applica soltanto S+1..C con M02, poi drena/chiude il worker isolato prima del nuovo applier a C. WAL e snapshot sono validati sotto LOCK continuo. L'avvio è esplicito via node.StartAPIWithSnapshotRecovery per v2; StartAPI/CLI ordinari mantengono il guard base zero. Nessun fallback con CURRENT/snapshot corrotti. KV/sessioni, hard state e A=L=C verificati con crash/restart follower/leader/tutti processi. C-01/OQ-05 confermato; sottoinsieme recovery C-02/OQ-01 verificato, C-02/C-03 complessivi CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti: compaction, cleanup e InstallSnapshot non implementati. M13 PARTIALLY COMPLETED, M14 non iniziata.
 
-## M13 Fase D — 23 novembre 2026
+## M13 Fase D — REV-006
 
 La [Fase D](milestone-m13-compaction-preliminary.md) è ISOLATED COMPACTION PHASE COMPLETED: rappresentazione base-S approvata, candidata da apply reale isolato e prova campo per campo contro replay completo. Pubblicazione/recovery riusano B/C in directory dei test; sorgenti e generazioni precedenti conservate, nessuna riparazione del WAL nella prova D. PrepareCompaction è solo in memoria; orchestrazione privata senza chiamanti runtime. StartAPIWithSnapshotRecovery invariato. C-01/OQ-05 confermato, evidenze isolate C-02/OQ-01 aggiunte; C-02/C-03 complessivi CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 completi aperti. InstallSnapshot, compaction live, GC e cancellazione prefissi non implementati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
-## M13 Fase E — 23 novembre 2026
+## M13 Fase E — REV-006
 
 La [Fase E](milestone-m13-installsnapshot-preliminary.md) è **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: ricevente/controller dormienti, chunk M04 esistenti, persistenza reale M05 di termine/voto, suffisso locale coerente, pubblicazione B sotto LOCK continuo, KV/sessioni nuovi e apply epoch, ACK finale correlato e catch-up deterministico del suffisso verificati in isolamento. Nessuna integrazione ordinaria node/service/server/transport. C-01/OQ-05 confermato; aggiunte evidenze isolate C-02/OQ-01 e C-03, entrambi complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. InstallSnapshot runtime, compaction live, GC ed eliminazione prefissi non attivati; M13 PARTIALLY COMPLETED, M14 non iniziata.
 
 E distingue ricezione in memoria, immagine validata, generazione durevole, selezione CURRENT, writer adottato, memoria installata e ACK finale. Test su tutti i 16 cutpoint B, 12 combinazioni scrittura parziale/Sync/Close/rilettura corrotta, quattro errori handoff e tre uscite reali figli prima/dopo pubblicazione/memoria. Restart rispetta CURRENT, mai fallback su corruzione, conserva termine locale e risultati sessioni. Immagine parziale scompare al restart; immagine pubblicata con ACK perso risolta idempotentemente. Nessuna prova cleanup/GC, reboot OS o interruzione alimentazione.
 
-## M13 Fase F — 29 novembre 2026
+## M13 Fase F — REV-007
 
 La [Fase F](milestone-m13-installsnapshot-runtime.md) è **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Solo node.StartAPIWithInstallSnapshot(v2) abilita installazione/fallback RPC su directory preparate; avvio/CLI ordinari e recovery C invariati. Verificati catch-up RPC reale a tre nodi temporanei, ACK finale perso, failover con RPC pendente, crash/restart di un figlio, retry sessioni e handoff worker/lifecycle concorrente. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY. T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi restano aperti. M13 PARTIALLY COMPLETED; M14 non iniziata. Nessuna compaction live, eliminazione prefissi WAL o GC; tutte le generazioni conservate.
 
 F verifica perdita RPC reale dopo generazione risposta installata, failover con risposta pendente, kill/restart processo follower ed errori service deterministici prima generazione, dopo pubblicazione, dopo memoria e prima ACK. Vecchio worker reale bloccato deve drenare prima della pubblicazione. CURRENT selezionato o immagine sorgente corrotti falliscono senza fallback. Lavoro disco accettato sopravvive a waiter cancellati; shutdown non rilascia proprietà prima di completare. Cutpoint file/namespace B–E restano regressioni separate, non prove di ogni guasto via HTTP o durabilità fisica OS/alimentazione.
 
-## M13 Fase G — 29 novembre 2026
+## M13 Fase G — REV-007
 
 La [Fase G](milestone-m13-live-switch.md) è **CONTROLLED LIVE SWITCH PHASE COMPLETED** soltanto in directory test temporanee private. StartAPIWithLiveSwitchForTesting più SwitchGenerationForTesting espliciti catturano S reale, preparano righe separate durante l'attività e pubblicano poi hard state corrente e suffisso completo S+1..N sotto proprietà continua. Mappe/worker/cursori/epoch live conservati, non ripristinati a S. Tutte le generazioni conservate. Default, trigger automatici, eliminazione prefissi e GC disabilitati. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 
 G verifica 16 cutpoint pubblicazione tramite writer condiviso, 12 combinazioni guasti file, errori service attorno adozione, tre uscite processo isolate e uscita follower figlio dopo pubblicazione in cluster a tre nodi. Cancellazione pre-pubblicazione conserva vecchia selezione; pubblicazione accettata incerta risolta da CURRENT. Crash processo non prova durabilità OS/alimentazione/SSD. Nessun errore cleanup presentato come prova di collector inesistente.
 
-## M13 Fase H — 29 novembre 2026
+## M13 Fase H — REV-007
 
 La [Fase H](milestone-m13-gc-preliminary.md) è **BLOCKED all'esecuzione; pianificatore readonly autorizzato implementato e verificato**. G e ADR-005/ADR-010 richiedono ancora policy retention/eleggibilità approvata; l'incarico vieta di inventarla. InspectGC/RevalidateGC inventariano dipendenze, proteggono riferimenti dichiarati e rilevano osservazioni obsolete/corrotte/pericolose, ma AuthorizedDeletes sempre vuoto. Nessun esecutore, rimozione WAL effettiva, GC runtime o trigger. C-01/OQ-05 confermato; C-02/OQ-01 e C-03 complessivamente CONDITIONALLY READY; T-015/AC-015/FR-015, T-016/AC-016/FR-016 e T-026/AC-026/NFR-006 completi aperti. M13 PARTIALLY COMPLETED; M14 non iniziata.
 

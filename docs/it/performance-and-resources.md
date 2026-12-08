@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/performance-and-resources.md)
 
-**Stato: progetto pre-implementativo, revisione 0.2 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.2 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Profilo iniziale, non risultati
 

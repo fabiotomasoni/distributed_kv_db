@@ -1,0 +1,2791 @@
+{
+  "version": 1,
+  "revision": "REV-013",
+  "verdict": "QUORUMKV \u2014 FINAL CLOSURE BLOCKED",
+  "baseline": {
+    "branch": "main",
+    "head": "483b57953da10189a0f8c2198437b713ff51149b",
+    "initial_status": "clean",
+    "initial_tracked_files": 465
+  },
+  "privacy": {
+    "initial_path_findings": {
+      "actual_home": 3,
+      "machine_specific_temporary": 17,
+      "unnecessary_toolchain": 2,
+      "synthetic_home_false_positives": 3
+    },
+    "current_redacted_files": [
+      {
+        "file": "docs/en/milestone-m14-final-acceptance.md",
+        "organizational_date_replacements": 1,
+        "private_path_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m14-final-acceptance.md",
+        "organizational_date_replacements": 1,
+        "private_path_replacements": 1
+      },
+      {
+        "file": "docs/measurements/final-project-organization-v1.json",
+        "private_path_replacements": 3,
+        "organizational_date_replacements": 0
+      },
+      {
+        "file": "docs/measurements/m15-baseline-v1.json",
+        "private_path_replacements": 4,
+        "organizational_date_replacements": 0
+      },
+      {
+        "file": "docs/measurements/m16-delivery-inventory-v1.json",
+        "private_path_replacements": 4,
+        "organizational_date_replacements": 0
+      },
+      {
+        "file": "docs/measurements/m16-demo-v1.json",
+        "private_path_replacements": 9,
+        "organizational_date_replacements": 0
+      }
+    ],
+    "history": {
+      "objects": {
+        "commit": 52,
+        "tree": 453,
+        "blob": 1424
+      },
+      "bytes_scanned": 18339527,
+      "scope": "all local reachable refs, full text blobs and all commit messages; excludes unreachable objects/reflogs/remotes",
+      "confirmed_private_path_history": "UNRESOLVED; same home and temporary references retained in prior blobs",
+      "text_credential_findings": 0,
+      "binary_payload_privacy": "INCONCLUSIVE",
+      "binary_versions": [
+        {
+          "object": "8579d27d97f768612f2ac74dd8b1356ab723459c",
+          "path": ".DS_Store",
+          "bytes": 8196
+        },
+        {
+          "object": "409a1fe62750ca336b454858a058521a00da2b17",
+          "path": "docs/.DS_Store",
+          "bytes": 6148
+        },
+        {
+          "object": "9c6658e4bc3a47b2ef4c1b837c1801278d30816a",
+          "path": "docs/it/.DS_Store",
+          "bytes": 8196
+        },
+        {
+          "object": "e7ee7b3f68749df186d575d98d8a4ef6e34f02a4",
+          "path": "internal/.DS_Store",
+          "bytes": 6148
+        },
+        {
+          "object": "4019291fd4e7ec331197e41ec532f4f35ebaf751",
+          "path": ".DS_Store",
+          "bytes": 6148
+        }
+      ]
+    },
+    "author_metadata": {
+      "unique_author_attributions": 1,
+      "commits_with_machine_derived_email": 0,
+      "credential_bearing_remote_url": false,
+      "author_names_and_emails": "standard author attribution retained; no values reproduced in report"
+    },
+    "current_secret_scan": {
+      "status": "PASS",
+      "real_credentials_detected": 0,
+      "actual_private_paths_remaining": 0,
+      "synthetic_false_positives": 3,
+      "publishable_binary_files": 0,
+      "untracked_sensitive_files": 0,
+      "ignored_local_files": "four physical Finder metadata files retained outside tracked snapshot"
+    },
+    "metadata_removed_from_index": [
+      ".DS_Store",
+      "docs/.DS_Store",
+      "docs/it/.DS_Store",
+      "internal/.DS_Store"
+    ],
+    "physical_finder_files": "retained unchanged; no source dependencies"
+  },
+  "numbering": {
+    "text_replacements": 581,
+    "anchor_replacements": 1,
+    "total_references": 582,
+    "existing_batches": 12,
+    "current_revision": "REV-013",
+    "preserved": [
+      "Apache 2.0 legal/copyright dates",
+      "two bibliography source access dates",
+      "experimental timestamps/dates",
+      "protocol and trace timestamps",
+      "durations/timeouts",
+      "external standard/toolchain versions"
+    ],
+    "file_counts": [
+      {
+        "file": "README.md",
+        "organizational_date_replacements": 8
+      },
+      {
+        "file": "docs/README.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/README.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/acceptance-criteria.md",
+        "organizational_date_replacements": 10
+      },
+      {
+        "file": "docs/en/adr/ADR-001-use-go.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/adr/ADR-002-static-three-node-cluster.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/adr/ADR-003-raft-consensus.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/en/adr/ADR-004-network-transport.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/en/adr/ADR-005-persistence-strategy.md",
+        "organizational_date_replacements": 21
+      },
+      {
+        "file": "docs/en/adr/ADR-006-linearizable-reads.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/adr/ADR-007-client-retry-semantics.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/en/adr/ADR-008-fault-injection.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/en/adr/ADR-009-offline-first-development.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/adr/ADR-010-session-profile.md",
+        "organizational_date_replacements": 16
+      },
+      {
+        "file": "docs/en/adr/README.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/api-specification.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/architecture-review.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/en/architecture.md",
+        "organizational_date_replacements": 9
+      },
+      {
+        "file": "docs/en/canonical-formats.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/en/configuration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/consistency-model.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/data-model.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/delivery-report.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/demo-and-evaluation.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/design-review.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/development-guide.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/en/diagrams/01-system.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/02-node.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/03-write.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/04-read.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/05-election.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/06-replication.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/07-recovery.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/08-partition.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/09-snapshot.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/diagrams/README.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/failure-model.md",
+        "organizational_date_replacements": 8
+      },
+      {
+        "file": "docs/en/fault-injection.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/final-project-organization-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/glossary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/implementation-roadmap.md",
+        "organizational_date_replacements": 29
+      },
+      {
+        "file": "docs/en/macos-storage-contract.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/en/milestone-m01.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/milestone-m02.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m03-preliminary.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/en/milestone-m03.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/milestone-m04.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/milestone-m05.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m06.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/milestone-m07.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m08.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m09.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m10.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m11.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m12.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-ac016-acceptance-reporting.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-compaction-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-compaction-trigger-implementation.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-compaction-trigger.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/en/milestone-m13-completion-gap-matrix.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-crash-model-counterexample-triage.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-final-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-gc-isolated.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-gc-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-gc-runtime-readiness.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-installsnapshot-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-installsnapshot-runtime.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-integrated-acceptance-matrix.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-integrated-cycle-verification.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-live-switch.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-offline-gc-integration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-operational-closure.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-persistence.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-runtime-recovery.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m13-snapshot-namespace-crash-model.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/en/milestone-m13-snapshot-namespace-model-implementation.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m14-final-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m14-initial-increment.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m14-invariant-checker-integration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m15-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/milestone-m16-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/network-protocol.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/en/observability.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/overview.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/performance-and-resources.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/pre-m03-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/pre-m13-ac016-acceptance-review.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/pre-m13-gc-policy-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/pre-m13-offline-gc-review.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/pre-m13-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/raft-consensus.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/en/references.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/requirements.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/en/risks-and-tradeoffs.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/scope.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/security.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/en/storage-and-recovery.md",
+        "organizational_date_replacements": 8
+      },
+      {
+        "file": "docs/en/testing-strategy.md",
+        "organizational_date_replacements": 11
+      },
+      {
+        "file": "docs/en/traceability.md",
+        "organizational_date_replacements": 9
+      },
+      {
+        "file": "docs/it/README.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/it/acceptance-criteria.md",
+        "organizational_date_replacements": 10
+      },
+      {
+        "file": "docs/it/adr/ADR-001-use-go.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/adr/ADR-002-static-three-node-cluster.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/it/adr/ADR-003-raft-consensus.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/it/adr/ADR-004-network-transport.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/it/adr/ADR-005-persistence-strategy.md",
+        "organizational_date_replacements": 21
+      },
+      {
+        "file": "docs/it/adr/ADR-006-linearizable-reads.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/it/adr/ADR-007-client-retry-semantics.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/it/adr/ADR-008-fault-injection.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/it/adr/ADR-009-offline-first-development.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/adr/ADR-010-session-profile.md",
+        "organizational_date_replacements": 16
+      },
+      {
+        "file": "docs/it/adr/README.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/api-specification.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/architecture-review.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/it/architecture.md",
+        "organizational_date_replacements": 9
+      },
+      {
+        "file": "docs/it/canonical-formats.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/it/configuration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/consistency-model.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/data-model.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/delivery-report.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/demo-and-evaluation.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/design-review.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/it/development-guide.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/it/diagrams/01-system.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/02-node.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/03-write.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/04-read.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/05-election.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/06-replication.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/07-recovery.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/08-partition.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/09-snapshot.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/diagrams/README.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/failure-model.md",
+        "organizational_date_replacements": 8
+      },
+      {
+        "file": "docs/it/fault-injection.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/final-project-organization-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/glossary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/implementation-roadmap.md",
+        "organizational_date_replacements": 29
+      },
+      {
+        "file": "docs/it/macos-storage-contract.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/it/milestone-m01.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/milestone-m02.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m03-preliminary.md",
+        "organizational_date_replacements": 3
+      },
+      {
+        "file": "docs/it/milestone-m03.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/milestone-m04.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/milestone-m05.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m06.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/milestone-m07.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m08.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m09.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m10.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m11.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m12.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-ac016-acceptance-reporting.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-compaction-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-compaction-trigger-implementation.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-compaction-trigger.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/it/milestone-m13-completion-gap-matrix.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-crash-model-counterexample-triage.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-final-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-gc-isolated.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-gc-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-gc-runtime-readiness.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-installsnapshot-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-installsnapshot-runtime.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-integrated-acceptance-matrix.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-integrated-cycle-verification.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-live-switch.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-offline-gc-integration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-operational-closure.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-persistence.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-preliminary.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-runtime-recovery.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m13-snapshot-namespace-crash-model.md",
+        "organizational_date_replacements": 4
+      },
+      {
+        "file": "docs/it/milestone-m13-snapshot-namespace-model-implementation.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m14-final-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m14-initial-increment.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m14-invariant-checker-integration.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m15-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/milestone-m16-acceptance.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/network-protocol.md",
+        "organizational_date_replacements": 5
+      },
+      {
+        "file": "docs/it/observability.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/overview.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/performance-and-resources.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/pre-m03-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/pre-m13-ac016-acceptance-review.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/pre-m13-gc-policy-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/pre-m13-offline-gc-review.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/pre-m13-review.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/raft-consensus.md",
+        "organizational_date_replacements": 7
+      },
+      {
+        "file": "docs/it/references.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/requirements.md",
+        "organizational_date_replacements": 2
+      },
+      {
+        "file": "docs/it/risks-and-tradeoffs.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/scope.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/security.md",
+        "organizational_date_replacements": 1
+      },
+      {
+        "file": "docs/it/storage-and-recovery.md",
+        "organizational_date_replacements": 8
+      },
+      {
+        "file": "docs/it/testing-strategy.md",
+        "organizational_date_replacements": 11
+      },
+      {
+        "file": "docs/it/traceability.md",
+        "organizational_date_replacements": 9
+      }
+    ]
+  },
+  "license": {
+    "status": "PASS",
+    "identifier": "Apache-2.0",
+    "sha256": "d8621ec2eee5b9ca3c65f8492505f3590de8574fac0fdf5132a77232dba47abc",
+    "canonical_comparison": "installed CUPS Apache text; only whitespace, HTML-rendered list labels and heading punctuation normalized",
+    "license_file_modified": false,
+    "notice_added": false,
+    "external_go_modules": []
+  },
+  "gates": {
+    "suite": {
+      "command": [
+        "go",
+        "test",
+        "-p=2",
+        "./...",
+        "-count=1",
+        "-timeout=120s"
+      ],
+      "exit_code": 0,
+      "seconds": 94.03756966703804
+    },
+    "targeted_race": {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-p=1",
+        "./internal/node",
+        "./internal/raft",
+        "./internal/snapshot",
+        "./internal/safetycheck",
+        "./cmd/quorumkv-check",
+        "-run",
+        "^(TestM16.*|TestM14ManagedFinalClosure|TestM15ManagedLifecycleResources|TestCompactionTrigger.*|TestExecution.*|TestHistoryFirstCompletedUnknownAndReduction|TestHistoryUnknownMayBeRequiredByLaterRead|TestDetailedAndExecutionDiagnosticInputs|TestSavedManifestReadOnlyAndInconclusiveExit|TestInvalidCheckerInput)$",
+        "-count=1",
+        "-timeout=90s"
+      ],
+      "exit_code": 0,
+      "seconds": 78.74726849998115
+    },
+    "snapshot_race_actual_cases": {
+      "command": [
+        "go",
+        "test",
+        "-race",
+        "-p=1",
+        "./internal/snapshot",
+        "-run",
+        "^(TestIsolatedCompactionRepeatedNonzeroBaseAndImmutableGenerations|TestGCIsolatedMutationAtUnlinkAndCancellation|TestCompactedGenerationCorruptionNeverFallsBackOrRepairsSource)$",
+        "-count=1",
+        "-v",
+        "-timeout=30s"
+      ],
+      "exit_code": 0,
+      "seconds": 3.166283625003416
+    },
+    "demo_separate_checkout": {
+      "command": [
+        "python3",
+        "scripts/demo-m16.py",
+        "--output",
+        "/tmp/quorumkv-final-release-demo"
+      ],
+      "exit_code": 0,
+      "seconds": 16.50978020799812,
+      "separate_checkout": true
+    },
+    "candidate_checks": {
+      "status": "PASS",
+      "baseline": "483b579",
+      "candidate": "separate local Git checkout plus exact uncommitted release working files; no commit fabricated",
+      "checks": [
+        {
+          "command": [
+            "go",
+            "build",
+            "-p=1",
+            "./..."
+          ],
+          "exit_code": 0,
+          "seconds": 0.4236323750228621
+        },
+        {
+          "command": [
+            "go",
+            "test",
+            "-p=2",
+            "./internal/config",
+            "./internal/storageformat",
+            "-count=1",
+            "-timeout=30s"
+          ],
+          "exit_code": 0,
+          "seconds": 0.5446324999793433
+        },
+        {
+          "command": [
+            "python3",
+            "docs/fixtures/verify_canonical_v1.py"
+          ],
+          "exit_code": 0,
+          "seconds": 0.02094262500759214
+        },
+        {
+          "command": [
+            "python3",
+            "scripts/verify-m16-docs.py"
+          ],
+          "exit_code": 0,
+          "seconds": 0.07651758298743516
+        }
+      ]
+    },
+    "gofmt": {
+      "status": "PASS",
+      "files": []
+    },
+    "vet": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "darwin_arm64_build": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "canonical_fixtures": {
+      "status": "PASS",
+      "scope": "vectors; actual parsers/recovery covered by full Go suite"
+    },
+    "m15_recomputation": {
+      "status": "PASS",
+      "no_benchmark_rerun": true,
+      "numeric_values_unchanged": true
+    },
+    "generated_inventory": {
+      "status": "PASS",
+      "license": "Apache-2.0",
+      "relative_module_metadata": true,
+      "private_paths": false,
+      "unexpected_module": "REFUSED"
+    },
+    "historical_full_namespace_race": {
+      "status": "TIMEOUT",
+      "seconds": 90,
+      "not_rerun": true
+    },
+    "model_prefix": {
+      "status": "INCONCLUSIVE",
+      "independent_history": "PASS"
+    },
+    "processes": {
+      "status": "PASS",
+      "residual_server_test_processes": []
+    },
+    "bilingual_documentation": {
+      "version": 1,
+      "test": "T-027",
+      "language_pairs": 99,
+      "relative_links": 3320,
+      "non_mermaid_block_pairs": 59,
+      "diagram_pairs_structural_only": 9,
+      "historical_placeholder_equivalences": [
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 0,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        },
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 1,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        },
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 2,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        }
+      ],
+      "errors": [],
+      "result": "PASS",
+      "limits": "Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately."
+    },
+    "fragment_links": {
+      "checked": 29,
+      "status": "PASS",
+      "broken": 0
+    },
+    "candidate_final_document_sync": {
+      "status": "PASS",
+      "source_files_match_working_candidate": true
+    }
+  },
+  "changes": [
+    {
+      "path": ".DS_Store",
+      "git_status": "D ",
+      "reason": [
+        "Finder metadata removed only from index; physical file retained"
+      ]
+    },
+    {
+      "path": "README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/.DS_Store",
+      "git_status": "D ",
+      "reason": [
+        "Finder metadata removed only from index; physical file retained"
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/en/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/en/acceptance-criteria.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-001-use-go.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-002-static-three-node-cluster.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-003-raft-consensus.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-004-network-transport.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-005-persistence-strategy.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-006-linearizable-reads.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-007-client-retry-semantics.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-008-fault-injection.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-009-offline-first-development.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/ADR-010-session-profile.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/adr/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/api-specification.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/architecture-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/architecture.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/canonical-formats.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/configuration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/consistency-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/data-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/delivery-report.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/demo-and-evaluation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/design-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/development-guide.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/01-system.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/02-node.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/03-write.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/04-read.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/05-election.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/06-replication.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/07-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/08-partition.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/09-snapshot.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/diagrams/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/failure-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/fault-injection.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/final-project-organization-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/en/glossary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/implementation-roadmap.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/macos-storage-contract.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m01.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m02.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m03-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m03.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m04.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m05.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m06.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m07.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m08.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m09.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m10.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m11.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m12.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-ac016-acceptance-reporting.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-compaction-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-compaction-trigger-implementation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-compaction-trigger.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-completion-gap-matrix.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-crash-model-counterexample-triage.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-final-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-gc-isolated.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-gc-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-gc-runtime-readiness.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-installsnapshot-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-installsnapshot-runtime.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-integrated-acceptance-matrix.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-integrated-cycle-verification.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-live-switch.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-offline-gc-integration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-operational-closure.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-persistence.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-runtime-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-snapshot-namespace-crash-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m13-snapshot-namespace-model-implementation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m14-final-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m14-initial-increment.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m14-invariant-checker-integration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m15-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/milestone-m16-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/network-protocol.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/observability.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/overview.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/performance-and-resources.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/pre-m03-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/pre-m13-ac016-acceptance-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/pre-m13-gc-policy-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/pre-m13-offline-gc-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/pre-m13-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/raft-consensus.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/references.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/requirements.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/risks-and-tradeoffs.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/scope.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/security.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/storage-and-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/testing-strategy.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/en/traceability.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/.DS_Store",
+      "git_status": "D ",
+      "reason": [
+        "Finder metadata removed only from index; physical file retained"
+      ]
+    },
+    {
+      "path": "docs/it/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/it/acceptance-criteria.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-001-use-go.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-002-static-three-node-cluster.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-003-raft-consensus.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-004-network-transport.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-005-persistence-strategy.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-006-linearizable-reads.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-007-client-retry-semantics.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-008-fault-injection.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-009-offline-first-development.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/ADR-010-session-profile.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/adr/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/api-specification.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/architecture-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/architecture.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/canonical-formats.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/configuration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/consistency-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/data-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/delivery-report.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/demo-and-evaluation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/design-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/development-guide.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/01-system.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/02-node.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/03-write.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/04-read.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/05-election.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/06-replication.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/07-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/08-partition.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/09-snapshot.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/diagrams/README.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/failure-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/fault-injection.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/final-project-organization-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "current privacy block/licensing/status links"
+      ]
+    },
+    {
+      "path": "docs/it/glossary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/implementation-roadmap.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/macos-storage-contract.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m01.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m02.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m03-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m03.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m04.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m05.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m06.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m07.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m08.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m09.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m10.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m11.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m12.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-ac016-acceptance-reporting.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-compaction-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-compaction-trigger-implementation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "date-dependent anchor corrected"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-compaction-trigger.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-completion-gap-matrix.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-crash-model-counterexample-triage.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-final-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-gc-isolated.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-gc-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-gc-runtime-readiness.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-installsnapshot-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-installsnapshot-runtime.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-integrated-acceptance-matrix.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-integrated-cycle-verification.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-live-switch.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-offline-gc-integration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-operational-closure.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-persistence.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-preliminary.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-runtime-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-snapshot-namespace-crash-model.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m13-snapshot-namespace-model-implementation.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m14-final-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering",
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m14-initial-increment.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m14-invariant-checker-integration.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m15-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/milestone-m16-acceptance.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/network-protocol.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/observability.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/overview.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/performance-and-resources.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/pre-m03-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/pre-m13-ac016-acceptance-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/pre-m13-gc-policy-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/pre-m13-offline-gc-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/pre-m13-review.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/raft-consensus.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/references.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/requirements.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/risks-and-tradeoffs.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/scope.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/security.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/storage-and-recovery.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/testing-strategy.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/it/traceability.md",
+      "git_status": " M",
+      "reason": [
+        "stable document revision numbering"
+      ]
+    },
+    {
+      "path": "docs/measurements/final-project-organization-v1.json",
+      "git_status": " M",
+      "reason": [
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "docs/measurements/m15-baseline-v1.json",
+      "git_status": " M",
+      "reason": [
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "docs/measurements/m16-delivery-inventory-v1.json",
+      "git_status": " M",
+      "reason": [
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "docs/measurements/m16-demo-v1.json",
+      "git_status": " M",
+      "reason": [
+        "private path metadata redaction"
+      ]
+    },
+    {
+      "path": "internal/.DS_Store",
+      "git_status": "D ",
+      "reason": [
+        "Finder metadata removed only from index; physical file retained"
+      ]
+    },
+    {
+      "path": "scripts/inventory-m16.py",
+      "git_status": " M",
+      "reason": [
+        "privacy-safe generated metadata and current Apache license inventory"
+      ]
+    },
+    {
+      "path": "docs/en/final-release-security-and-closure.md",
+      "git_status": "??",
+      "reason": [
+        "final privacy/closure dossier and bounded evidence"
+      ]
+    },
+    {
+      "path": "docs/it/final-release-security-and-closure.md",
+      "git_status": "??",
+      "reason": [
+        "final privacy/closure dossier and bounded evidence"
+      ]
+    },
+    {
+      "path": "docs/measurements/final-release-check-v1.json",
+      "git_status": "??",
+      "reason": [
+        "final privacy/closure dossier and bounded evidence"
+      ]
+    }
+  ],
+  "remaining": {
+    "P0": [
+      "owner-authorized treatment of historical private paths and Finder binary payload; no history rewrite performed"
+    ],
+    "P1": [
+      "owner review and manual final commit after P0 resolution"
+    ],
+    "P2": []
+  },
+  "additional_euros": 0,
+  "no_commit_push_tag_publication": true,
+  "demo_experiments": [
+    {
+      "id": "D-01",
+      "result": "PASS",
+      "seconds": 1.0339394999900833,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-02",
+      "result": "PASS",
+      "seconds": 1.3177141249761917,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-03",
+      "result": "PASS",
+      "seconds": 0.5285081249894574,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-04",
+      "result": "PASS",
+      "seconds": 0.40959687501890585,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-05",
+      "result": "PASS",
+      "seconds": 0.5510847080149688,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-07",
+      "result": "PASS",
+      "seconds": 0.32248791598249227,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-06",
+      "result": "PASS",
+      "seconds": 1.9807516250293702,
+      "profile": "real socket/WAL/API fault adapter; three services in one native test process"
+    },
+    {
+      "id": "D-08",
+      "result": "PASS",
+      "seconds": 1.941918833006639,
+      "profile": "three owned native snapshot-recovery processes; actual crash/restart"
+    },
+    {
+      "id": "D-09",
+      "result": "PASS",
+      "seconds": 0.572544916998595,
+      "profile": "deterministic real-core M12 model and independent history checker"
+    }
+  ],
+  "demo_shutdown": {
+    "external_network_denial_verified": true,
+    "native_shutdown_verified": true,
+    "native_offline_diagnosis": {
+      "fence": null,
+      "gc_authorized": false,
+      "mode": "ready",
+      "ownership_verified": true,
+      "recovery_verified": true,
+      "roots_locked": 3,
+      "unpublished_control": false
+    },
+    "history_core_replay": {
+      "exit_code": 3,
+      "overall": "INCONCLUSIVE",
+      "history": "PASS",
+      "reason": "compacted prefix unexercised; independent history/core subchecks retain their own status"
+    },
+    "managed_checker": "PASS",
+    "wall_seconds_including_build": 16.392194624990225,
+    "retained_bytes_before_manifest": 552358
+  },
+  "suite_package_output": [
+    "?   \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv\t[no test files]",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-check\t0.943s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-sim\t0.838s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/applier\t0.243s",
+    "?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/checktrace\t[no test files]",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/clientapi\t0.271s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/committed\t0.259s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/config\t0.201s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/diagnostics\t0.192s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/faultsim\t16.977s",
+    "?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/managedfs\t[no test files]",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/node\t91.632s",
+    "?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/peerprotocol\t[no test files]",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/raft\t3.859s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/safetycheck\t13.051s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/server\t10.547s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/snapshot\t38.981s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/snapshotinstall\t2.414s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/statemachine\t0.218s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/storageformat\t0.302s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/storagefs\t0.347s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/strictjson\t0.198s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/transport\t0.553s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/wal\t1.130s"
+  ],
+  "race_package_output": [
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/node\t31.227s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/raft\t2.872s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/snapshot\t1.279s [no tests to run]",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/safetycheck\t29.415s",
+    "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-check\t10.781s"
+  ],
+  "timed_light_checks": {
+    "vet": {
+      "command": [
+        "go",
+        "vet",
+        "-p=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "seconds": 0.17848937498638406,
+      "status": "PASS"
+    },
+    "darwin_arm64_build": {
+      "command": [
+        "go",
+        "build",
+        "-p=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "seconds": 0.3918144169729203,
+      "status": "PASS"
+    },
+    "gofmt": {
+      "command": [
+        "gofmt",
+        "-l",
+        "cmd",
+        "internal"
+      ],
+      "exit_code": 0,
+      "seconds": 0.047616375028155744,
+      "status": "PASS"
+    },
+    "canonical_fixtures": {
+      "command": [
+        "python3",
+        "docs/fixtures/verify_canonical_v1.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02125104097649455,
+      "status": "PASS"
+    },
+    "m15_recomputation": {
+      "command": [
+        "python3",
+        "scripts/verify-m15-results.py",
+        "docs/measurements/m15-baseline-v1.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.019461582996882498,
+      "status": "PASS"
+    },
+    "documentation": {
+      "command": [
+        "python3",
+        "scripts/verify-m16-docs.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.07788825000170618,
+      "status": "PASS"
+    },
+    "dependencies": {
+      "command": [
+        "go",
+        "list",
+        "-m",
+        "all"
+      ],
+      "exit_code": 0,
+      "seconds": 0.005974208994302899,
+      "status": "PASS"
+    }
+  }
+}

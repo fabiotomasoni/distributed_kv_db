@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/milestone-m13-gc-runtime-readiness.md)
 
-**30 November 2026 — RUNTIME GC READINESS PHASE COMPLETED. M13 PARTIALLY COMPLETED. Runtime deletion BLOCKED; M14 NOT STARTED.** Entry Git clean, HEAD `784050e` (isolated GC). Final changes are uncommitted Phase I code/tests and bilingual documentation; no pre-existing changes overwritten and no Git commit.
+**REV-008 — RUNTIME GC READINESS PHASE COMPLETED. M13 PARTIALLY COMPLETED. Runtime deletion BLOCKED; M14 NOT STARTED.** Entry Git clean, HEAD `784050e` (isolated GC). Final changes are uncommitted Phase I code/tests and bilingual documentation; no pre-existing changes overwritten and no Git commit.
 
 ## Authorization gate and reviewed baseline
 

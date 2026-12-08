@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/pre-m13-gc-policy-review.md)
 
-**29 November 2026 — POLICY PROPOSAL READY FOR APPROVAL. All H.1 decisions below: PROPOSED / PENDING PROJECT-OWNER APPROVAL.** Phase H execution remains BLOCKED; M13 PARTIALLY COMPLETED; M14 NOT STARTED. Clean entry revision `11298e9`. No production change, executor, persistent-data mutation or Git commit.
+**REV-007 — POLICY PROPOSAL READY FOR APPROVAL. All H.1 decisions below: PROPOSED / PENDING PROJECT-OWNER APPROVAL.** Phase H execution remains BLOCKED; M13 PARTIALLY COMPLETED; M14 NOT STARTED. Clean entry revision `11298e9`. No production change, executor, persistent-data mutation or Git commit.
 
 **Historical H.1 proposal:** superseded for approval status by the explicit H.3 owner decision; only the H.1 ADR amendments are now ACCEPTED. [H.3 evidence](milestone-m13-gc-isolated.md) records isolated execution; runtime GC remains disabled. The pending table below records the original H.1 delivery, not current approval status.
 

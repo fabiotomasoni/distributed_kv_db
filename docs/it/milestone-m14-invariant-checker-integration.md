@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m14-invariant-checker-integration.md) · [Primo incremento storico](milestone-m14-initial-increment.md)
 
-7 dicembre 2026. **M14 IN PROGRESS — EXACT REMAINING REQUIREMENTS**. Implementati eventi apply, attestazioni contestualizzate, verifica KV/sessioni, ricerca indipendente delle storie e controllo temporale di persistenza/quorum/ack. Non è un audit preventivo né la dichiarazione di chiusura M14. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 non iniziata.
+REV-011. **M14 IN PROGRESS — EXACT REMAINING REQUIREMENTS**. Implementati eventi apply, attestazioni contestualizzate, verifica KV/sessioni, ricerca indipendente delle storie e controllo temporale di persistenza/quorum/ack. Non è un audit preventivo né la dichiarazione di chiusura M14. M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**; M15 non iniziata.
 
 ## Baseline e requisiti ufficiali
 

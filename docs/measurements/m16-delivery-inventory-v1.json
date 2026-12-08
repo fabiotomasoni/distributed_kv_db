@@ -8,7 +8,7 @@
       "Path": "github.com/fabiotomasoni/distributed_kv_db",
       "Main": true,
       "Dir": "<PROJECT_ROOT>",
-      "GoMod": "<PROJECT_ROOT>/go.mod",
+      "GoMod": "<PROJECT_ROOT>",
       "GoVersion": "1.27.4"
     }
   ],
@@ -2357,5 +2357,10 @@
     }
   ],
   "result": "PASS",
-  "limits": "Inventory and local delivery, not publication approval, license selection or a vulnerability certification; toolchain binaries/licenses are not redistributed."
+  "limits": "Inventory and local delivery, not publication approval, license selection or a vulnerability certification; toolchain binaries/licenses are not redistributed.",
+  "privacy_redaction": {
+    "scope": "local path metadata replaced by neutral placeholders; measurements, operation results, seeds, trace/checker hashes and original artifact digest values unchanged",
+    "original_digest_scope": "historical source/artifact digests refer to pre-redaction originals; this selected report is not a canonical fixture or raw replay input",
+    "path_fields_replaced": 4
+  }
 }

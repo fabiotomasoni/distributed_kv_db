@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/storage-and-recovery.md)
 
-**Status: pre-implementation design, revision 0.2 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.2 — REV-001. No functionality or measurement has been verified.**
 
 ## Contract and assumptions
 
@@ -141,37 +141,37 @@ The [pre-M13 review](pre-m13-review.md) specifies capture S, final-fence hard st
 
 WAL.Open/OpenSessions still reject stateful/nonzero-base snapshots; bootstrap/M09 recovery unchanged. No new CURRENT, writer, generation switch, compaction or InstallSnapshot. Schemas/sessions/capture pass isolated tests, not crash recovery or C-02/C-03/T-016 closure. Publication protocol and [pre-M13 matrix](pre-m13-review.md) remain next-phase requirements rather than active code.
 
-## M13 Phase B — 23 November 2026
+## M13 Phase B — REV-006
 
 The [Phase B](milestone-m13-persistence.md) implements isolated Persistence only: M03-initialized v2 directory and previous owner closed, exclusive LOCK, detached snapshot and current validated WAL hard state/suffix. WriteAll, File.Sync/Close, reread, staging fsync, generation rename/root fsync, CURRENT.tmp Sync/Close/reread, CURRENT rename and root fsync precede success. Old selection before CURRENT rename; uncertain errors afterward never roll back. All generations and temporary files retained; no cleanup/GC. Recovery selects only CURRENT, validates everything, repairs only permitted incomplete WAL tails, returns a fresh machine at S and separate log without applying the suffix. M03/M09 runtime bootstrap unchanged; complete T-015/T-016/T-026 open.
 
-## M13 Phase C — 23 November 2026
+## M13 Phase C — REV-006
 
 [Phase C](milestone-m13-runtime-recovery.md) is RUNTIME RECOVERY PHASE COMPLETED: RecoverCommitted restores S and applies only S+1..C through M02, then drains/closes the isolated worker before a fresh applier at C. WAL and snapshot validated under continuous LOCK. Startup is explicit through node.StartAPIWithSnapshotRecovery for v2; ordinary StartAPI/CLI retain the base-zero guard. No fallback on corrupt CURRENT/snapshot. KV/sessions, hard state and A=L=C verified with follower/leader/all-process crash/restarts. C-01/OQ-05 confirmed; recovery C-02/OQ-01 subset verified, overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open: compaction, cleanup and InstallSnapshot unimplemented. M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase D — 23 November 2026
+## M13 Phase D — REV-006
 
 [Phase D](milestone-m13-compaction-preliminary.md) is ISOLATED COMPACTION PHASE COMPLETED: approved base-S representation, candidate from actual isolated apply and field-by-field proof against full replay. Publication/recovery reuse B/C in test directories; sources and previous generations retained, no WAL repair in D proofs. PrepareCompaction is memory-only; private orchestration has no runtime callers. StartAPIWithSnapshotRecovery unchanged. C-01/OQ-05 confirmed, isolated C-02/OQ-01 evidence added; overall C-02/C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016, T-026/AC-026/NFR-006 open. InstallSnapshot, live compaction, GC and prefix deletion unimplemented; M13 PARTIALLY COMPLETED, M14 not started.
 
-## M13 Phase E — 23 November 2026
+## M13 Phase E — REV-006
 
 [Phase E](milestone-m13-installsnapshot-preliminary.md) is **ISOLATED INSTALLSNAPSHOT PHASE COMPLETED**: dormant receiver/controller, existing M04 chunks, real M05 term/vote persistence, coherent local suffix, B publication under continuous LOCK, fresh KV/sessions and apply epoch, correlated final ACK and deterministic suffix catch-up verified in isolation. No ordinary node/service/server/transport integration. C-01/OQ-05 confirmed; isolated C-02/OQ-01 and C-03 evidence added, overall both CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. Runtime InstallSnapshot, live compaction, GC and prefix deletion remain unactivated; M13 PARTIALLY COMPLETED, M14 not started.
 
 PublishReceived reuses B's sole generation/CURRENT protocol. Store.TransitionSnapshot holds Append/Close exclusion and lends the same stable LOCK; no unlock/relock gap. Callback/reopen/Close failure poisons the owner, with no rollback or ACK. Success requires a new selected generation and refreshed writer tokens. CURRENT publication precedes isolated memory swap; old accepted apply is drained and worker stopped first. Preserve updated local hard state and all compatible suffix entries. Prior generations and failed staging remain charged and retained. No runtime cleanup, physical saving or power-loss guarantee follows.
 
-## M13 Phase F — 29 November 2026
+## M13 Phase F — REV-007
 
 [Phase F](milestone-m13-installsnapshot-runtime.md) is **CONTROLLED RUNTIME INSTALLSNAPSHOT PHASE COMPLETED**. Only node.StartAPIWithInstallSnapshot(v2) enables RPC installation/fallback on prepared directories; ordinary startup/CLI and Phase C recovery remain unchanged. Actual temporary three-node RPC catch-up, lost final ACK, pending-RPC failover, single-child crash/restart, session retries and concurrent worker/lifecycle handoff are verified. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY. Full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 remain open. M13 PARTIALLY COMPLETED; M14 not started. No live compaction, WAL prefix deletion or GC; all generations retained.
 
 PublishedSnapshot rereads CURRENT and exact image/hash/base under stable ownership, never an unpublished capture or highest generation. Missing/corrupt source stops participation without invented progress. E PublishReceived and Store.TransitionSnapshot retain one B protocol and continuous LOCK; new writer adopts generation/sequence tokens before memory replacement and ACK. Post-publication failures stop without rollback; C recovery reconstructs selected state after process loss. Source WALs and prior generations remain retained.
 
-## M13 Phase G — 29 November 2026
+## M13 Phase G — REV-007
 
 [Phase G](milestone-m13-live-switch.md) is **CONTROLLED LIVE SWITCH PHASE COMPLETED** in private temporary test directories only. Explicit StartAPIWithLiveSwitchForTesting plus SwitchGenerationForTesting captures actual S, prepares detached rows while events continue, then publishes the final current hard state and full S+1..N suffix under continuous ownership. Live maps/worker/cursors/epoch are preserved, not restored to S. All generations remain retained. Defaults, automatic triggers, prefix deletion and GC stay disabled. C-01/OQ-05 confirmed; C-02/OQ-01 and C-03 overall CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 
 PublishCaptured reuses B's sole protocol and non-repairing source reread. Final local term/vote/C/N includes appends and checkpoint updates since capture. TransitionSnapshot adopts new writer tokens; source files are retained. CURRENT remains the only manifest, with its approved atomic replacement; no extra per-generation manifest. Failures after selection stop without rollback; recovery C applies only the retained committed suffix. Deletion safety is a separate unverified property.
 
-## M13 Phase H — 29 November 2026
+## M13 Phase H — REV-007
 
 [Phase H](milestone-m13-gc-preliminary.md) is **BLOCKED at execution; the authorized read-only planner is implemented and verified**. G and ADR-005/ADR-010 still require an approved retention/eligibility policy; this assignment forbids inventing it. InspectGC/RevalidateGC inventory dependencies, protect declared references and detect stale/corrupt/unsafe observations, but AuthorizedDeletes is always empty. No executor, actual WAL removal, GC runtime or trigger. C-01/OQ-05 confirmed; overall C-02/OQ-01 and C-03 CONDITIONALLY READY; full T-015/AC-015/FR-015, T-016/AC-016/FR-016 and T-026/AC-026/NFR-006 open. M13 PARTIALLY COMPLETED; M14 not started.
 

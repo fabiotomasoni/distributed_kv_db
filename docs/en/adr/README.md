@@ -2,9 +2,9 @@
 
 [Index](../README.md) · [Italiano](../../it/adr/README.md)
 
-**Current register note — 8 December 2026:** the table and dated proposals below are historical. The actual appendices in ADR-005/ADR-010 record H.1 acceptance in H.3, J ratification in K, and OP-M13-01/02 operational acceptance. The separate Phase I runtime GC proposals remain PROPOSED. ADR-010 session design is Accepted M11; ADR-008 is Accepted M12. This index correction neither ratifies remaining original Proposed ADRs nor changes an accepted policy. [Final audit](../final-project-organization-review.md).
+**Current register note — REV-012:** the table and dated proposals below are historical. The actual appendices in ADR-005/ADR-010 record H.1 acceptance in H.3, J ratification in K, and OP-M13-01/02 operational acceptance. The separate Phase I runtime GC proposals remain PROPOSED. ADR-010 session design is Accepted M11; ADR-008 is Accepted M12. This index correction neither ratifies remaining original Proposed ADRs nor changes an accepted policy. [Final audit](../final-project-organization-review.md).
 
-**Status: pre-implementation design, revision 0.1 — 18 November 2026. No functionality or measurement has been verified.**
+**Status: pre-implementation design, revision 0.1 — REV-001. No functionality or measurement has been verified.**
 
 ## Decision register
 

@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-final-acceptance.md) · [Matrice N](milestone-m13-integrated-acceptance-matrix.md)
 
-**5 dicembre 2026 — M13 BLOCKED — EXACT CLOSURE BLOCKERS IDENTIFIED.** La parte eseguibile già autorizzata è verificata; il blocco restante è il confine di attivazione operativa della versione con storage compattabile. Nessun nuovo difetto di recovery o safety è stato dimostrato. Non è un rinvio generico di test: le verifiche mancanti di reporting e misura sono state completate qui. Nessuna nuova policy viene approvata.
+**REV-010 — M13 BLOCKED — EXACT CLOSURE BLOCKERS IDENTIFIED.** La parte eseguibile già autorizzata è verificata; il blocco restante è il confine di attivazione operativa della versione con storage compattabile. Nessun nuovo difetto di recovery o safety è stato dimostrato. Non è un rinvio generico di test: le verifiche mancanti di reporting e misura sono state completate qui. Nessuna nuova policy viene approvata.
 
 ## Baseline e requisiti originali
 

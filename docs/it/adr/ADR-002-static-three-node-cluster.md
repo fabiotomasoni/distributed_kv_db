@@ -2,11 +2,11 @@
 
 [Indice](../README.md) · [English](../../en/adr/ADR-002-static-three-node-cluster.md)
 
-**Stato: progetto pre-implementativo, revisione 0.1 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
+**Stato: progetto pre-implementativo, revisione 0.1 — REV-001. Nessuna funzionalità o misura è verificata.**
 
 ## Identificatore e stato
 
-**ADR-002 — Tre membri statici**. Stato **Proposed**, 18 novembre 2026. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
+**ADR-002 — Tre membri statici**. Stato **Proposed**, REV-001. Decisione di progetto da confermare ai gate indicati, non evidenza implementativa.
 
 ## Contesto
 
@@ -48,7 +48,7 @@ M04/M14: configurazioni e failover locale verificati. Se i gate falliscono, aggi
 
 [Specifica correlata](../scope.md); [fonti REF-01/02](../references.md); [roadmap](../implementation-roadmap.md).
 
-## Evidenze implementazione M04 — 20 novembre 2026
+## Evidenze implementazione M04 — REV-003
 
 [M04](../milestone-m04.md) implementa la decisione tramite [configurazione/hash](../configuration.md) immutabili, fixture protocollo rigorose e HTTP loopback limitato con libreria standard. Identità storage/LOCK precedono bind di produzione; shutdown drena prima del rilascio. Nessun DNS/proxy/redirect/compressione o dipendenza esterna. Una RPC in uscita per peer, socket/deadline limitati. Decisioni callback e futuri timing/replica Raft restano fuori M04. Motivazioni originali e limiti loopback fidato invariati.
 

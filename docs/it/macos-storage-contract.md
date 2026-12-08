@@ -2,13 +2,13 @@
 
 [Indice](README.md) · [English](../en/macos-storage-contract.md)
 
-**19 novembre 2026 — contratto primitive locali VERIFIED nella fase preliminare M03; progetto storico e accettazione residua sotto.**
+**REV-002 — contratto primitive locali VERIFIED nella fase preliminare M03; progetto storico e accettazione residua sotto.**
 
 ## Gate originale e limiti delle fonti
 
 C-02 blocca la scelta del contratto adattatore M03 senza revisione della documentazione piattaforma e la chiusura della durabilità M03/M09 senza validazione leggera dell'implementazione. Colloca esplicitamente la validazione dell'adattatore durante l'implementazione futura. La revisione pre-M03 originale completava fonti/scelte con esperimenti OPEN; le evidenze correnti sono registrate nella sezione finale. [Decisione e futuro lavoro consentito](pre-m03-review.md). Nessun adattatore/probe esisteva a quella revisione storica; la fase preliminare successiva implementa solo il sottoinsieme isolato di primitive.
 
-Fonti primarie consultate il 19 novembre 2026: [Apple fsync](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html), [fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html), [rename](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/rename.2.html), [flock](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/flock.2.html) e [About APFS](https://developer.apple.com/documentation/foundation/about-apple-file-system). I manuali sono d'archivio; il vecchio elenco filesystem di fcntl precede APFS e non stabilisce il supporto APFS attuale. Descrizioni API e sorgente Go ispezionato guidano le scelte, senza certificare sistema installato, filesystem o SSD.
+Fonti primarie consultate il REV-002: [Apple fsync](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html), [fcntl](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fcntl.2.html), [rename](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/rename.2.html), [flock](https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/flock.2.html) e [About APFS](https://developer.apple.com/documentation/foundation/about-apple-file-system). I manuali sono d'archivio; il vecchio elenco filesystem di fcntl precede APFS e non stabilisce il supporto APFS attuale. Descrizioni API e sorgente Go ispezionato guidano le scelte, senza certificare sistema installato, filesystem o SSD.
 
 Apple distingue fsync dalla richiesta di flush delle cache del drive tramite F_FULLFSYNC. Rename fornisce semantica di sostituzione nello stesso filesystem; da sola non è un protocollo QuorumKV di pubblicazione durevole. Flock è advisory: tutti i writer cooperanti devono usarlo. Le funzioni APFS non rendono atomica una transazione applicativa su più file. Queste sono le premesse; protocollo e garanzie limitate sotto sono decisioni/inferenze ingegneristiche locali da verificare nell'implementazione.
 
@@ -69,12 +69,12 @@ Non è implementazione generazionale completa o accettazione recovery/durabilit�
 
 ## Completamento M03 successivo
 
-20 novembre 2026: [M03 COMPLETED localmente](milestone-m03.md), con WAL sincrono, validazione transizioni persistenti, reader/recovery log limitati, bootstrap esplicito ed evidenze errore/processo. C-01/C-02 conservano ambito locale risolto/verificato. Nessun apply macchina, consenso, snapshot/rotazione completi o codice M04. Precedenti stati parziali/proposti descrivono la fase storica pertinente; durabilità end-to-end/fisica ancora non verificata ai gate successivi.
+REV-003: [M03 COMPLETED localmente](milestone-m03.md), con WAL sincrono, validazione transizioni persistenti, reader/recovery log limitati, bootstrap esplicito ed evidenze errore/processo. C-01/C-02 conservano ambito locale risolto/verificato. Nessun apply macchina, consenso, snapshot/rotazione completi o codice M04. Precedenti stati parziali/proposti descrivono la fase storica pertinente; durabilità end-to-end/fisica ancora non verificata ai gate successivi.
 
 ## Riconferma dell’incarico ripetuto
 
-20 novembre 2026: [nuove verifiche nel perimetro preliminare](milestone-m03-preliminary.md) riconfermano C-02 VERIFIED sullo stesso profilo APFS locale. Sorgenti/fixture invariati; superati test limitati codec/adattatore/M01/M02 e race mirato. Il prompt preliminare ripetuto non annulla M03 completata separatamente né autorizza M04.
+REV-003: [nuove verifiche nel perimetro preliminare](milestone-m03-preliminary.md) riconfermano C-02 VERIFIED sullo stesso profilo APFS locale. Sorgenti/fixture invariati; superati test limitati codec/adattatore/M01/M02 e race mirato. Il prompt preliminare ripetuto non annulla M03 completata separatamente né autorizza M04.
 
-## M13 Fase B — 23 novembre 2026
+## M13 Fase B — REV-006
 
 La [Fase B](milestone-m13-persistence.md) riusa le primitive APFS/Darwin senza downgrade: LOCK stabile, file esclusivi privati, write complete, File.Sync e Close controllati, fsync directory separato e rename nello stesso parent. Test isolati su generazioni reali, 16 cutpoint, errori file/namespace e due uscite figlio pre/post CURRENT passano; C-02 estensione isolata VERIFIED, integrazione runtime CONDITIONALLY READY. Nessun cleanup attivato, nessun claim reboot/OS/alimentazione. File.Sync non equivale da solo a pubblicazione completa.

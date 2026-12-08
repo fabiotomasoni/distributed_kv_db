@@ -1,6 +1,5 @@
 {
   "version": 1,
-  "date_local": "2026-12-08",
   "branch": "main",
   "head": "56b3dd738c36837f8876da4de7aeed33de377007",
   "initial_git_status": "clean",
@@ -62,7 +61,7 @@
               "--no-hardlinks",
               "--single-branch",
               "<PROJECT_ROOT>",
-              "<TEMP_DIR>/checkout"
+              "<TEMP_DIR>"
             ],
             "exit_code": 0,
             "stdout": "",
@@ -227,5 +226,11 @@
     "?? docs/en/final-project-organization-review.md",
     "?? docs/it/final-project-organization-review.md",
     "?? docs/measurements/final-project-organization-v1.json"
-  ]
+  ],
+  "document_revision": "REV-012",
+  "privacy_redaction": {
+    "scope": "local path metadata replaced by neutral placeholders; measurements, operation results, seeds, trace/checker hashes and original artifact digest values unchanged",
+    "original_digest_scope": "historical source/artifact digests refer to pre-redaction originals; this selected report is not a canonical fixture or raw replay input",
+    "path_fields_replaced": 3
+  }
 }

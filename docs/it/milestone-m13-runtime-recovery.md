@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/milestone-m13-runtime-recovery.md)
 
-**23 novembre 2026 — RUNTIME RECOVERY PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NON INIZIATA.** Baseline Git pulita `c0e00d0`, con Fasi A e B già registrate nella cronologia prima dell'incarico. Nessun commit effettuato in questa fase.
+**REV-006 — RUNTIME RECOVERY PHASE COMPLETED. M13 complessiva: PARTIALLY COMPLETED. M14 NON INIZIATA.** Baseline Git pulita `c0e00d0`, con Fasi A e B già registrate nella cronologia prima dell'incarico. Nessun commit effettuato in questa fase.
 
 ## Mandato e verifica iniziale
 
