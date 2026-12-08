@@ -148,14 +148,16 @@ func (x *Service) receiveSnapshot(ctx context.Context, req peerprotocol.Message)
 	if err = x.snapshotCut("before-generation"); err != nil {
 		return x.installFailed(err)
 	}
+	x.executionPublication("begin")
 	err = store.TransitionSnapshot(func(root string, owner *storagefs.Lock, local wal.State) error {
-		_, e := snapshot.PublishReceived(context.Background(), x.cfg, root, owner, local, receipt.Image, st.LastApplied, st.Term)
+		_, e := snapshot.PublishReceived(context.Background(), x.cfg, root, owner, local, receipt.Image, st.LastApplied, st.Term, x.executionPublication)
 		return e
 	})
 	if err != nil {
 		x.storageFailed.Store(true)
 		return x.installFailed(err)
 	}
+	x.executionPublication("writer-active")
 	if !bytes.Equal(store.SnapshotImage(), receipt.Image) {
 		return x.installFailed(ErrInput)
 	}
@@ -185,7 +187,7 @@ func (x *Service) receiveSnapshot(ctx context.Context, req peerprotocol.Message)
 	}
 	// Restore recognition of this current leader after the fresh-core startup.
 	core.state.Leader = env.From
-	worker, err := applier.New(diagnosticMachine{machine, x.diagnostic}, applier.Config{Capacity: x.applyCapacity, InitialIndex: point.Index})
+	worker, err := applier.New(diagnosticMachine{x.executionWrap(machine, point.Index), x.diagnostic}, applier.Config{Capacity: x.applyCapacity, InitialIndex: point.Index})
 	if err != nil {
 		return x.installFailed(err)
 	}
@@ -215,6 +217,8 @@ func (x *Service) receiveSnapshot(ctx context.Context, req peerprotocol.Message)
 	if err = x.snapshotCut("memory.installed"); err != nil {
 		return x.installFailed(err)
 	}
+	x.executionSnapshot("install")
+	x.executionPublication("complete")
 	for x.core.state.LastApplied < x.core.state.CommitIndex {
 		if err = x.scheduleApply(); err != nil {
 			return x.installFailed(err)
@@ -288,6 +292,7 @@ func (x *Service) snapshotSend() error {
 		if !p.admit(now) {
 			continue
 		}
+		x.executionRPC("rpc-request", req, peerprotocol.Message{})
 		p.jobs <- req
 	}
 	return nil
@@ -315,6 +320,7 @@ func (x *Service) snapshotResponse(r result) error {
 		p.NextIndex = next
 		p.MatchIndex = match
 		x.core.progress[r.peer] = p
+		x.executionProgress(r.peer, match)
 		delete(x.snapshots.flights, r.peer)
 		e, err = x.core.maybeCommit()
 		_, err = x.effects(e, err)

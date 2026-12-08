@@ -17,6 +17,11 @@ import (
 )
 
 type executionNode struct {
+	installedSHA        string
+	prefix              map[uint64]storageformat.LogEntry // independently verified compacted entries only
+	installed           uint64
+	publicationComplete bool
+
 	unknownState        bool
 	provenCommit        uint64
 	bootRestore         bool
@@ -99,7 +104,7 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 		return r
 	}
 	raw, err := t.Bytes()
-	if err != nil || len(raw) > checktrace.MaxBytes || ctx == nil || ctx.Err() != nil || t.ReplayID == "" || len(t.ClusterID) != 32 || len(t.ConfigHash) != 64 || len(t.Events) == 0 || (t.Provenance != "observed" && t.Provenance != "replay-derived") || (t.Model != "ProcessCrash" && t.Model != "SystemCrashModel" && t.Model != "ObservedProcess") {
+	if err != nil || len(raw) > checktrace.MaxBytes || ctx == nil || ctx.Err() != nil || t.ReplayID == "" || (t.Profile != "" && t.Profile != "managed-v1") || len(t.ClusterID) != 32 || len(t.ConfigHash) != 64 || len(t.Events) == 0 || (t.Provenance != "observed" && t.Provenance != "replay-derived") || (t.Model != "ProcessCrash" && t.Model != "SystemCrashModel" && t.Model != "ObservedProcess") {
 		unknown(checktrace.Event{}, "invalid, canceled or exhausted trace")
 		return r
 	}
@@ -110,6 +115,8 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 	requests := map[string]checktrace.Event{}
 	delivered := map[string]checktrace.Event{}
 	trustedImages := map[string]bool{}
+	var unprovenACK []checktrace.Event
+	managed := newManagedChecks(t, mark)
 	applies, prefixes, results, acks, commitChecks := 0, 0, 0, 0, 0
 	for i, e := range t.Events {
 		if ctx.Err() != nil {
@@ -153,6 +160,9 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 			oldProven := uint64(0)
 			if n != nil {
 				previousDurable = n.durable
+				if t.Profile == "managed-v1" && previousDurable != nil && (e.State.CommitIndex < previousDurable.CommitIndex || e.State.HardState.Term < previousDurable.HardState.Term || e.State.HardState.Term == previousDurable.HardState.Term && previousDurable.HardState.Vote != "" && e.State.HardState.Vote != previousDurable.HardState.Vote) {
+					fail("COMMIT", "durable checkpoint/term/vote preserved at recovery", "recovered durable state regressed")
+				}
 				oldProven = n.provenCommit
 			}
 			n = &executionNode{inc: e.Incarnation, epoch: e.Epoch, state: *e.State, results: map[uint64]checktrace.Result{}, reference: newReference(), durable: previousDurable}
@@ -171,7 +181,21 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 				}
 			}
 			nodes[e.Node] = n
-			if n.state.CommitIndex > n.provenCommit {
+			if t.Profile == "managed-v1" && e.State.BaseIndex == 0 {
+				same := true
+				for k := uint64(1); k <= e.State.CommitIndex; k++ {
+					a, ok := committed[k]
+					b, exists := stateEntry(*e.State, k)
+					if !ok || !exists || !sameEntry(a, b) {
+						same = false
+						break
+					}
+				}
+				if same {
+					n.provenCommit = e.State.CommitIndex
+				}
+			}
+			if n.state.CommitIndex > n.provenCommit && !(t.Profile == "managed-v1" && e.State.BaseIndex > 0) {
 				mark("COMMIT", Inconclusive, e, "historical commit proof covering recovered checkpoint", "recovered checkpoint exceeds observed commit evidence")
 			}
 			delete(received, e.Node)
@@ -185,6 +209,9 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 		}
 		if n == nil || n.inc != e.Incarnation {
 			unknown(e, "missing boot or wrong incarnation")
+			continue
+		}
+		if managed != nil && managed.event(e, n, nodes, committed, received) {
 			continue
 		}
 		switch e.Kind {
@@ -242,8 +269,8 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 							if e1 == nil && e2 == nil && ok && prev <= math.MaxUint64-uint64(len(rows)) && state.CommitIndex <= lc && state.CommitIndex <= prev+uint64(len(rows)) {
 								proved = true
 								for k := uint64(1); k <= state.CommitIndex && k != 0; k++ {
-									a, ok := stateEntry(state, k)
-									b, exists := stateEntry(leader.state, k)
+									a, ok := executionEntry(n, state, k)
+									b, exists := executionEntry(leader, leader.state, k)
 									if !ok || !exists || !sameEntry(a, b) {
 										proved = false
 										break
@@ -264,16 +291,20 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 			n.durable = &state
 			n.unknownDurable = false
 			for _, v := range state.Entries {
-				if v.Index > state.CommitIndex {
+				if v.Index > state.CommitIndex || t.Profile == "managed-v1" && v.Index > n.provenCommit {
 					break
 				}
 				if old, ok := committed[v.Index]; ok && !sameEntry(old, v) {
 					fail("APPLY", "immutable observed committed command", fmt.Sprintf("changed index=%d", v.Index))
 				} else if !ok {
 					committed[v.Index] = v
+					managed.committed(e, v.Index)
 				}
 			}
 		case "apply-start":
+			if t.Profile == "managed-v1" && e.Index > n.provenCommit {
+				mark("COMMIT", Inconclusive, e, "independent commit before actual apply", "checkpoint lacks earlier distributed justification")
+			}
 			if n.reference == nil {
 				mark("APPLY", Inconclusive, e, "independently verified restored baseline", "prefix baseline unavailable")
 			}
@@ -473,6 +504,30 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 				mark("APPLY", Inconclusive, e, "actual apply events through live publication boundary", "publication cursor alone cannot prove apply history")
 			}
 			trustedImages[imageHash] = true
+			n.prefix = map[uint64]storageformat.LogEntry{}
+			for _, entry := range prefix {
+				n.prefix[entry.Index] = entry
+			}
+			if t.Profile == "managed-v1" {
+				n.durable = e.State
+				n.unknownDurable = false
+				n.installed = e.Index
+				n.installedSHA = imageHash
+				covered := true
+				for k := e.Index + 1; k <= e.Commit; k++ {
+					a, ok := committed[k]
+					b, exists := stateEntry(*e.State, k)
+					if !ok || !exists || !sameEntry(a, b) {
+						covered = false
+						break
+					}
+				}
+				if covered {
+					n.provenCommit = e.Commit
+				} else {
+					mark("COMMIT", Inconclusive, e, "previous proven history covering restored checkpoint", "unproven restored suffix")
+				}
+			}
 			n.state = *e.State
 			if e.Kind != "snapshot" {
 				if n.pending != nil {
@@ -504,8 +559,18 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 			req, sent := requests[e.RPC]
 			if ok && sent && req.Incarnation == n.inc && req.Node == e.Node && bytes.Equal(req.Request, e.Request) && p.Node == e.Peer && p.To == e.Node && p.Term == e.Term && bytes.Equal(p.Wire, e.Wire) {
 				received[e.Node] = append(received[e.Node], p)
+				if t.Profile == "managed-v1" {
+					for _, ack := range unprovenACK {
+						if ack.Node == e.Node && ack.Term == p.Term && p.Index >= ack.Index {
+							a, ok := stateEntry(p.State, ack.Index)
+							if ok && a.Term == ack.Term {
+								mark("INV-06", Fail, ack, "durable quorum received BEFORE HTTP completion", "correlated positive peer evidence arrived only later")
+							}
+						}
+					}
+				}
 			}
-		case "client", "response-lost":
+		case "client", "http", "response-lost":
 			if e.Outcome != "completed" && e.Outcome != "unknown" && e.Outcome != "not_admitted" {
 				mark("INV-06", Inconclusive, e, "known outcome classification", "unknown client outcome")
 				continue
@@ -561,6 +626,9 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 				}
 			}
 			if !quorum {
+				if t.Profile == "managed-v1" {
+					unprovenACK = append(unprovenACK, e)
+				}
 				mark("INV-06", Inconclusive, e, "correlated positive peer response delivered before client ack", "insufficient quorum evidence; commit index alone is not proof")
 			}
 		case "admission", "received", "proposal":
@@ -568,6 +636,9 @@ func CheckExecution(ctx context.Context, t checktrace.Trace) Report {
 		default:
 			unknown(e, "unknown diagnostic event kind")
 		}
+	}
+	if managed != nil {
+		r.Findings = append(r.Findings, managed.finish()...)
 	}
 	for _, v := range []struct {
 		p string
@@ -609,14 +680,17 @@ func bytesTrimGeneration(s string) string {
 }
 
 type peerProof struct {
+	Snapshot bool // only a correlated final installed_index receipt
+
 	Node, To    string
+	RPC         string
 	Index, Term uint64
 	State       wal.State
 	Wire        []byte
 }
 
 func checkPeerResponse(t checktrace.Trace, e checktrace.Event, n *executionNode) (peerProof, bool, bool, string) {
-	p := peerProof{Node: e.Node, To: e.Peer, Term: e.Term, Wire: e.Wire}
+	p := peerProof{Node: e.Node, To: e.Peer, Term: e.Term, Wire: e.Wire, RPC: e.RPC}
 	if e.Peer == e.Node || (e.Peer != "n1" && e.Peer != "n2" && e.Peer != "n3") {
 		return p, false, false, "self response or peer outside membership"
 	}
@@ -648,6 +722,42 @@ func checkPeerResponse(t checktrace.Trace, e checktrace.Event, n *executionNode)
 	if !appendResponse {
 		granted, vote := res["vote_granted"].(bool)
 		if !vote {
+			if t.Profile == "managed-v1" {
+				accepted, ok := res["accepted"].(bool)
+				if !ok || !accepted {
+					return p, false, true, ""
+				}
+				installed, final := res["installed_index"]
+				if !final {
+					return p, false, true, ""
+				} // a chunk receipt is NEVER replication proof
+				index, er := strictjson.Uint(installed)
+				boundary, er2 := strictjson.Uint(req["last_included_index"])
+				if er != nil || er2 != nil || index != boundary || reqTerm != resTerm {
+					return p, true, true, "incompatible final snapshot acknowledgement"
+				}
+				p.Index = index
+				p.Snapshot = true
+				if n.installed < index || !n.publicationComplete {
+					for _, later := range t.Events {
+						if later.Sequence > e.Sequence && later.Node == e.Node && later.Incarnation == e.Incarnation && (later.Kind == "install" || later.Kind == "publication" && later.Barrier == "complete") {
+							return p, true, true, "final InstallSnapshot ACK before durable publication and memory installation"
+						}
+					}
+					return p, true, false, "missing durable publication/installation observation"
+				}
+				if n.durable == nil || n.durable.BaseIndex != index {
+					return p, true, false, "missing durable installed image evidence"
+				}
+				p.State = *n.durable
+				boundaryTerm, er3 := strictjson.Uint(req["last_included_term"])
+				total, er4 := strictjson.Uint(req["total_bytes"])
+				next, er5 := strictjson.Uint(res["next_offset"])
+				if er3 != nil || er4 != nil || er5 != nil || boundaryTerm != p.State.BaseTerm || next != total || req["done"] != true || req["sha256"] != n.installedSHA || req["snapshot_id"] != n.installedSHA || p.State.HardState.Term != reqTerm {
+					return p, true, true, "final snapshot ACK does not bind the installed durable image/term/total"
+				}
+				return p, true, true, ""
+			}
 			return p, false, false, "InstallSnapshot partial/final ACK needs distinct durable-image evidence"
 		}
 		if !granted {
@@ -695,4 +805,15 @@ func checkPeerResponse(t checktrace.Trace, e checktrace.Event, n *executionNode)
 		}
 	}
 	return p, true, true, ""
+}
+
+func executionEntry(n *executionNode, state wal.State, index uint64) (storageformat.LogEntry, bool) {
+	if e, ok := stateEntry(state, index); ok {
+		return e, true
+	}
+	if index <= state.BaseIndex && n != nil {
+		e, ok := n.prefix[index]
+		return e, ok
+	}
+	return storageformat.LogEntry{}, false
 }

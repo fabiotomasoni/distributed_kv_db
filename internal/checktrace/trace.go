@@ -3,6 +3,7 @@ package checktrace
 
 import (
 	"bytes"
+	"context"
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/hex"
@@ -25,11 +26,15 @@ var ErrEvidence = errors.New("checktrace: invalid or exhausted diagnostic eviden
 type Trace struct {
 	Version                                            int
 	ClusterID, ConfigHash, ReplayID, Model, Provenance string
+	Profile                                            string `json:",omitempty"`
 	Complete                                           bool
 	Events                                             []Event
 	SHA                                                string
 }
 type Event struct {
+	RequestID, Fingerprint, Code            string             `json:",omitempty"`
+	ObservedTerm                            uint64             `json:",omitempty"`
+	Progress                                map[string]uint64  `json:",omitempty"`
 	Attestation                             *PrefixAttestation `json:",omitempty"`
 	KVCalls                                 *uint64            `json:",omitempty"`
 	Role                                    string
@@ -141,4 +146,18 @@ func StateDigest(state *wal.State) string {
 func Attest(e Event, hash, provenance string) *PrefixAttestation {
 	image := sha256.Sum256(e.Snapshot)
 	return &PrefixAttestation{ClusterID: e.ClusterID, ConfigHash: hash, Node: e.Node, Generation: e.Generation, Provenance: provenance, Incarnation: e.Incarnation, Epoch: e.Epoch, Base: e.Index, Term: e.Term, Commit: e.Commit, Applied: e.Applied, PrefixSHA: e.PrefixSHA, ImageSHA: hex.EncodeToString(image[:]), StateSHA: StateDigest(e.State)}
+}
+
+// RequestID is diagnostic context only; it never enters a replicated command.
+type requestKey struct{}
+
+func WithRequest(ctx context.Context, id string) context.Context {
+	return context.WithValue(ctx, requestKey{}, id)
+}
+func Request(ctx context.Context) string {
+	if ctx == nil {
+		return ""
+	}
+	s, _ := ctx.Value(requestKey{}).(string)
+	return s
 }

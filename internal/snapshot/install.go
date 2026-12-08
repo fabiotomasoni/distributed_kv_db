@@ -68,12 +68,15 @@ func PlanInstallation(c config.Config, image []byte, local wal.State, applied, l
 // PublishReceived runs within Store.TransitionSnapshot, in the isolated
 // receiver or explicit Phase F service capability. It borrows the already-held
 // lock and NEVER closes it. It never triggers capture, GC or file deletion.
-func PublishReceived(ctx context.Context, c config.Config, root string, owner *storagefs.Lock, local wal.State, image []byte, applied, leaderTerm uint64) (string, error) {
+func PublishReceived(ctx context.Context, c config.Config, root string, owner *storagefs.Lock, local wal.State, image []byte, applied, leaderTerm uint64, observe ...func(string)) (string, error) {
 	if owner == nil {
 		return "", ErrBoundary
 	}
 
 	p := &Persistence{root: root, cfg: c, lock: owner, ops: diskOps{create: func(path string) (durableFile, error) { return storagefs.OpenRegular(path, true) }, rename: os.Rename, syncDir: storagefs.SyncDirectory, usage: diskUsage}}
+	if len(observe) > 0 && observe[0] != nil {
+		p.ops.cut = func(stage string) error { observe[0](stage); return nil }
+	}
 	return p.installReceivedOwned(ctx, local, image, applied, leaderTerm)
 }
 

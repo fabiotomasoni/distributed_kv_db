@@ -25,7 +25,7 @@ M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [repor
 | M11 — CAS and deduplication (**COMPLETED**) | M10 | 15–16 | CAS and persisted sessions; retry matrix. | T-010/T-011/T-012 within the phase subset defined below; evidence saved. | ABA and sessions | High |
 | M12 — Fault injection and observability (**COMPLETED**) | M11 | 17–18 | Scenarios and replay, logs/metrics; reproducible manifest. | T-017/T-020/T-028 within the phase subset defined below; evidence saved. | nondeterminism | High |
 | M13 — Snapshots and compaction (**COMPLETED**) | M12 | 19–20 | Atomic generations and install; snapshot crash fixtures. | T-015/T-016/T-026 within the phase subset defined below; evidence saved. | peak space and lost dedup | High |
-| M14 — Property verification (**PARTIALLY COMPLETED**) | M13 | 21–22 | Independent checker and safety suite; AC report. | T-021/T-022/T-024/T-030/T-031 within the phase subset defined below; evidence saved. | incomplete checker | High |
+| M14 — Property verification (**COMPLETED**) | M13 | 21–22 | Independent checker and safety suite; AC report. | T-021/T-022/T-024/T-030/T-031 within the phase subset defined below; evidence saved. | incomplete checker | High |
 | M15 — Bounded measurements | M14 | 23 | Latency/resource baseline; sample and limitations report. | T-025/T-026 within the phase subset defined below; evidence saved. | premature optimization | Medium |
 | M16 — Demo and delivery | M15 | 24 | Experiments, bilingual review and portfolio; evidence package. | T-027/T-032 within the phase subset defined below; evidence saved. | claims beyond evidence | Medium |
 
@@ -165,3 +165,7 @@ The [L gap matrix](milestone-m13-completion-gap-matrix.md) reconstructs original
 ## M14 Phase A — 5 December 2026
 
 **M14 FIRST INCREMENT COMPLETED**, overall milestone **PARTIALLY COMPLETED**. [Independent checker and evidence](milestone-m14-initial-increment.md): observational NFR-001/AC-021/T-021 subset, retained committed ghost in the checker, absolute indices, diagnostic counterexamples and unchanged M12 replay. INV-06, KV/dedup and unproven snapshot prefixes remain INCONCLUSIVE. C-03 CONDITIONALLY READY; full T-021 and T-022/T-024/T-030/T-031 open. M13 COMPLETED retained; M15 not started, cost €0, no commit.
+
+## M14 — Final acceptance, 8 December 2026
+
+**M14 COMPLETED — ACCEPTANCE VERIFIED**. The [final report](milestone-m14-final-acceptance.md) closes both remainders: independent complete committed-history comparison in actual leaders through compaction/InstallSnapshot/failover/recovery and managed correlation between persistence, CURRENT publication, writer, final ack, Raft progress, apply and HTTP. NFR-001/AC-021/T-021, T-022/T-024/T-030/T-031 verified within original scope, and C-03 within its gates; no general formal proof or new physical guarantee. Complete suite and targeted race PASS; historical TIMEOUT90s retained. M13 remains COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED; M15 not started. Earlier M14 sections retain historical results. No agent commit; additional cost €0.

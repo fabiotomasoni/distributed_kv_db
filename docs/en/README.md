@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/README.md)
 
-**Current state — 5 December 2026: M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Final report/managed v2/offline GC usage](milestone-m13-operational-closure.md). M14 **PARTIALLY COMPLETED**: [first checker increment and limits](milestone-m14-initial-increment.md). M15 not started, runtime GC disabled. Dated phase descriptions/links below retain history, not remaining blockers.
+**Current state — 8 December 2026: M14 COMPLETED — ACCEPTANCE VERIFIED.** [M14 final acceptance and guarantee limits](milestone-m14-final-acceptance.md). M13 remains **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**: [managed v2/offline GC](milestone-m13-operational-closure.md). M15 not started, runtime GC disabled. Dated descriptions below retain history, not remaining blockers.
 
 **Updated: 23 November 2026 — local M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 implemented and checked; distributed specifications remain design work.**
 
@@ -14,6 +14,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M14: final acceptance, verified compacted leaders and managed acknowledgments](milestone-m14-final-acceptance.md)
 - [M14: apply/prefix/KV/ack integration and exact remaining obligations](milestone-m14-invariant-checker-integration.md)
 - [M13 Phase L.3: controlled trigger completed; M13 partial](milestone-m13-compaction-trigger-implementation.md)
 - [M13 Phase L: remaining-requirements matrix](milestone-m13-completion-gap-matrix.md) · [trigger contract ACCEPTED in L.3](milestone-m13-compaction-trigger.md)

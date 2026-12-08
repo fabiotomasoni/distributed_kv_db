@@ -27,6 +27,9 @@ func (x *Service) publish() {
 		x.diagnostic.Observe("election", time.Since(x.electionStart).Microseconds())
 		x.electionStart = time.Time{}
 	}
+	if x.execution != nil && x.application != nil && (old.Role != s.Role || old.Term != s.Term || old.CommitIndex != s.CommitIndex || old.Closed != s.Closed) {
+		x.executionEvent("status")
+	}
 	x.observed = s
 	x.published.Store(s)
 }

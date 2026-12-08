@@ -134,6 +134,7 @@ func (x *Service) switchPreparedChannel() <-chan preparedSwitch {
 }
 func (x *Service) startSwitch(a *switchAttempt) {
 	x.liveSwitch.active = a
+	x.executionPublication("begin")
 	fail := func(err error) { x.finishSwitch(a, "", err) }
 	if x.core.state.Failure != nil {
 		fail(x.core.state.Failure)
@@ -252,7 +253,10 @@ func (x *Service) publishSwitch(result preparedSwitch) {
 	var generation string
 	publish := func(root string, owner *storagefs.Lock, local wal.State) error {
 		var e error
-		generation, e = snapshot.PublishCaptured(context.Background(), x.cfg, root, owner, local, result.image, func(stage string) error { return x.switchCut(context.Background(), "publish."+stage) })
+		generation, e = snapshot.PublishCaptured(context.Background(), x.cfg, root, owner, local, result.image, func(stage string) error {
+			x.executionPublication(stage)
+			return x.switchCut(context.Background(), "publish."+stage)
+		})
 		return e
 	}
 	if x.compactionTrigger != nil {
@@ -262,7 +266,10 @@ func (x *Service) publishSwitch(result preparedSwitch) {
 		if !ok {
 			err = ErrCompactionTrigger
 		} else {
-			err = observed.TransitionSnapshotForTesting(publish, func(stage string) error { return x.switchCut(context.Background(), "handoff."+stage) })
+			err = observed.TransitionSnapshotForTesting(publish, func(stage string) error {
+				x.executionPublication("handoff." + stage)
+				return x.switchCut(context.Background(), "handoff."+stage)
+			})
 		}
 	} else {
 		err = store.TransitionSnapshot(publish)
@@ -277,6 +284,7 @@ func (x *Service) publishSwitch(result preparedSwitch) {
 		fatal(err)
 		return
 	}
+	x.executionPublication("writer-active")
 	state := store.State()
 	if state.BaseIndex != a.index || state.BaseTerm != a.term || !bytes.Equal(store.SnapshotImage(), result.image) || state.LastIndex() != x.core.state.LastIndex || state.CommitIndex != x.core.state.CommitIndex || state.HardState.Term != x.core.state.Term || state.HardState.Vote != x.core.state.Vote {
 		fatal(ErrLiveSwitch)
@@ -303,7 +311,9 @@ func (x *Service) publishSwitch(result preparedSwitch) {
 		fatal(err)
 		return
 	}
+	x.executionSnapshot("snapshot")
 	x.publish()
+	x.executionPublication("complete")
 	x.finishSwitch(a, generation, nil)
 }
 func (x *Service) finishSwitchLifecycle() {

@@ -41,6 +41,8 @@ type Clock interface {
 	Stop()
 }
 type Options struct {
+	Execution *ExecutionObserver // explicit bounded private managed test evidence; nil is ordinary production
+
 	Managed                     *managedfs.Permit         // OP-M13 capability held by the owned WAL
 	CompactionTriggerForTesting *CompactionTriggerTesting // explicit private temporary v2 G mode only
 
@@ -113,6 +115,12 @@ func (p *peerState) complete(now uint64, err error) {
 }
 
 type Service struct {
+	execution                      *ExecutionObserver
+	executionPublicationCounter    uint64
+	executionPublicationGeneration string
+	executionHistory               map[uint64]storageformat.LogEntry
+	executionMachine               *executionMachine
+
 	compactionTrigger *compactionTriggerRuntime
 
 	gcReadiness     *gcReadinessRuntime
@@ -228,6 +236,9 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 			return nil, ErrGCReadiness
 		}
 	}
+	if opt.Execution != nil && (opt.Managed == nil || opt.Execution.Incarnation == 0 || opt.Execution.Observe == nil || !temporarySwitchRoot(c.DataDir(), c.DataDir(), c.DataDir())) {
+		return nil, ErrInput
+	}
 	status := s.Status()
 	if status.Closed || status.Failed {
 		return nil, ErrInput
@@ -262,7 +273,10 @@ func NewService(c config.Config, s Storage, opt Options) (*Service, error) {
 	}
 	ctx, cancel := context.WithCancel(context.Background())
 	recoveryStart := time.Now()
-	x := &Service{diagnostic: diagnostics.New(c.NodeID(), c.ClusterID()), sessions: opt.Sessions, writes: make(chan *writeTicket, 64), fences: make(chan writeFence, 64), writeSlots: make(chan struct{}, 64), cfg: c, core: core, storage: s, clock: opt.Clock, ctx: ctx, cancel: cancel, events: make(chan requestEvent, 256), results: make(chan result, 2), peers: map[string]*peerState{}, done: make(chan struct{})}
+	x := &Service{execution: opt.Execution, diagnostic: diagnostics.New(c.NodeID(), c.ClusterID()), sessions: opt.Sessions, writes: make(chan *writeTicket, 64), fences: make(chan writeFence, 64), writeSlots: make(chan struct{}, 64), cfg: c, core: core, storage: s, clock: opt.Clock, ctx: ctx, cancel: cancel, events: make(chan requestEvent, 256), results: make(chan result, 2), peers: map[string]*peerState{}, done: make(chan struct{})}
+	if x.execution != nil {
+		x.executionHistory = map[uint64]storageformat.LogEntry{}
+	}
 	for _, m := range c.Members() {
 		if m.ID != c.NodeID() {
 			x.peers[m.ID] = &peerState{jobs: make(chan peerprotocol.Message, 1)}
@@ -466,6 +480,9 @@ func (x *Service) effects(e Effects, err error) (Effects, error) {
 				x.diagnostic.Log(diagnostics.Record{Event: diagnostics.StorageError, Code: "STORAGE_UNAVAILABLE", Term: x.core.Status().Term})
 			}
 		}
+		if writeErr == nil {
+			x.executionPersist()
+		}
 		e, err = x.core.Durable(e.Persist.ID, token, writeErr)
 		if x.ctx.Err() != nil {
 			x.core.Stop()
@@ -487,6 +504,7 @@ func (x *Service) effects(e Effects, err error) (Effects, error) {
 			p.busy = false
 			return Effects{}, err
 		}
+		x.executionRPC("rpc-request", msg, peerprotocol.Message{})
 		p.jobs <- msg
 	}
 	return e, nil
@@ -563,6 +581,9 @@ func (x *Service) run() {
 			e, err := x.core.Tick(x.clock.Now())
 			_, _ = x.effects(e, err)
 		case r := <-x.results:
+			if r.err == nil {
+				x.executionRPC("peer-received", r.request, r.response)
+			}
 			p := x.peers[r.peer]
 			now := x.clock.Now()
 			p.complete(now, r.err)
@@ -586,6 +607,9 @@ func (x *Service) run() {
 			}
 			var e Effects
 			var err error
+			if r.local == nil {
+				x.executionRPC("rpc-deliver", r.msg, peerprotocol.Message{})
+			}
 			if r.local != nil {
 				e, err = x.core.AppendLocal(x.clock.Now(), r.local.kind, r.local.command)
 			} else {
@@ -620,6 +644,9 @@ func (x *Service) run() {
 			result := outcome{msg: msg, err: err}
 			if e.Local != nil {
 				result.local = *e.Local
+			}
+			if err == nil && e.Reply != nil {
+				x.executionRPC("peer-response", r.msg, msg)
 			}
 			r.reply <- result
 		}

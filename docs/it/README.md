@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/README.md)
 
-**Stato corrente — 5 dicembre 2026: M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED.** [Relazione finale e utilizzo managed v2/GC offline](milestone-m13-operational-closure.md). M14 **PARTIALLY COMPLETED**: [primo incremento checker e limiti](milestone-m14-initial-increment.md). M15 non iniziata, runtime GC disabilitata. Le descrizioni e i collegamenti delle fasi datate sotto conservano la storia; non rappresentano blocchi ancora presenti.
+**Stato corrente — 8 dicembre 2026: M14 COMPLETED — ACCEPTANCE VERIFIED.** [Accettazione finale M14 e limiti delle garanzie](milestone-m14-final-acceptance.md). M13 conserva **COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**: [managed v2/GC offline](milestone-m13-operational-closure.md). M15 non iniziata, runtime GC disabilitata. Le descrizioni datate sotto conservano la storia; non rappresentano blocchi ancora presenti.
 
 **Aggiornamento: 23 novembre 2026 — M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 locali implementate e verificate; le specifiche distribuite restano progettuali.**
 
@@ -14,6 +14,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M14: accettazione finale, leader compattati e ack managed verificati](milestone-m14-final-acceptance.md)
 - [M14: integrazione apply/prefissi/KV/ack, obblighi residui esatti](milestone-m14-invariant-checker-integration.md)
 - [M13 Fase L.3: trigger controllato completato; M13 parziale](milestone-m13-compaction-trigger-implementation.md)
 - [M13 Fase L: matrice residui](milestone-m13-completion-gap-matrix.md) · [contratto trigger ACCEPTED in L.3](milestone-m13-compaction-trigger.md)

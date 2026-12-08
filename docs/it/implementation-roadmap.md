@@ -25,7 +25,7 @@ M01 è **COMPLETED** dal 19 novembre 2026, dopo autorizzazione esplicita: [relaz
 | M11 — CAS e deduplicazione (**COMPLETED**) | M10 | 15–16 | CAS e sessioni persistite; matrice retry. | T-010/T-011/T-012 nel sottoinsieme di fase sotto definito; evidenze salvate. | ABA e sessioni | Alta |
 | M12 — Fault injection e osservabilità (**COMPLETED**) | M11 | 17–18 | Scenari e replay, log/metriche; manifest riproducibile. | T-017/T-020/T-028 nel sottoinsieme di fase sotto definito; evidenze salvate. | Non determinismo | Alta |
 | M13 — Snapshot e compaction (**COMPLETED**) | M12 | 19–20 | Generazioni atomiche e install; fixture crash snapshot. | T-015/T-016/T-026 nel sottoinsieme di fase sotto definito; evidenze salvate. | Picco spazio e dedup persa | Alta |
-| M14 — Verifica delle proprietà (**PARTIALLY COMPLETED**) | M13 | 21–22 | Checker indipendente e suite safety; report AC. | T-021/T-022/T-024/T-030/T-031 nel sottoinsieme di fase sotto definito; evidenze salvate. | Checker incompleto | Alta |
+| M14 — Verifica delle proprietà (**COMPLETED**) | M13 | 21–22 | Checker indipendente e suite safety; report AC. | T-021/T-022/T-024/T-030/T-031 nel sottoinsieme di fase sotto definito; evidenze salvate. | Checker incompleto | Alta |
 | M15 — Misure limitate | M14 | 23 | Baseline latenza/risorse; report campioni e limiti. | T-025/T-026 nel sottoinsieme di fase sotto definito; evidenze salvate. | Ottimizzazione prematura | Media |
 | M16 — Demo e consegna | M15 | 24 | Esperimenti, revisione bilingue e portfolio; pacchetto evidenze. | T-027/T-032 nel sottoinsieme di fase sotto definito; evidenze salvate. | Promesse oltre evidenze | Media |
 
@@ -165,3 +165,7 @@ La [matrice residui L](milestone-m13-completion-gap-matrix.md) ricostruisce requ
 ## M14 Fase A — 5 dicembre 2026
 
 **M14 FIRST INCREMENT COMPLETED**, milestone complessiva **PARTIALLY COMPLETED**. [Checker indipendente e prove](milestone-m14-initial-increment.md): sottoinsieme osservativo NFR-001/AC-021/T-021, ghost committed persistente nel checker, indici assoluti, controesempi diagnostici e replay M12 invariato. INV-06, KV/dedup e prefissi snapshot non provati restano INCONCLUSIVE. C-03 CONDITIONALLY READY; T-021 completo e T-022/T-024/T-030/T-031 aperti. M13 COMPLETED conservata; M15 non iniziata, costo 0 €, nessun commit.
+
+## M14 — Accettazione finale, 8 dicembre 2026
+
+**M14 COMPLETED — ACCEPTANCE VERIFIED**. La [relazione finale](milestone-m14-final-acceptance.md) chiude i due obblighi residui: confronto indipendente dell'intera storia committed nei leader effettivi attraverso compaction/InstallSnapshot/failover/recovery e correlazione managed fra persistenza, pubblicazione CURRENT, writer, ack finale, progresso Raft, apply e HTTP. Verificati NFR-001/AC-021/T-021, T-022/T-024/T-030/T-031 nel perimetro originale e C-03 nei suoi gate; nessuna prova formale generale o nuova garanzia fisica. Suite completa e race mirato PASS; TIMEOUT90s storico conservato. M13 conserva COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED; M15 non iniziata. Le precedenti sezioni M14 conservano risultati storici. Nessun commit dell'agente; costo aggiuntivo €0.

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"sync"
 
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
 )
@@ -152,6 +153,14 @@ func (x *Service) processWrite(t *writeTicket) {
 	// The pure core has not performed I/O yet. Publish uncertainty before the
 	// blocking disk effect, without holding this lock over filesystem calls.
 	t.recording = e.Persist != nil
+	if x.execution != nil && e.Persist != nil {
+		event := x.executionBase("admission")
+		event.RequestID = checktrace.Request(t.ctx)
+		event.Index = x.core.state.LastIndex + 1
+		event.Request = t.command
+		event.Code = t.kind
+		x.execution.Observe(event)
+	}
 	t.mu.Unlock()
 	e, err = x.effects(e, err)
 	if err == nil {

@@ -118,6 +118,8 @@ func startNodeTrigger(c config.Config, bootstrap bool, p transport.Processor, li
 	return startNodeManaged(c, bootstrap, p, listen, elections, batch, commit, api, snapshots, install, observe, trigger, nil, live...)
 }
 
+var managedExecutionOverride *raft.ExecutionObserver // private test seam, never CLI/config
+
 var managedTriggerOverride *raft.CompactionTriggerTesting // assigned only by private tests, never flags/config
 
 // StartManaged is the supported OP-M13 v2 startup, with a lifetime cluster lease.
@@ -169,6 +171,9 @@ func startNodeManaged(c config.Config, bootstrap bool, p transport.Processor, li
 	var election *raft.Service
 	if elections {
 		options := raft.Options{Managed: permission, SnapshotRecovery: snapshots, BatchSize: batch, Commit: commit, Reads: api, Sessions: c.Sessions()}
+		if permission != nil {
+			options.Execution = managedExecutionOverride
+		}
 		if install {
 			options.InstallSnapshot = func(c config.Config, to, gen string, image []byte, log wal.State, next, match uint64, chunk int) (raft.SnapshotTransfer, error) {
 				return snapshotinstall.NewTransfer(c, to, gen, image, log, next, match, chunk)

@@ -77,14 +77,20 @@ func (x *Service) initApplication(opt Options) error {
 		if !ok {
 			return ErrInput
 		}
-		recovered, err := snapshot.RecoverCommitted(context.Background(), x.cfg, source.SnapshotImage(), x.storage.State(), capacity)
+		var recovered snapshot.CombinedRecovery
+		var err error
+		if x.execution != nil {
+			recovered, err = snapshot.RecoverCommittedObserved(context.Background(), x.cfg, source.SnapshotImage(), x.storage.State(), capacity, x.executionRecovery)
+		} else {
+			recovered, err = snapshot.RecoverCommitted(context.Background(), x.cfg, source.SnapshotImage(), x.storage.State(), capacity)
+		}
 		if err != nil {
 			return err
 		}
 		if recovered.Snapshot.Index != x.core.baseIndex || recovered.Snapshot.Term != x.core.baseTerm || recovered.LastApplied != x.core.state.CommitIndex {
 			return ErrInput
 		}
-		a, err := applier.New(diagnosticMachine{recovered.Machine, x.diagnostic}, applier.Config{Capacity: capacity, InitialIndex: recovered.LastApplied})
+		a, err := applier.New(diagnosticMachine{x.executionWrap(recovered.Machine, recovered.LastApplied), x.diagnostic}, applier.Config{Capacity: capacity, InitialIndex: recovered.LastApplied})
 		if err != nil {
 			return err
 		}
@@ -190,6 +196,7 @@ func (x *Service) scheduleApply() error {
 			_, err = x.core.fail(err)
 			return err
 		}
+		x.executionSchedule(entry)
 		f, err := a.applier.TrySubmit(applier.Entry{Index: index, Command: command})
 		if errors.Is(err, applier.ErrFull) {
 			return nil
@@ -354,5 +361,8 @@ func (m diagnosticMachine) Apply(c statemachine.Command) statemachine.Result {
 // SnapshotMachine is used only by Capture inside the parked owner worker.
 func (m diagnosticMachine) SnapshotMachine() *snapshot.Machine {
 	owned, _ := m.machine.(*snapshot.Machine)
+	if wrapped, ok := m.machine.(*executionMachine); ok {
+		owned = wrapped.machine
+	}
 	return owned
 }

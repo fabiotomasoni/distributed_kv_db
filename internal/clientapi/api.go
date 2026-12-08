@@ -18,6 +18,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/committed"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/diagnostics"
@@ -130,6 +131,18 @@ func (x *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set(ApplicationHeader, "2")
 	}
 	out := Response{RequestID: fmt.Sprintf("%s-%d", x.prefix, x.counter.Add(1)), Outcome: raft.NotAdmitted}
+	var diagnosticResult raft.WriteOutcome
+	var diagnosticCommand []byte
+	var diagnosticKind string
+	var checked raft.Status
+	diagnosticContext := r.Context()
+	diagnosticEnabled := false
+	if b, ok := x.backend.(interface{ ExecutionObserved() bool }); ok {
+		diagnosticEnabled = b.ExecutionObserved()
+	}
+	if diagnosticEnabled {
+		diagnosticContext = checktrace.WithRequest(r.Context(), out.RequestID)
+	}
 	send := func(status int, code string) {
 		out.Code = code
 		if b, ok := x.backend.(interface{ Diagnostics() *diagnostics.Recorder }); ok {
@@ -148,7 +161,15 @@ func (x *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
 		w.WriteHeader(status)
-		_ = json.NewEncoder(w).Encode(out)
+		encodeErr := json.NewEncoder(w).Encode(out)
+		if b, ok := x.backend.(interface {
+			ObserveHTTP(context.Context, raft.Status, raft.WriteOutcome, string, []byte, []byte, error)
+		}); ok && diagnosticEnabled && diagnosticKind != "" {
+			raw, _ := json.Marshal(out)
+			observed := diagnosticResult
+			observed.Outcome = out.Outcome
+			b.ObserveHTTP(diagnosticContext, checked, observed, diagnosticKind, diagnosticCommand, raw, encodeErr)
+		}
 	}
 	x.mu.Lock()
 	closed := x.closed
@@ -251,7 +272,7 @@ func (x *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		send(400, code)
 		return
 	}
-	ctx, cancel := context.WithDeadline(r.Context(), started.Add(timeout))
+	ctx, cancel := context.WithDeadline(diagnosticContext, started.Add(timeout))
 	defer cancel()
 	if ctx.Err() != nil {
 		send(503, "UNAVAILABLE")
@@ -260,11 +281,17 @@ func (x *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// Include explicit Shutdown cancellation even when invoked with a test handler.
 	stop := context.AfterFunc(x.ctx, cancel)
 	defer stop()
+	diagnosticKind = kind
+	diagnosticCommand = command
 	var result raft.WriteOutcome
 	if kind == "get" {
 		result, err = x.backend.(ReadBackend).Read(ctx, command)
 	} else {
 		result, err = x.backend.Write(ctx, kind, command)
+	}
+	diagnosticResult = result
+	if diagnosticEnabled {
+		checked = x.backend.Status()
 	}
 	out.Outcome = result.Outcome
 	if out.Outcome != raft.Completed {
@@ -304,6 +331,7 @@ func (x *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// A conservative last published-state check supplements the serialized owner
 	// fence. A later, unobserved loss cannot revoke a legally committed operation.
 	s := x.backend.Status()
+	checked = s
 	if err != nil || ctx.Err() != nil || s.Closed || s.Failure != nil || s.Role != raft.Leader || s.Term != result.Applied.Term || s.CommitIndex < result.Applied.Index || s.LastApplied < result.Applied.Index || result.Applied.Index == 0 {
 		out.Outcome = raft.Unknown
 		if errors.Is(ctx.Err(), context.DeadlineExceeded) {
