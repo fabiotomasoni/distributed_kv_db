@@ -2,7 +2,38 @@
 
 [Indice](README.md) · [English](../en/final-git-history-privacy-remediation.md)
 
-**REV-015 — Verifica operativa in corso.** Il mandato successivo autorizza strumenti, commit e aggiornamento selettivo del medesimo remoto. Le sezioni REV-013/REV-014 seguenti conservano gli esiti storici BLOCKED. Tre costanti private di test sostituite puntualmente, senza modifiche alla logica; la riscrittura e i gate finali sono in corso.
+**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.**
+
+M01–M16 completate nel perimetro approvato. Le sezioni REV-013/REV-014 sotto conservano gli esiti storici BLOCKED e i vincoli dei mandati precedenti; il mandato operativo successivo ha autorizzato strumenti, commit e aggiornamento selettivo del medesimo remoto.
+
+## Esito operativo verificato
+
+git-filter-repo **v2.47.0**, source `https://github.com/newren/git-filter-repo`, commit `6f79afc8c90c592a3052e6cc53c2ca8907515bca`, SHA-256 `67447413e273fc76809289111748870b6f6072f08b17efe94863a92d810b7d94`; installazione isolata, nessuna dipendenza Go aggiunta.
+
+Riscritti e confrontati **53 commit**, conservando tutti i parent, messaggi, autori, date e mode. Sette blob originali autorizzati: rimossi sei riferimenti home reali, 17 path temporanei del sistema e due path toolchain non necessari (**25 occorrenze nei blob originari**); tre dei riferimenti home erano costanti del test negativo, sostituite con `/workspace/quorumkv` senza modificare logica/assertion. Rimossi quattro path Finder e tutte le cinque versioni storiche. Tree finale uguale al tree atteso; nessun cambiamento a codice produttivo, codec, fixture, misure o policy.
+
+Filtro riproducibile: [history-privacy-filter-v1.py](../../scripts/history-privacy-filter-v1.py), whitelist per SHA originale; verificato byte per byte contro tutti i sette payload realmente applicati. File non autorizzati restituiti invariati; nessuna sostituzione globale. Eseguito nella sola clone privata con git-filter-repo, --no-fetch, --prune-empty never, --prune-degenerate never, --replace-refs delete-no-add, --preserve-commit-hashes, quattro --path espliciti e --invert-paths. Guardia fresh-clone rispettata con clone --no-local; nessun --force sul controllo locale. Mappa completa old→new verificata e conservata nel backup privato, digest nell’[evidenza finale](../measurements/final-history-verification-v1.json).
+
+| Gate | Esito | Durata |
+|---|---|---|
+| Go suite | PASS | 94.012s |
+| Race runtime/Raft/snapshot/checker | PASS | 86.078s |
+| Demo M16 D-01–D-09 | PASS | 15.180s |
+| vet | PASS | 1.009s |
+| build | PASS | 0.539s |
+| gofmt | PASS | 0.059s |
+| fixtures | PASS | 0.027s |
+| m15_statistics | PASS | 0.024s |
+| documentation | PASS | 0.093s |
+| modules | PASS | 0.007s |
+
+Suite completa senza esclusioni arbitrarie, race con casi snapshot effettivi, checker M14 e demo reale; nessun benchmark nuovo. Model PREFIX non esercitato resta INCONCLUSIVE e History PASS distinto; enumerazione namespace race storica90s resta TIMEOUT. Nessun processo residuo. Licenza Apache 2.0 byte-identica; fixture e tutti i valori sperimentali originali preservati. Comandi esatti, durate e risultati nel JSON evidenza.
+
+Remoto reale verificato: pubblico, solo main, zero tag/PR/fork, solo proprietario collaboratore, nessuna branch protection. Aggiornamento ancora pendente: nessuna dichiarazione anticipata di bonifica remota.
+
+Costo aggiuntivo **0 €**. Nessuna nuova milestone, funzionalità, migrazione, retention o GC runtime. Nessuna certificazione production-ready o fisica.
+
+## Registro storico conservato
 
 
 

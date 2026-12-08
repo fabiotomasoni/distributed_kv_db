@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/final-project-organization-review.md)
 
-**REV-013 — QUORUMKV — FINAL CLOSURE BLOCKED:** M01–M16 technical requirements verified and Apache 2.0 adopted; history privacy remains unresolved. [Final check](final-release-security-and-closure.md).
+**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.** [Evidence / Evidenze](final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
 
 REV-012. **A technical: READY. B organizational: READY WITH MINOR ACTIONS. C delivery: READY WITH MINOR ACTIONS.** No P0. One mandatory administrative remainder: review and manually record this audit and its small corrections in Git. M01–M16 technically complete within approved scopes; no new milestone or feature required.
 

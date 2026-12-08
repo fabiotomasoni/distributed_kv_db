@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "revision": "REV-015",
+  "status": "LOCAL HISTORY VERIFIED \u2014 REMOTE UPDATE PENDING",
+  "tool": {
+    "source": "https://github.com/newren/git-filter-repo",
+    "release": "v2.47.0",
+    "source_commit": "6f79afc8c90c592a3052e6cc53c2ca8907515bca",
+    "sha256": "67447413e273fc76809289111748870b6f6072f08b17efe94863a92d810b7d94",
+    "reported_version": "a40bce548d2c",
+    "isolated_install": true
+  },
+  "rewrite": {
+    "old_head": "b52def7f13d77abe35097333f41957c42a5421af",
+    "new_head": "00ac640ca8b36ab4145037492b9f287be951e7e2",
+    "commits": 53,
+    "tool": {
+      "source": "https://github.com/newren/git-filter-repo",
+      "release": "v2.47.0",
+      "source_commit": "6f79afc8c90c592a3052e6cc53c2ca8907515bca",
+      "sha256": "67447413e273fc76809289111748870b6f6072f08b17efe94863a92d810b7d94",
+      "reported_version": "a40bce548d2c",
+      "isolated_install": true
+    },
+    "callback_sha256": "85cd477eaad2582459bf60fc4a94fd42da8e63437f063bdf0c606ec80b8936d4",
+    "private_payload_count": 7,
+    "filter_exit_code": 0,
+    "fresh_clone_mode": "--no-local; original fresh-clone guard honored"
+  },
+  "commit_map_sha256": "da844a12d531ee00c4711f3b69321449fc694aa00147b669f3dc49c2265c34c8",
+  "commit_map_location": "private verified backup; no sensitive payload published",
+  "structural_verification": {
+    "status": "PASS",
+    "commits_verified": 53,
+    "commit_map_entries": 53,
+    "all_parent_links_preserved": true,
+    "all_author_committer_message_bytes_preserved": true,
+    "all_file_modes_preserved": true,
+    "only_authorized_blob_replacements": 7,
+    "finder_paths_removed": [
+      ".DS_Store",
+      "docs/.DS_Store",
+      "docs/it/.DS_Store",
+      "internal/.DS_Store"
+    ],
+    "final_tree_equal_to_expected": true,
+    "mapped_tree_content_checks": 48,
+    "license_identical": true
+  },
+  "privacy_verification": {
+    "status": "PASS",
+    "objects": {
+      "commit": 53,
+      "tree": 463,
+      "blob": 1628
+    },
+    "findings": [],
+    "binary_blobs": [],
+    "refs": [
+      "refs/heads/main 00ac640ca8b36ab4145037492b9f287be951e7e2 commit"
+    ],
+    "scope": "all reachable local refs, full text blobs/commit messages/tags; standard deliberate author attribution retained"
+  },
+  "removed_original_blob_occurrences": {
+    "home": 6,
+    "machine_temp": 17,
+    "toolchain_metadata": 2,
+    "finder_versions": 5,
+    "finder_paths": 4
+  },
+  "suite": {
+    "command": [
+      "go",
+      "test",
+      "-p=2",
+      "./...",
+      "-count=1",
+      "-timeout=120s"
+    ],
+    "exit_code": 0,
+    "seconds": 94.01221433299361,
+    "scope": "rewritten history"
+  },
+  "race": {
+    "command": [
+      "go",
+      "test",
+      "-race",
+      "-p=1",
+      "./internal/node",
+      "./internal/raft",
+      "./internal/snapshot",
+      "./internal/safetycheck",
+      "./cmd/quorumkv-check",
+      "-run",
+      "^(TestM16.*|TestM14ManagedFinalClosure|TestM15ManagedLifecycleResources|TestCompactionTrigger.*|TestLiveSwitchGuardAndDefaultDisabled|TestIsolatedCompactionRepeatedNonzeroBaseAndImmutableGenerations|TestGCIsolatedMutationAtUnlinkAndCancellation|TestCompactedGenerationCorruptionNeverFallsBackOrRepairsSource|TestExecution.*|TestHistoryFirstCompletedUnknownAndReduction|TestHistoryUnknownMayBeRequiredByLaterRead|TestDetailedAndExecutionDiagnosticInputs|TestSavedManifestReadOnlyAndInconclusiveExit|TestInvalidCheckerInput)$",
+      "-count=1",
+      "-timeout=90s"
+    ],
+    "exit_code": 0,
+    "seconds": 86.07827479194384,
+    "scope": "rewritten history, actual snapshot cases included"
+  },
+  "demo": {
+    "command": [
+      "python3",
+      "scripts/demo-m16.py",
+      "--output",
+      "/tmp/quorumkv-verified-rewrite-demo"
+    ],
+    "exit_code": 0,
+    "seconds": 15.180124874983449,
+    "scope": "rewritten history"
+  },
+  "demo_results": [
+    {
+      "id": "D-01",
+      "result": "PASS",
+      "seconds": 1.0757845420157537,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-02",
+      "result": "PASS",
+      "seconds": 1.4386534999939613,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-03",
+      "result": "PASS",
+      "seconds": 0.2887191250338219,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-04",
+      "result": "PASS",
+      "seconds": 0.4084558750037104,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-05",
+      "result": "PASS",
+      "seconds": 0.7533272500149906,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-07",
+      "result": "PASS",
+      "seconds": 0.314930040971376,
+      "profile": "three native managed v2 processes, product defaults, external network denied"
+    },
+    {
+      "id": "D-06",
+      "result": "PASS",
+      "seconds": 2.0259622909943573,
+      "profile": "real socket/WAL/API fault adapter; three services in one native test process"
+    },
+    {
+      "id": "D-08",
+      "result": "PASS",
+      "seconds": 2.1228721250081435,
+      "profile": "three owned native snapshot-recovery processes; actual crash/restart"
+    },
+    {
+      "id": "D-09",
+      "result": "PASS",
+      "seconds": 0.5448733330122195,
+      "profile": "deterministic real-core M12 model and independent history checker"
+    }
+  ],
+  "demo_diagnosis": {
+    "fence": null,
+    "gc_authorized": false,
+    "mode": "ready",
+    "ownership_verified": true,
+    "recovery_verified": true,
+    "roots_locked": 3,
+    "unpublished_control": false
+  },
+  "model_replay": {
+    "exit_code": 3,
+    "overall": "INCONCLUSIVE",
+    "history": "PASS",
+    "reason": "compacted prefix unexercised; independent history/core subchecks retain their own status"
+  },
+  "light_checks": {
+    "vet": {
+      "command": [
+        "go",
+        "vet",
+        "-p=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "seconds": 1.0092712909681723,
+      "status": "PASS"
+    },
+    "build": {
+      "command": [
+        "go",
+        "build",
+        "-p=1",
+        "./..."
+      ],
+      "exit_code": 0,
+      "seconds": 0.5388277499587275,
+      "status": "PASS"
+    },
+    "gofmt": {
+      "command": [
+        "gofmt",
+        "-l",
+        "cmd",
+        "internal"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0588338749948889,
+      "status": "PASS"
+    },
+    "fixtures": {
+      "command": [
+        "python3",
+        "docs/fixtures/verify_canonical_v1.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.02656729199225083,
+      "status": "PASS"
+    },
+    "m15_statistics": {
+      "command": [
+        "python3",
+        "scripts/verify-m15-results.py",
+        "docs/measurements/m15-baseline-v1.json"
+      ],
+      "exit_code": 0,
+      "seconds": 0.024013749964069575,
+      "status": "PASS"
+    },
+    "documentation": {
+      "command": [
+        "python3",
+        "scripts/verify-m16-docs.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.09329129196703434,
+      "status": "PASS",
+      "details": {
+        "version": 1,
+        "test": "T-027",
+        "language_pairs": 100,
+        "relative_links": 3326,
+        "non_mermaid_block_pairs": 64,
+        "diagram_pairs_structural_only": 9,
+        "historical_placeholder_equivalences": [
+          {
+            "file": "milestone-m13-operational-closure.md",
+            "block": 0,
+            "reason": "translated illustrative path/session placeholders only; source unchanged"
+          },
+          {
+            "file": "milestone-m13-operational-closure.md",
+            "block": 1,
+            "reason": "translated illustrative path/session placeholders only; source unchanged"
+          },
+          {
+            "file": "milestone-m13-operational-closure.md",
+            "block": 2,
+            "reason": "translated illustrative path/session placeholders only; source unchanged"
+          }
+        ],
+        "errors": [],
+        "result": "PASS",
+        "limits": "Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately."
+      }
+    },
+    "modules": {
+      "command": [
+        "go",
+        "list",
+        "-m",
+        "all"
+      ],
+      "exit_code": 0,
+      "seconds": 0.007230333052575588,
+      "status": "PASS"
+    }
+  },
+  "process_census": {
+    "status": "PASS",
+    "residual_server_test_processes": []
+  },
+  "remote_observed_before": {
+    "public": true,
+    "branches": [
+      "main"
+    ],
+    "initial_sha": "483b57953da10189a0f8c2198437b713ff51149b",
+    "tags": 0,
+    "prs": 0,
+    "forks": 0,
+    "collaborators": "owner only",
+    "protected": false
+  },
+  "remote_postcheck": null,
+  "historical_namespace_race": {
+    "status": "TIMEOUT",
+    "seconds": 90,
+    "not_rerun": true
+  },
+  "external_copies": "not claimed erased; platform internal objects/caches may persist",
+  "additional_euros": 0
+}

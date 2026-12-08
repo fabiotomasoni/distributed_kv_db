@@ -1,6 +1,6 @@
 # QuorumKV — Documentation / Documentazione
 
-**REV-013 — QUORUMKV — FINAL CLOSURE BLOCKED.** [Privacy e chiusura IT](it/final-release-security-and-closure.md) · [Privacy and closure EN](en/final-release-security-and-closure.md).
+**REV-015 — LOCAL HISTORY VERIFIED — REMOTE UPDATE PENDING.** [Evidence / Evidenze](en/final-release-security-and-closure.md). M01–M16 accepted within documented scope / accettate nel perimetro documentato.
 
 **Stato corrente / Current state — REV-012: M01–M16 COMPLETED nei perimetri documentati / within documented scopes.** [M16 IT](it/milestone-m16-acceptance.md) · [M16 EN](en/milestone-m16-acceptance.md). Le sezioni datate seguenti conservano la storia / Dated sections below retain historical outcomes.
 GC runtime disabilitata / Runtime GC disabled.
