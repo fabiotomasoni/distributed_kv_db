@@ -1,5 +1,8 @@
 # QuorumKV — Documentation / Documentazione
 
+**Stato corrente / Current state — 8 December / dicembre 2026: M01–M16 COMPLETED nei perimetri documentati / within documented scopes.** [M16 IT](it/milestone-m16-acceptance.md) · [M16 EN](en/milestone-m16-acceptance.md). Le sezioni datate seguenti conservano la storia / Dated sections below retain historical outcomes.
+GC runtime disabilitata / Runtime GC disabled.
+
 **M01–M12 COMPLETED — 29 November / novembre 2026. M13 PARTIALLY COMPLETED: A–F verified within their scope / A–F verificate nel rispettivo perimetro. InstallSnapshot requires explicit F startup / richiede avvio F esplicito. Automatic compaction and GC disabled / disabilitati.**
 
 [Italiano: documentazione completa](it/README.md) · [English: complete documentation](en/README.md)

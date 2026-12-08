@@ -1,0 +1,3915 @@
+{
+  "version": 1,
+  "baseline_git": "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+  "source_demo": "private local run; raw WAL/snapshots remain outside repository",
+  "demo": {
+    "version": 1,
+    "git": "a06fa227d2d520fa1c5da9b7d1681711fab107ae",
+    "seed": 7,
+    "toolchain": "go version go1.27.4 darwin/arm64",
+    "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131",
+    "experiments": [
+      {
+        "id": "D-01",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 0.8598079169751145,
+        "history": [],
+        "status": [
+          {
+            "commit_index": "0",
+            "last_applied": "0",
+            "node_id": "n1",
+            "role": "follower",
+            "term": "1"
+          },
+          {
+            "commit_index": "1",
+            "last_applied": "1",
+            "node_id": "n2",
+            "role": "leader",
+            "term": "1"
+          },
+          {
+            "commit_index": "0",
+            "last_applied": "0",
+            "node_id": "n3",
+            "role": "follower",
+            "term": "1"
+          }
+        ],
+        "resources": {
+          "at": 415697.853838208,
+          "processes": [
+            {
+              "pid": 12538,
+              "rss_bytes": 15466496,
+              "ps_lifetime_cpu_percent": 2.6,
+              "cpu_seconds": 0.06
+            },
+            {
+              "pid": 12539,
+              "rss_bytes": 16547840,
+              "ps_lifetime_cpu_percent": 3.9,
+              "cpu_seconds": 0.05
+            },
+            {
+              "pid": 12540,
+              "rss_bytes": 15106048,
+              "ps_lifetime_cpu_percent": 2.5,
+              "cpu_seconds": 0.03
+            }
+          ],
+          "disk": {
+            "logical": 4219,
+            "allocated": 61440,
+            "wal": 883,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 1446,
+                "allocated": 20480,
+                "wal": 334,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 1490,
+                "allocated": 20480,
+                "wal": 378,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 1283,
+                "allocated": 20480,
+                "wal": 171,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 0,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 0,
+              "goroutines": 14,
+              "heap_bytes": 2042232,
+              "last_log_index": 1,
+              "leader_id": "n2",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n1",
+              "observations": {
+                "counters": {
+                  "recovered": 1
+                },
+                "durations": {
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      203
+                    ]
+                  },
+                  "sync": {
+                    "count": 2,
+                    "samples_us": [
+                      4697,
+                      4700
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 1,
+              "wal_bytes": 334
+            },
+            {
+              "applied_index": 1,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 1,
+              "goroutines": 17,
+              "heap_bytes": 2855576,
+              "last_log_index": 1,
+              "leader_id": "n2",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "n1",
+                  "NextIndex": 2,
+                  "MatchIndex": 1
+                },
+                {
+                  "ID": "n2",
+                  "NextIndex": 2,
+                  "MatchIndex": 1
+                },
+                {
+                  "ID": "n3",
+                  "NextIndex": 1,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "applied": 1,
+                  "election_started": 1,
+                  "leader_changes": 1,
+                  "recovered": 1,
+                  "rpc_sent": 5
+                },
+                "durations": {
+                  "apply": {
+                    "count": 1,
+                    "samples_us": [
+                      1
+                    ]
+                  },
+                  "election": {
+                    "count": 1,
+                    "samples_us": [
+                      134412
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      58
+                    ]
+                  },
+                  "rpc": {
+                    "count": 5,
+                    "samples_us": [
+                      6586,
+                      9612,
+                      440,
+                      687,
+                      5595
+                    ]
+                  },
+                  "sync": {
+                    "count": 3,
+                    "samples_us": [
+                      5529,
+                      7256,
+                      3571
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "leader",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 1,
+              "wal_bytes": 378
+            },
+            {
+              "applied_index": 0,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 0,
+              "goroutines": 14,
+              "heap_bytes": 1705320,
+              "last_log_index": 0,
+              "leader_id": "n2",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "recovered": 1
+                },
+                "durations": {
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      66
+                    ]
+                  },
+                  "sync": {
+                    "count": 1,
+                    "samples_us": [
+                      8365
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 1,
+              "wal_bytes": 171
+            }
+          ]
+        },
+        "detail": {
+          "leader": 1,
+          "configurations": [
+            {
+              "config_version": 2,
+              "cluster_id": "22222222222222222222222222222222",
+              "node_id": "n1",
+              "client_addr": "127.0.0.1:56240",
+              "peer_addr": "127.0.0.1:56241",
+              "data_dir": "/private/tmp/quorumkv-m16-resumed-final/managed/cluster/n1",
+              "members": [
+                {
+                  "id": "n1",
+                  "client": "127.0.0.1:56240",
+                  "peer": "127.0.0.1:56241"
+                },
+                {
+                  "id": "n2",
+                  "client": "127.0.0.1:56242",
+                  "peer": "127.0.0.1:56243"
+                },
+                {
+                  "id": "n3",
+                  "client": "127.0.0.1:56244",
+                  "peer": "127.0.0.1:56245"
+                }
+              ],
+              "max_logical_bytes": 4194304,
+              "max_keys": 10000,
+              "max_sessions": 1024,
+              "heartbeat_ms": 100,
+              "election_min_ms": 600,
+              "election_max_ms": 1000,
+              "application_version": 2
+            },
+            {
+              "config_version": 2,
+              "cluster_id": "22222222222222222222222222222222",
+              "node_id": "n2",
+              "client_addr": "127.0.0.1:56242",
+              "peer_addr": "127.0.0.1:56243",
+              "data_dir": "/private/tmp/quorumkv-m16-resumed-final/managed/cluster/n2",
+              "members": [
+                {
+                  "id": "n1",
+                  "client": "127.0.0.1:56240",
+                  "peer": "127.0.0.1:56241"
+                },
+                {
+                  "id": "n2",
+                  "client": "127.0.0.1:56242",
+                  "peer": "127.0.0.1:56243"
+                },
+                {
+                  "id": "n3",
+                  "client": "127.0.0.1:56244",
+                  "peer": "127.0.0.1:56245"
+                }
+              ],
+              "max_logical_bytes": 4194304,
+              "max_keys": 10000,
+              "max_sessions": 1024,
+              "heartbeat_ms": 100,
+              "election_min_ms": 600,
+              "election_max_ms": 1000,
+              "application_version": 2
+            },
+            {
+              "config_version": 2,
+              "cluster_id": "22222222222222222222222222222222",
+              "node_id": "n3",
+              "client_addr": "127.0.0.1:56244",
+              "peer_addr": "127.0.0.1:56245",
+              "data_dir": "/private/tmp/quorumkv-m16-resumed-final/managed/cluster/n3",
+              "members": [
+                {
+                  "id": "n1",
+                  "client": "127.0.0.1:56240",
+                  "peer": "127.0.0.1:56241"
+                },
+                {
+                  "id": "n2",
+                  "client": "127.0.0.1:56242",
+                  "peer": "127.0.0.1:56243"
+                },
+                {
+                  "id": "n3",
+                  "client": "127.0.0.1:56244",
+                  "peer": "127.0.0.1:56245"
+                }
+              ],
+              "max_logical_bytes": 4194304,
+              "max_keys": 10000,
+              "max_sessions": 1024,
+              "heartbeat_ms": 100,
+              "election_min_ms": 600,
+              "election_max_ms": 1000,
+              "application_version": 2
+            }
+          ],
+          "incarnations": [
+            {
+              "node": 0,
+              "pid": 12538,
+              "startup_replay_seconds": 0.0661661250051111
+            },
+            {
+              "node": 1,
+              "pid": 12539,
+              "startup_replay_seconds": 0.03393437498016283
+            },
+            {
+              "node": 2,
+              "pid": 12540,
+              "startup_replay_seconds": 0.0322068749810569
+            }
+          ]
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-02",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 1.2039476670324802,
+        "history": [
+          {
+            "node": 1,
+            "operation": "put",
+            "command": {
+              "key": "config/theme",
+              "value_b64": "QQ==",
+              "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sequence": 1
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "8f53f4f85f09836f6997ce79cba3cad3-29",
+              "outcome": "completed",
+              "index": "2",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415697.855423,
+            "return_monotonic": 415697.884564166,
+            "latency_seconds": 0.0291413749800995
+          },
+          {
+            "node": 1,
+            "operation": "get",
+            "command": {
+              "key": "config/theme"
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "8f53f4f85f09836f6997ce79cba3cad3-30",
+              "outcome": "completed",
+              "index": "3",
+              "exists": true,
+              "value_b64": "QQ=="
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415697.884581958,
+            "return_monotonic": 415697.911639583,
+            "latency_seconds": 0.027057875005993992
+          },
+          {
+            "node": 2,
+            "operation": "get",
+            "command": {
+              "key": "config/theme"
+            },
+            "response": {
+              "code": "NOT_LEADER",
+              "request_id": "8dc7029c35a40553a3c1eaa6adcbcbea-28",
+              "outcome": "not_admitted",
+              "leader_id": "n2",
+              "leader_url": "http://127.0.0.1:56242"
+            },
+            "http_status": 503,
+            "invoke_monotonic": 415697.911658416,
+            "return_monotonic": 415697.912123333,
+            "latency_seconds": 0.0004650420160032809
+          }
+        ],
+        "status": [
+          {
+            "commit_index": "3",
+            "last_applied": "3",
+            "node_id": "n1",
+            "role": "leader",
+            "term": "2"
+          },
+          {
+            "commit_index": "3",
+            "last_applied": "3",
+            "node_id": "n2",
+            "role": "follower",
+            "term": "2"
+          },
+          {
+            "commit_index": "3",
+            "last_applied": "3",
+            "node_id": "n3",
+            "role": "follower",
+            "term": "2"
+          }
+        ],
+        "resources": {
+          "at": 415699.06926825,
+          "processes": [
+            {
+              "pid": 12547,
+              "rss_bytes": 16007168,
+              "ps_lifetime_cpu_percent": 1.0,
+              "cpu_seconds": 0.04
+            },
+            {
+              "pid": 12548,
+              "rss_bytes": 15302656,
+              "ps_lifetime_cpu_percent": 1.5,
+              "cpu_seconds": 0.03
+            },
+            {
+              "pid": 12549,
+              "rss_bytes": 15204352,
+              "ps_lifetime_cpu_percent": 1.5,
+              "cpu_seconds": 0.03
+            }
+          ],
+          "disk": {
+            "logical": 6411,
+            "allocated": 61440,
+            "wal": 3075,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 2287,
+                "allocated": 20480,
+                "wal": 1175,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 2124,
+                "allocated": 20480,
+                "wal": 1012,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 2000,
+                "allocated": 20480,
+                "wal": 888,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 3,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 3,
+              "goroutines": 17,
+              "heap_bytes": 2243240,
+              "last_log_index": 4,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "n1",
+                  "NextIndex": 5,
+                  "MatchIndex": 4
+                },
+                {
+                  "ID": "n2",
+                  "NextIndex": 4,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "n3",
+                  "NextIndex": 5,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n1",
+              "observations": {
+                "counters": {
+                  "election_started": 1,
+                  "leader_changes": 1,
+                  "recovered": 1,
+                  "rpc_sent": 3
+                },
+                "durations": {
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      189
+                    ]
+                  },
+                  "rpc": {
+                    "count": 3,
+                    "samples_us": [
+                      5029,
+                      8502,
+                      446
+                    ]
+                  },
+                  "sync": {
+                    "count": 2,
+                    "samples_us": [
+                      4528,
+                      7515
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "leader",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1175
+            },
+            {
+              "applied_index": 3,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 3,
+              "goroutines": 14,
+              "heap_bytes": 1818536,
+              "last_log_index": 3,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "recovered": 1
+                },
+                "durations": {
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      173
+                    ]
+                  },
+                  "sync": {
+                    "count": 1,
+                    "samples_us": [
+                      3582
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1012
+            },
+            {
+              "applied_index": 3,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 3,
+              "goroutines": 14,
+              "heap_bytes": 1778864,
+              "last_log_index": 3,
+              "leader_id": "",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "recovered": 1
+                },
+                "durations": {
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      154
+                    ]
+                  },
+                  "sync": {
+                    "count": 1,
+                    "samples_us": [
+                      7513
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 888
+            }
+          ]
+        },
+        "detail": {
+          "aligned_before_stop": [
+            {
+              "commit_index": "3",
+              "last_applied": "3",
+              "node_id": "n1",
+              "role": "follower",
+              "term": "1"
+            },
+            {
+              "commit_index": "3",
+              "last_applied": "3",
+              "node_id": "n2",
+              "role": "leader",
+              "term": "1"
+            },
+            {
+              "commit_index": "3",
+              "last_applied": "3",
+              "node_id": "n3",
+              "role": "follower",
+              "term": "1"
+            }
+          ],
+          "expected_value_b64": "QQ==",
+          "offline_canonical_state_and_session_proof": {
+            "canonical_state_sha256": [
+              "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1",
+              "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1",
+              "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1"
+            ],
+            "checkpoint": [
+              3,
+              3,
+              3
+            ],
+            "experiment": "D-02",
+            "known_value": "A",
+            "profile": "validated recovery of actual stopped managed native roots under their existing lease/LOCK; complete WAL fixture",
+            "state_and_sessions_equal": true,
+            "status": "PASS"
+          }
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-03",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 0.4033961669774726,
+        "history": [
+          {
+            "node": 0,
+            "operation": "put",
+            "command": {
+              "key": "config/theme",
+              "value_b64": "Qg==",
+              "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sequence": 2
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "46620b4fd4ae83bf56d9cbd4555769e6-25",
+              "outcome": "completed",
+              "index": "5",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415699.075037208,
+            "return_monotonic": 415699.205855666,
+            "latency_seconds": 0.13081920804688707
+          },
+          {
+            "node": 0,
+            "operation": "get",
+            "command": {
+              "key": "config/theme"
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "46620b4fd4ae83bf56d9cbd4555769e6-30",
+              "outcome": "completed",
+              "index": "6",
+              "exists": true,
+              "value_b64": "Qg=="
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415699.332741833,
+            "return_monotonic": 415699.350690166,
+            "latency_seconds": 0.017948457971215248
+          }
+        ],
+        "status": [
+          {
+            "commit_index": "6",
+            "last_applied": "6",
+            "node_id": "n1",
+            "role": "leader",
+            "term": "2"
+          },
+          {
+            "commit_index": "6",
+            "last_applied": "6",
+            "node_id": "n2",
+            "role": "follower",
+            "term": "2"
+          },
+          {
+            "commit_index": "6",
+            "last_applied": "6",
+            "node_id": "n3",
+            "role": "follower",
+            "term": "2"
+          }
+        ],
+        "resources": {
+          "at": 415699.484716666,
+          "processes": [
+            {
+              "pid": 12547,
+              "rss_bytes": 19070976,
+              "ps_lifetime_cpu_percent": 4.3,
+              "cpu_seconds": 0.06
+            },
+            {
+              "pid": 12549,
+              "rss_bytes": 18563072,
+              "ps_lifetime_cpu_percent": 4.4,
+              "cpu_seconds": 0.05
+            },
+            {
+              "pid": 12551,
+              "rss_bytes": 17596416,
+              "ps_lifetime_cpu_percent": 5.5,
+              "cpu_seconds": 0.05
+            }
+          ],
+          "disk": {
+            "logical": 8163,
+            "allocated": 61440,
+            "wal": 4827,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 2845,
+                "allocated": 20480,
+                "wal": 1733,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 2721,
+                "allocated": 20480,
+                "wal": 1609,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 2597,
+                "allocated": 20480,
+                "wal": 1485,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 6,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 6,
+              "goroutines": 17,
+              "heap_bytes": 2196272,
+              "last_log_index": 6,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "n1",
+                  "NextIndex": 7,
+                  "MatchIndex": 6
+                },
+                {
+                  "ID": "n2",
+                  "NextIndex": 7,
+                  "MatchIndex": 6
+                },
+                {
+                  "ID": "n3",
+                  "NextIndex": 7,
+                  "MatchIndex": 6
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n1",
+              "observations": {
+                "counters": {
+                  "applied": 3,
+                  "client_completed": 2,
+                  "election_started": 1,
+                  "leader_changes": 1,
+                  "recovered": 1,
+                  "rpc_failed": 2,
+                  "rpc_sent": 13
+                },
+                "durations": {
+                  "apply": {
+                    "count": 3,
+                    "samples_us": [
+                      1,
+                      119,
+                      1
+                    ]
+                  },
+                  "election": {
+                    "count": 1,
+                    "samples_us": [
+                      185758
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      189
+                    ]
+                  },
+                  "request": {
+                    "count": 2,
+                    "samples_us": [
+                      129972,
+                      17659
+                    ]
+                  },
+                  "rpc": {
+                    "count": 13,
+                    "samples_us": [
+                      5029,
+                      8502,
+                      446,
+                      314,
+                      475,
+                      475,
+                      5966,
+                      4799,
+                      12811,
+                      4072,
+                      7919,
+                      5082,
+                      5065
+                    ]
+                  },
+                  "sync": {
+                    "count": 6,
+                    "samples_us": [
+                      4528,
+                      7515,
+                      4118,
+                      4186,
+                      3810,
+                      7704
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "leader",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1733
+            },
+            {
+              "applied_index": 6,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 6,
+              "goroutines": 14,
+              "heap_bytes": 1069624,
+              "last_log_index": 6,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "applied": 3,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 3,
+                    "samples_us": [
+                      0,
+                      68,
+                      2
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      154
+                    ]
+                  },
+                  "sync": {
+                    "count": 5,
+                    "samples_us": [
+                      7513,
+                      4723,
+                      4347,
+                      7470,
+                      4462
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1485
+            },
+            {
+              "applied_index": 6,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 6,
+              "goroutines": 14,
+              "heap_bytes": 687672,
+              "last_log_index": 6,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "applied": 3,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 3,
+                    "samples_us": [
+                      0,
+                      38,
+                      4
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      235
+                    ]
+                  },
+                  "sync": {
+                    "count": 4,
+                    "samples_us": [
+                      7966,
+                      4152,
+                      3644,
+                      4456
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1609
+            }
+          ]
+        },
+        "detail": {
+          "stopped_pid": 12548,
+          "follower": 1,
+          "catchup_seconds": 0.2686732080182992,
+          "aligned": [
+            {
+              "commit_index": "5",
+              "last_applied": "5",
+              "node_id": "n1",
+              "role": "leader",
+              "term": "2"
+            },
+            {
+              "commit_index": "5",
+              "last_applied": "5",
+              "node_id": "n2",
+              "role": "follower",
+              "term": "2"
+            },
+            {
+              "commit_index": "5",
+              "last_applied": "5",
+              "node_id": "n3",
+              "role": "follower",
+              "term": "2"
+            }
+          ]
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-04",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 0.4121664170525037,
+        "history": [
+          {
+            "node": 0,
+            "operation": "put",
+            "command": {
+              "key": "config/theme",
+              "value_b64": "Qw==",
+              "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sequence": 3
+            },
+            "response": {
+              "outcome": "unknown",
+              "transport_error": "TimeoutError"
+            },
+            "invoke_monotonic": 415699.498261416,
+            "return_monotonic": 415699.900080708,
+            "latency_seconds": 0.40182075003394857
+          },
+          {
+            "node": 0,
+            "operation": "get",
+            "command": {
+              "key": "config/theme"
+            },
+            "response": {
+              "outcome": "unknown",
+              "transport_error": "ConnectionRefusedError"
+            },
+            "invoke_monotonic": 415699.90045675,
+            "return_monotonic": 415699.901084666,
+            "latency_seconds": 0.0006285000126808882
+          }
+        ],
+        "status": [
+          {
+            "commit_index": "6",
+            "last_applied": "6",
+            "node_id": "n2",
+            "role": "follower",
+            "term": "2"
+          },
+          {
+            "commit_index": "6",
+            "last_applied": "6",
+            "node_id": "n3",
+            "role": "follower",
+            "term": "2"
+          }
+        ],
+        "resources": {
+          "at": 415699.912500041,
+          "processes": [
+            {
+              "pid": 12549,
+              "rss_bytes": 18612224,
+              "ps_lifetime_cpu_percent": 1.4,
+              "cpu_seconds": 0.05
+            },
+            {
+              "pid": 12551,
+              "rss_bytes": 17842176,
+              "ps_lifetime_cpu_percent": 1.7,
+              "cpu_seconds": 0.05
+            }
+          ],
+          "disk": {
+            "logical": 9029,
+            "allocated": 61440,
+            "wal": 5693,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 3163,
+                "allocated": 20480,
+                "wal": 2051,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 2995,
+                "allocated": 20480,
+                "wal": 1883,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 2871,
+                "allocated": 20480,
+                "wal": 1759,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 6,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 6,
+              "goroutines": 13,
+              "heap_bytes": 1433248,
+              "last_log_index": 7,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "applied": 3,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 3,
+                    "samples_us": [
+                      0,
+                      68,
+                      2
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      154
+                    ]
+                  },
+                  "sync": {
+                    "count": 6,
+                    "samples_us": [
+                      7513,
+                      4723,
+                      4347,
+                      7470,
+                      4462,
+                      7375
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1759
+            },
+            {
+              "applied_index": 6,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 6,
+              "goroutines": 13,
+              "heap_bytes": 1060840,
+              "last_log_index": 7,
+              "leader_id": "n1",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "applied": 3,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 3,
+                    "samples_us": [
+                      0,
+                      38,
+                      4
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      235
+                    ]
+                  },
+                  "sync": {
+                    "count": 5,
+                    "samples_us": [
+                      7966,
+                      4152,
+                      3644,
+                      4456,
+                      3390
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 2,
+              "wal_bytes": 1883
+            }
+          ]
+        },
+        "detail": {
+          "old_node": 0,
+          "old_pid": 12547,
+          "backend_receipt_not_client_ack": {
+            "code": "OK",
+            "request_id": "46620b4fd4ae83bf56d9cbd4555769e6-38",
+            "outcome": "completed",
+            "index": "7",
+            "applied": true
+          },
+          "pending_timeout": {
+            "outcome": "unknown",
+            "transport_error": "TimeoutError"
+          },
+          "post_stop_transport": {
+            "outcome": "unknown",
+            "transport_error": "ConnectionRefusedError"
+          },
+          "fault": "test-only client proxy retains an actual completed backend reply across leader stop; no fabricated KV response"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-05",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 0.5009513749973848,
+        "history": [
+          {
+            "node": 2,
+            "operation": "put",
+            "command": {
+              "key": "config/theme",
+              "value_b64": "Qw==",
+              "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sequence": 3
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-46",
+              "outcome": "completed",
+              "index": "7",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415700.238528125,
+            "return_monotonic": 415700.260732041,
+            "latency_seconds": 0.022204291017260402
+          }
+        ],
+        "status": [
+          {
+            "commit_index": "9",
+            "last_applied": "9",
+            "node_id": "n1",
+            "role": "follower",
+            "term": "3"
+          },
+          {
+            "commit_index": "9",
+            "last_applied": "9",
+            "node_id": "n2",
+            "role": "follower",
+            "term": "3"
+          },
+          {
+            "commit_index": "9",
+            "last_applied": "9",
+            "node_id": "n3",
+            "role": "leader",
+            "term": "3"
+          }
+        ],
+        "resources": {
+          "at": 415700.509290791,
+          "processes": [
+            {
+              "pid": 12549,
+              "rss_bytes": 19447808,
+              "ps_lifetime_cpu_percent": 4.5,
+              "cpu_seconds": 0.08
+            },
+            {
+              "pid": 12551,
+              "rss_bytes": 18038784,
+              "ps_lifetime_cpu_percent": 2.9,
+              "cpu_seconds": 0.07
+            },
+            {
+              "pid": 12554,
+              "rss_bytes": 16482304,
+              "ps_lifetime_cpu_percent": 3.0,
+              "cpu_seconds": 0.04
+            }
+          ],
+          "disk": {
+            "logical": 10452,
+            "allocated": 61440,
+            "wal": 7116,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 3596,
+                "allocated": 20480,
+                "wal": 2484,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 3428,
+                "allocated": 20480,
+                "wal": 2316,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 3428,
+                "allocated": 20480,
+                "wal": 2316,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 9,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 9,
+              "goroutines": 17,
+              "heap_bytes": 1279216,
+              "last_log_index": 9,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "n1",
+                  "NextIndex": 10,
+                  "MatchIndex": 9
+                },
+                {
+                  "ID": "n2",
+                  "NextIndex": 10,
+                  "MatchIndex": 9
+                },
+                {
+                  "ID": "n3",
+                  "NextIndex": 10,
+                  "MatchIndex": 9
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "applied": 6,
+                  "client_completed": 1,
+                  "dedup_hits": 1,
+                  "election_started": 1,
+                  "leader_changes": 1,
+                  "recovered": 1,
+                  "rpc_failed": 1,
+                  "rpc_sent": 8
+                },
+                "durations": {
+                  "apply": {
+                    "count": 6,
+                    "samples_us": [
+                      0,
+                      68,
+                      2,
+                      127,
+                      0,
+                      57
+                    ]
+                  },
+                  "election": {
+                    "count": 1,
+                    "samples_us": [
+                      59812
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      154
+                    ]
+                  },
+                  "request": {
+                    "count": 1,
+                    "samples_us": [
+                      21606
+                    ]
+                  },
+                  "rpc": {
+                    "count": 8,
+                    "samples_us": [
+                      642,
+                      4869,
+                      345,
+                      4945,
+                      4666,
+                      8528,
+                      666,
+                      9963
+                    ]
+                  },
+                  "sync": {
+                    "count": 10,
+                    "samples_us": [
+                      7513,
+                      4723,
+                      4347,
+                      7470,
+                      4462,
+                      7375,
+                      5627,
+                      3628,
+                      4271,
+                      3704
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "leader",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 2316
+            },
+            {
+              "applied_index": 9,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 9,
+              "goroutines": 14,
+              "heap_bytes": 3034712,
+              "last_log_index": 9,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "applied": 6,
+                  "dedup_hits": 1,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 6,
+                    "samples_us": [
+                      0,
+                      38,
+                      4,
+                      52,
+                      0,
+                      22
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      235
+                    ]
+                  },
+                  "sync": {
+                    "count": 8,
+                    "samples_us": [
+                      7966,
+                      4152,
+                      3644,
+                      4456,
+                      3390,
+                      3904,
+                      4196,
+                      8158
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 2316
+            },
+            {
+              "applied_index": 9,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 9,
+              "goroutines": 14,
+              "heap_bytes": 2856208,
+              "last_log_index": 9,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n1",
+              "observations": {
+                "counters": {
+                  "applied": 2,
+                  "dedup_hits": 1,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 2,
+                    "samples_us": [
+                      1,
+                      120
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      403
+                    ]
+                  },
+                  "sync": {
+                    "count": 3,
+                    "samples_us": [
+                      4049,
+                      4845,
+                      3831
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 2484
+            }
+          ]
+        },
+        "detail": {
+          "successor": 2,
+          "resumption_seconds": 0.742792958044447,
+          "original_retry_index": "7",
+          "aligned": [
+            {
+              "commit_index": "9",
+              "last_applied": "9",
+              "node_id": "n1",
+              "role": "follower",
+              "term": "3"
+            },
+            {
+              "commit_index": "9",
+              "last_applied": "9",
+              "node_id": "n2",
+              "role": "follower",
+              "term": "3"
+            },
+            {
+              "commit_index": "9",
+              "last_applied": "9",
+              "node_id": "n3",
+              "role": "leader",
+              "term": "3"
+            }
+          ]
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-07",
+        "profile": "three native managed v2 processes, product defaults, external network denied",
+        "seconds": 0.29773150000255555,
+        "history": [
+          {
+            "node": 2,
+            "operation": "put",
+            "command": {
+              "key": "stock/pen",
+              "value_b64": "MTI=",
+              "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "sequence": 4
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-56",
+              "outcome": "completed",
+              "index": "10",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415700.510696625,
+            "return_monotonic": 415700.529532083,
+            "latency_seconds": 0.018835708033293486
+          },
+          {
+            "node": 2,
+            "operation": "cas",
+            "command": {
+              "key": "stock/pen",
+              "expected": {
+                "exists": true,
+                "value_b64": "MTI="
+              },
+              "new_value_b64": "MTE=",
+              "client_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "sequence": 1
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-57",
+              "outcome": "completed",
+              "index": "11",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415700.52980575,
+            "return_monotonic": 415700.561186,
+            "latency_seconds": 0.03138041601050645
+          },
+          {
+            "node": 2,
+            "operation": "cas",
+            "command": {
+              "key": "stock/pen",
+              "expected": {
+                "exists": true,
+                "value_b64": "MTI="
+              },
+              "new_value_b64": "MTA=",
+              "client_id": "cccccccccccccccccccccccccccccccc",
+              "sequence": 1
+            },
+            "response": {
+              "code": "COMPARE_FAILED",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-58",
+              "outcome": "completed",
+              "index": "12",
+              "applied": false
+            },
+            "http_status": 409,
+            "invoke_monotonic": 415700.529977333,
+            "return_monotonic": 415700.663355416,
+            "latency_seconds": 0.1333786670002155
+          },
+          {
+            "node": 2,
+            "operation": "cas",
+            "command": {
+              "key": "stock/pen",
+              "expected": {
+                "exists": true,
+                "value_b64": "MTI="
+              },
+              "new_value_b64": "MTE=",
+              "client_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+              "sequence": 1
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-59",
+              "outcome": "completed",
+              "index": "11",
+              "applied": true
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415700.663542,
+            "return_monotonic": 415700.690779208,
+            "latency_seconds": 0.027237500005867332
+          },
+          {
+            "node": 2,
+            "operation": "get",
+            "command": {
+              "key": "stock/pen"
+            },
+            "response": {
+              "code": "OK",
+              "request_id": "deb7196361947ed5c3a00d4597b35d7e-60",
+              "outcome": "completed",
+              "index": "14",
+              "exists": true,
+              "value_b64": "MTE="
+            },
+            "http_status": 200,
+            "invoke_monotonic": 415700.690800666,
+            "return_monotonic": 415700.718031333,
+            "latency_seconds": 0.027230874984525144
+          }
+        ],
+        "status": [
+          {
+            "commit_index": "14",
+            "last_applied": "14",
+            "node_id": "n1",
+            "role": "follower",
+            "term": "3"
+          },
+          {
+            "commit_index": "14",
+            "last_applied": "14",
+            "node_id": "n2",
+            "role": "follower",
+            "term": "3"
+          },
+          {
+            "commit_index": "14",
+            "last_applied": "14",
+            "node_id": "n3",
+            "role": "leader",
+            "term": "3"
+          }
+        ],
+        "resources": {
+          "at": 415700.816140791,
+          "processes": [
+            {
+              "pid": 12549,
+              "rss_bytes": 19890176,
+              "ps_lifetime_cpu_percent": 8.7,
+              "cpu_seconds": 0.12
+            },
+            {
+              "pid": 12551,
+              "rss_bytes": 19136512,
+              "ps_lifetime_cpu_percent": 7.1,
+              "cpu_seconds": 0.1
+            },
+            {
+              "pid": 12554,
+              "rss_bytes": 19120128,
+              "ps_lifetime_cpu_percent": 9.4,
+              "cpu_seconds": 0.08
+            }
+          ],
+          "disk": {
+            "logical": 15438,
+            "allocated": 65536,
+            "wal": 12102,
+            "snapshot": 966,
+            "nodes": {
+              "n1": {
+                "logical": 5258,
+                "allocated": 24576,
+                "wal": 4146,
+                "snapshot": 322
+              },
+              "n2": {
+                "logical": 5090,
+                "allocated": 20480,
+                "wal": 3978,
+                "snapshot": 322
+              },
+              "n3": {
+                "logical": 5090,
+                "allocated": 20480,
+                "wal": 3978,
+                "snapshot": 322
+              }
+            }
+          },
+          "metrics": [
+            {
+              "applied_index": 14,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 14,
+              "goroutines": 17,
+              "heap_bytes": 746176,
+              "last_log_index": 14,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "n1",
+                  "NextIndex": 15,
+                  "MatchIndex": 14
+                },
+                {
+                  "ID": "n2",
+                  "NextIndex": 15,
+                  "MatchIndex": 14
+                },
+                {
+                  "ID": "n3",
+                  "NextIndex": 15,
+                  "MatchIndex": 14
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n3",
+              "observations": {
+                "counters": {
+                  "applied": 11,
+                  "client_completed": 6,
+                  "dedup_hits": 2,
+                  "election_started": 1,
+                  "leader_changes": 1,
+                  "recovered": 1,
+                  "rpc_failed": 1,
+                  "rpc_sent": 20
+                },
+                "durations": {
+                  "apply": {
+                    "count": 11,
+                    "samples_us": [
+                      0,
+                      68,
+                      2,
+                      127,
+                      0,
+                      57,
+                      61,
+                      88,
+                      74,
+                      47,
+                      1
+                    ]
+                  },
+                  "election": {
+                    "count": 1,
+                    "samples_us": [
+                      59812
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      154
+                    ]
+                  },
+                  "request": {
+                    "count": 6,
+                    "samples_us": [
+                      21606,
+                      18469,
+                      30895,
+                      132829,
+                      26767,
+                      26712
+                    ]
+                  },
+                  "rpc": {
+                    "count": 20,
+                    "samples_us": [
+                      642,
+                      4869,
+                      345,
+                      4945,
+                      4666,
+                      8528,
+                      666,
+                      9963,
+                      4917,
+                      8984,
+                      16167,
+                      20127,
+                      9857,
+                      13640,
+                      12325,
+                      16086,
+                      12260,
+                      15946,
+                      5100,
+                      8759
+                    ]
+                  },
+                  "sync": {
+                    "count": 20,
+                    "samples_us": [
+                      7513,
+                      4723,
+                      4347,
+                      7470,
+                      4462,
+                      7375,
+                      5627,
+                      3628,
+                      4271,
+                      3704,
+                      3647,
+                      7828,
+                      4247,
+                      10767,
+                      7749,
+                      7283,
+                      3477,
+                      7386,
+                      3286,
+                      7716
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "leader",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 3978
+            },
+            {
+              "applied_index": 14,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 14,
+              "goroutines": 14,
+              "heap_bytes": 596472,
+              "last_log_index": 14,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n2",
+              "observations": {
+                "counters": {
+                  "applied": 11,
+                  "dedup_hits": 2,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 11,
+                    "samples_us": [
+                      0,
+                      38,
+                      4,
+                      52,
+                      0,
+                      22,
+                      55,
+                      216,
+                      89,
+                      56,
+                      0
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      235
+                    ]
+                  },
+                  "sync": {
+                    "count": 18,
+                    "samples_us": [
+                      7966,
+                      4152,
+                      3644,
+                      4456,
+                      3390,
+                      3904,
+                      4196,
+                      8158,
+                      8498,
+                      7566,
+                      12037,
+                      4735,
+                      3898,
+                      7460,
+                      8058,
+                      7633,
+                      7882,
+                      8295
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 3978
+            },
+            {
+              "applied_index": 14,
+              "apply_lag": 0,
+              "cluster_id": "22222222222222222222222222222222",
+              "commit_index": 14,
+              "goroutines": 14,
+              "heap_bytes": 3375432,
+              "last_log_index": 14,
+              "leader_id": "n3",
+              "local_only": true,
+              "match_index": [
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                },
+                {
+                  "ID": "",
+                  "NextIndex": 0,
+                  "MatchIndex": 0
+                }
+              ],
+              "metrics_version": 1,
+              "node_error": false,
+              "node_id": "n1",
+              "observations": {
+                "counters": {
+                  "applied": 7,
+                  "dedup_hits": 2,
+                  "recovered": 1
+                },
+                "durations": {
+                  "apply": {
+                    "count": 7,
+                    "samples_us": [
+                      1,
+                      120,
+                      56,
+                      170,
+                      200,
+                      112,
+                      1
+                    ]
+                  },
+                  "recovery": {
+                    "count": 1,
+                    "samples_us": [
+                      403
+                    ]
+                  },
+                  "sync": {
+                    "count": 13,
+                    "samples_us": [
+                      4049,
+                      4845,
+                      3831,
+                      4393,
+                      3720,
+                      11972,
+                      4728,
+                      7770,
+                      3616,
+                      8020,
+                      3692,
+                      7938,
+                      4434
+                    ]
+                  }
+                },
+                "dropped_logs": 0
+              },
+              "pending_proposals": 0,
+              "role": "follower",
+              "snapshot_index": 0,
+              "storage_error": false,
+              "term": 3,
+              "wal_bytes": 4146
+            }
+          ]
+        },
+        "detail": {
+          "exactly_one_applied": true,
+          "original_retry_index": "11",
+          "aligned": [
+            {
+              "commit_index": "14",
+              "last_applied": "14",
+              "node_id": "n1",
+              "role": "follower",
+              "term": "3"
+            },
+            {
+              "commit_index": "14",
+              "last_applied": "14",
+              "node_id": "n2",
+              "role": "follower",
+              "term": "3"
+            },
+            {
+              "commit_index": "14",
+              "last_applied": "14",
+              "node_id": "n3",
+              "role": "leader",
+              "term": "3"
+            }
+          ]
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "D-06",
+        "profile": "real socket/WAL/API fault adapter; three services in one native test process",
+        "test": "TestM16PartitionPresentation",
+        "seconds": 1.8541356250061654,
+        "resource_observation": "real 1.84\nuser 0.04\nsys 0.03\n            19595264  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1772  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  38  messages sent\n                  38  messages received\n                  14  signals received\n                 153  voluntary context switches\n                2283  involuntary context switches\n           397482756  instructions retired\n           149478922  cycles elapsed\n             9650776  peak memory footprint\n",
+        "result": "PASS",
+        "evidence_sha256": "79136040fc9f529f235ba849ec7c96189d231d0698c9b7c6f73d7e528a99362e"
+      },
+      {
+        "id": "D-08",
+        "profile": "three owned native snapshot-recovery processes; actual crash/restart",
+        "test": "TestM16SnapshotPresentation",
+        "seconds": 2.0904741249978542,
+        "resource_observation": "real 2.08\nuser 0.14\nsys 0.19\n            17612800  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                9985  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                  56  messages sent\n                  56  messages received\n                 252  signals received\n                 821  voluntary context switches\n               21214  involuntary context switches\n           482055240  instructions retired\n           194940980  cycles elapsed\n             8176240  peak memory footprint\n",
+        "result": "PASS",
+        "evidence_sha256": "0d3cd1bbd52b6eeb140c1d68cab375bd5fefdf14c68c9c427f4e0daab7bd7fb7"
+      },
+      {
+        "id": "D-09",
+        "profile": "deterministic real-core M12 model and independent history checker",
+        "test": "TestM16HistoryPresentation",
+        "seconds": 0.570345333951991,
+        "resource_observation": "real 0.56\nuser 0.34\nsys 0.01\n            17694720  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                1603  page reclaims\n                   1  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                 822  signals received\n                   0  voluntary context switches\n                1904  involuntary context switches\n          7368041219  instructions retired\n          1438096882  cycles elapsed\n            13632088  peak memory footprint\n",
+        "result": "PASS",
+        "evidence_sha256": "8adf9fee11d6f13d5eaf8079dc6545bf63d4c53076e79251ddefc4cf1f5cd93a"
+      }
+    ],
+    "result": "PASS",
+    "external_network_denial_verified": true,
+    "native_shutdown_verified": true,
+    "native_offline_diagnosis": {
+      "fence": null,
+      "gc_authorized": false,
+      "mode": "ready",
+      "ownership_verified": true,
+      "recovery_verified": true,
+      "roots_locked": 3,
+      "unpublished_control": false
+    },
+    "history_core_replay": {
+      "exit_code": 3,
+      "overall": "INCONCLUSIVE",
+      "history": "PASS",
+      "reason": "compacted prefix unexercised; independent history/core subchecks retain their own status"
+    },
+    "managed_checker": "PASS",
+    "wall_seconds_including_build": 14.474827707977965,
+    "retained_bytes_before_manifest": 553200
+  },
+  "partition": {
+    "committed_prefix_sha256": [
+      "3ada53cacf3f8d1f1a512796e9e275ec54c4ab65f77f030888b3405f1cd456f0",
+      "3ada53cacf3f8d1f1a512796e9e275ec54c4ab65f77f030888b3405f1cd456f0",
+      "3ada53cacf3f8d1f1a512796e9e275ec54c4ab65f77f030888b3405f1cd456f0"
+    ],
+    "configurations": [
+      {
+        "config_hash": "f874cc81f501458fb0ce8a30fe621444324babaead67bc609ef745365bbe4ac1",
+        "configuration": {
+          "application_version": 2,
+          "client_addr": "127.0.0.1:56552",
+          "cluster_id": "11111111111111111111111111111111",
+          "config_version": 2,
+          "data_dir": "<TEMP_DIR>",
+          "election_max_ms": 1000,
+          "election_min_ms": 600,
+          "heartbeat_ms": 100,
+          "max_keys": 10000,
+          "max_logical_bytes": 4194304,
+          "max_sessions": 1024,
+          "members": [
+            {
+              "client": "127.0.0.1:56552",
+              "id": "n1",
+              "peer": "127.0.0.1:56551"
+            },
+            {
+              "client": "127.0.0.1:56554",
+              "id": "n2",
+              "peer": "127.0.0.1:56553"
+            },
+            {
+              "client": "127.0.0.1:56556",
+              "id": "n3",
+              "peer": "127.0.0.1:56555"
+            }
+          ],
+          "node_id": "n1",
+          "peer_addr": "127.0.0.1:56551"
+        }
+      },
+      {
+        "config_hash": "f874cc81f501458fb0ce8a30fe621444324babaead67bc609ef745365bbe4ac1",
+        "configuration": {
+          "application_version": 2,
+          "client_addr": "127.0.0.1:56554",
+          "cluster_id": "11111111111111111111111111111111",
+          "config_version": 2,
+          "data_dir": "<TEMP_DIR>",
+          "election_max_ms": 1000,
+          "election_min_ms": 600,
+          "heartbeat_ms": 100,
+          "max_keys": 10000,
+          "max_logical_bytes": 4194304,
+          "max_sessions": 1024,
+          "members": [
+            {
+              "client": "127.0.0.1:56552",
+              "id": "n1",
+              "peer": "127.0.0.1:56551"
+            },
+            {
+              "client": "127.0.0.1:56554",
+              "id": "n2",
+              "peer": "127.0.0.1:56553"
+            },
+            {
+              "client": "127.0.0.1:56556",
+              "id": "n3",
+              "peer": "127.0.0.1:56555"
+            }
+          ],
+          "node_id": "n2",
+          "peer_addr": "127.0.0.1:56553"
+        }
+      },
+      {
+        "config_hash": "f874cc81f501458fb0ce8a30fe621444324babaead67bc609ef745365bbe4ac1",
+        "configuration": {
+          "application_version": 2,
+          "client_addr": "127.0.0.1:56556",
+          "cluster_id": "11111111111111111111111111111111",
+          "config_version": 2,
+          "data_dir": "<TEMP_DIR>",
+          "election_max_ms": 1000,
+          "election_min_ms": 600,
+          "heartbeat_ms": 100,
+          "max_keys": 10000,
+          "max_logical_bytes": 4194304,
+          "max_sessions": 1024,
+          "members": [
+            {
+              "client": "127.0.0.1:56552",
+              "id": "n1",
+              "peer": "127.0.0.1:56551"
+            },
+            {
+              "client": "127.0.0.1:56554",
+              "id": "n2",
+              "peer": "127.0.0.1:56553"
+            },
+            {
+              "client": "127.0.0.1:56556",
+              "id": "n3",
+              "peer": "127.0.0.1:56555"
+            }
+          ],
+          "node_id": "n3",
+          "peer_addr": "127.0.0.1:56555"
+        }
+      }
+    ],
+    "experiment": "D-06",
+    "history": [
+      {
+        "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "operation": "put",
+        "response": {
+          "code": "OK",
+          "request_id": "1b8df50a100349e06a857c38f8c8ec2f-1",
+          "outcome": "completed",
+          "index": "2",
+          "applied": true
+        },
+        "sequence": 1
+      },
+      {
+        "elapsed_seconds": 0.050627834,
+        "operation": "isolated-get",
+        "response": {
+          "code": "TIMEOUT",
+          "request_id": "1b8df50a100349e06a857c38f8c8ec2f-2",
+          "outcome": "unknown"
+        }
+      },
+      {
+        "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "operation": "put",
+        "response": {
+          "code": "OK",
+          "request_id": "a33df9beb0d7063c8465adb3a257cb4c-1",
+          "outcome": "completed",
+          "index": "4",
+          "applied": true
+        },
+        "sequence": 2
+      },
+      {
+        "operation": "majority-get",
+        "response": {
+          "code": "OK",
+          "request_id": "a33df9beb0d7063c8465adb3a257cb4c-2",
+          "outcome": "completed",
+          "index": "5",
+          "exists": true,
+          "value_b64": "eQ=="
+        }
+      }
+    ],
+    "isolated_node": "n1",
+    "oracle_equal_at_healed_checkpoint": true,
+    "oracle_sha256": "4ed0fdb0bf2c606390ab34a78d0d3deb604afb448a9c42958ab85fe54bd2da7f",
+    "phases": [
+      {
+        "phase": "before-partition",
+        "status": [
+          {
+            "Role": "leader",
+            "Term": 1,
+            "Vote": "n1",
+            "Leader": "n1",
+            "LastIndex": 2,
+            "LastTerm": 1,
+            "CommitIndex": 2,
+            "ElectionDeadline": 1498,
+            "HeartbeatDeadline": 715,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "n1",
+                "NextIndex": 3,
+                "MatchIndex": 2
+              },
+              {
+                "ID": "n2",
+                "NextIndex": 1,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "n3",
+                "NextIndex": 3,
+                "MatchIndex": 2
+              }
+            ],
+            "ScheduledApplyIndex": 2,
+            "LastApplied": 2,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "follower",
+            "Term": 1,
+            "Vote": "n1",
+            "Leader": "n1",
+            "LastIndex": 0,
+            "LastTerm": 0,
+            "CommitIndex": 0,
+            "ElectionDeadline": 1400,
+            "HeartbeatDeadline": 0,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              }
+            ],
+            "ScheduledApplyIndex": 0,
+            "LastApplied": 0,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "follower",
+            "Term": 1,
+            "Vote": "n1",
+            "Leader": "n1",
+            "LastIndex": 2,
+            "LastTerm": 1,
+            "CommitIndex": 0,
+            "ElectionDeadline": 1492,
+            "HeartbeatDeadline": 0,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              }
+            ],
+            "ScheduledApplyIndex": 0,
+            "LastApplied": 0,
+            "ApplyEpoch": 1
+          }
+        ]
+      },
+      {
+        "phase": "partition-majority",
+        "status": [
+          {
+            "Role": "leader",
+            "Term": 1,
+            "Vote": "n1",
+            "Leader": "n1",
+            "LastIndex": 3,
+            "LastTerm": 1,
+            "CommitIndex": 2,
+            "ElectionDeadline": 1498,
+            "HeartbeatDeadline": 1650,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "n1",
+                "NextIndex": 4,
+                "MatchIndex": 3
+              },
+              {
+                "ID": "n2",
+                "NextIndex": 1,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "n3",
+                "NextIndex": 3,
+                "MatchIndex": 2
+              }
+            ],
+            "ScheduledApplyIndex": 2,
+            "LastApplied": 2,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "follower",
+            "Term": 3,
+            "Vote": "n3",
+            "Leader": "n3",
+            "LastIndex": 5,
+            "LastTerm": 3,
+            "CommitIndex": 4,
+            "ElectionDeadline": 2467,
+            "HeartbeatDeadline": 1600,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              }
+            ],
+            "ScheduledApplyIndex": 4,
+            "LastApplied": 4,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "leader",
+            "Term": 3,
+            "Vote": "n3",
+            "Leader": "n3",
+            "LastIndex": 5,
+            "LastTerm": 3,
+            "CommitIndex": 5,
+            "ElectionDeadline": 2467,
+            "HeartbeatDeadline": 1637,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "n1",
+                "NextIndex": 4,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "n2",
+                "NextIndex": 6,
+                "MatchIndex": 5
+              },
+              {
+                "ID": "n3",
+                "NextIndex": 6,
+                "MatchIndex": 5
+              }
+            ],
+            "ScheduledApplyIndex": 5,
+            "LastApplied": 5,
+            "ApplyEpoch": 1
+          }
+        ]
+      },
+      {
+        "phase": "healed",
+        "status": [
+          {
+            "Role": "follower",
+            "Term": 3,
+            "Vote": "",
+            "Leader": "n3",
+            "LastIndex": 5,
+            "LastTerm": 3,
+            "CommitIndex": 5,
+            "ElectionDeadline": 2691,
+            "HeartbeatDeadline": 1750,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              }
+            ],
+            "ScheduledApplyIndex": 5,
+            "LastApplied": 5,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "follower",
+            "Term": 3,
+            "Vote": "n3",
+            "Leader": "n3",
+            "LastIndex": 5,
+            "LastTerm": 3,
+            "CommitIndex": 5,
+            "ElectionDeadline": 2747,
+            "HeartbeatDeadline": 1600,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              },
+              {
+                "ID": "",
+                "NextIndex": 0,
+                "MatchIndex": 0
+              }
+            ],
+            "ScheduledApplyIndex": 5,
+            "LastApplied": 5,
+            "ApplyEpoch": 1
+          },
+          {
+            "Role": "leader",
+            "Term": 3,
+            "Vote": "n3",
+            "Leader": "n3",
+            "LastIndex": 5,
+            "LastTerm": 3,
+            "CommitIndex": 5,
+            "ElectionDeadline": 2467,
+            "HeartbeatDeadline": 1850,
+            "Pending": false,
+            "Closed": false,
+            "Failure": null,
+            "Progress": [
+              {
+                "ID": "n1",
+                "NextIndex": 6,
+                "MatchIndex": 5
+              },
+              {
+                "ID": "n2",
+                "NextIndex": 6,
+                "MatchIndex": 5
+              },
+              {
+                "ID": "n3",
+                "NextIndex": 6,
+                "MatchIndex": 5
+              }
+            ],
+            "ScheduledApplyIndex": 5,
+            "LastApplied": 5,
+            "ApplyEpoch": 1
+          }
+        ]
+      }
+    ],
+    "profile": "three real loopback Service/API/WAL instances in one test process; Sender decorator drops traffic/replies involving isolated node; no product fault endpoint",
+    "seed": 7,
+    "status": "PASS",
+    "successor": "n3"
+  },
+  "snapshot": {
+    "configurations": [
+      {
+        "application_version": 2,
+        "client_addr": "127.0.0.1:56566",
+        "cluster_id": "11111111111111111111111111111111",
+        "config_version": 2,
+        "data_dir": "<TEMP_DIR>",
+        "election_max_ms": 1000,
+        "election_min_ms": 600,
+        "heartbeat_ms": 100,
+        "max_keys": 10000,
+        "max_logical_bytes": 4194304,
+        "max_sessions": 1024,
+        "members": [
+          {
+            "client": "127.0.0.1:56566",
+            "id": "n1",
+            "peer": "127.0.0.1:56565"
+          },
+          {
+            "client": "127.0.0.1:56568",
+            "id": "n2",
+            "peer": "127.0.0.1:56567"
+          },
+          {
+            "client": "127.0.0.1:56570",
+            "id": "n3",
+            "peer": "127.0.0.1:56569"
+          }
+        ],
+        "node_id": "n1",
+        "peer_addr": "127.0.0.1:56565"
+      },
+      {
+        "application_version": 2,
+        "client_addr": "127.0.0.1:56568",
+        "cluster_id": "11111111111111111111111111111111",
+        "config_version": 2,
+        "data_dir": "<TEMP_DIR>",
+        "election_max_ms": 1000,
+        "election_min_ms": 600,
+        "heartbeat_ms": 100,
+        "max_keys": 10000,
+        "max_logical_bytes": 4194304,
+        "max_sessions": 1024,
+        "members": [
+          {
+            "client": "127.0.0.1:56566",
+            "id": "n1",
+            "peer": "127.0.0.1:56565"
+          },
+          {
+            "client": "127.0.0.1:56568",
+            "id": "n2",
+            "peer": "127.0.0.1:56567"
+          },
+          {
+            "client": "127.0.0.1:56570",
+            "id": "n3",
+            "peer": "127.0.0.1:56569"
+          }
+        ],
+        "node_id": "n2",
+        "peer_addr": "127.0.0.1:56567"
+      },
+      {
+        "application_version": 2,
+        "client_addr": "127.0.0.1:56570",
+        "cluster_id": "11111111111111111111111111111111",
+        "config_version": 2,
+        "data_dir": "<TEMP_DIR>",
+        "election_max_ms": 1000,
+        "election_min_ms": 600,
+        "heartbeat_ms": 100,
+        "max_keys": 10000,
+        "max_logical_bytes": 4194304,
+        "max_sessions": 1024,
+        "members": [
+          {
+            "client": "127.0.0.1:56566",
+            "id": "n1",
+            "peer": "127.0.0.1:56565"
+          },
+          {
+            "client": "127.0.0.1:56568",
+            "id": "n2",
+            "peer": "127.0.0.1:56567"
+          },
+          {
+            "client": "127.0.0.1:56570",
+            "id": "n3",
+            "peer": "127.0.0.1:56569"
+          }
+        ],
+        "node_id": "n3",
+        "peer_addr": "127.0.0.1:56569"
+      }
+    ],
+    "experiment": "D-08",
+    "final_status": [
+      {
+        "Role": "follower",
+        "Term": 5,
+        "Vote": "n2",
+        "Leader": "n2",
+        "LastIndex": 14,
+        "LastTerm": 5,
+        "CommitIndex": 13,
+        "ElectionDeadline": 1748,
+        "HeartbeatDeadline": 0,
+        "Pending": false,
+        "Closed": false,
+        "Failure": null,
+        "Progress": [
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          },
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          },
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          }
+        ],
+        "ScheduledApplyIndex": 13,
+        "LastApplied": 13,
+        "ApplyEpoch": 1
+      },
+      {
+        "Role": "leader",
+        "Term": 5,
+        "Vote": "n2",
+        "Leader": "n2",
+        "LastIndex": 14,
+        "LastTerm": 5,
+        "CommitIndex": 14,
+        "ElectionDeadline": 1391,
+        "HeartbeatDeadline": 1096,
+        "Pending": false,
+        "Closed": false,
+        "Failure": null,
+        "Progress": [
+          {
+            "ID": "n1",
+            "NextIndex": 15,
+            "MatchIndex": 14
+          },
+          {
+            "ID": "n2",
+            "NextIndex": 15,
+            "MatchIndex": 14
+          },
+          {
+            "ID": "n3",
+            "NextIndex": 15,
+            "MatchIndex": 14
+          }
+        ],
+        "ScheduledApplyIndex": 14,
+        "LastApplied": 14,
+        "ApplyEpoch": 1
+      },
+      {
+        "Role": "follower",
+        "Term": 5,
+        "Vote": "n2",
+        "Leader": "n2",
+        "LastIndex": 14,
+        "LastTerm": 5,
+        "CommitIndex": 13,
+        "ElectionDeadline": 1614,
+        "HeartbeatDeadline": 0,
+        "Pending": false,
+        "Closed": false,
+        "Failure": null,
+        "Progress": [
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          },
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          },
+          {
+            "ID": "",
+            "NextIndex": 0,
+            "MatchIndex": 0
+          }
+        ],
+        "ScheduledApplyIndex": 13,
+        "LastApplied": 13,
+        "ApplyEpoch": 1
+      }
+    ],
+    "history": [
+      {
+        "command": {
+          "key": "after",
+          "value_b64": "Wg==",
+          "client_id": "dddddddddddddddddddddddddddddddd",
+          "sequence": 1
+        },
+        "operation": "put",
+        "response": {
+          "code": "OK",
+          "request_id": "478ed28780600e4efeebe71fe107d27e-1",
+          "outcome": "completed",
+          "index": "8",
+          "applied": true
+        }
+      },
+      {
+        "command": {
+          "key": "after"
+        },
+        "operation": "get",
+        "response": {
+          "code": "OK",
+          "request_id": "a8164047f16f312240b23ee2c62f25ab-1",
+          "outcome": "completed",
+          "index": "10",
+          "exists": true,
+          "value_b64": "Wg=="
+        }
+      },
+      {
+        "command": {
+          "key": "x"
+        },
+        "operation": "get",
+        "response": {
+          "code": "OK",
+          "request_id": "a8164047f16f312240b23ee2c62f25ab-2",
+          "outcome": "completed",
+          "index": "11",
+          "exists": true,
+          "value_b64": "QQ=="
+        }
+      },
+      {
+        "command": {
+          "key": "x",
+          "expected": {
+            "exists": false
+          },
+          "new_value_b64": "QQ==",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "operation": "cas",
+        "response": {
+          "code": "OK",
+          "request_id": "a8164047f16f312240b23ee2c62f25ab-3",
+          "outcome": "completed",
+          "index": "1",
+          "applied": true
+        }
+      },
+      {
+        "command": {
+          "key": "x",
+          "expected": {
+            "exists": true,
+            "value_b64": "Qg=="
+          },
+          "new_value_b64": "Qw==",
+          "client_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 1
+        },
+        "operation": "cas",
+        "response": {
+          "code": "COMPARE_FAILED",
+          "request_id": "a8164047f16f312240b23ee2c62f25ab-4",
+          "outcome": "completed",
+          "index": "4",
+          "applied": false
+        }
+      },
+      {
+        "command": {
+          "key": "after",
+          "value_b64": "Wg==",
+          "client_id": "dddddddddddddddddddddddddddddddd",
+          "sequence": 1
+        },
+        "operation": "put",
+        "response": {
+          "code": "OK",
+          "request_id": "a8164047f16f312240b23ee2c62f25ab-5",
+          "outcome": "completed",
+          "index": "8",
+          "applied": true
+        }
+      }
+    ],
+    "incarnations": [
+      {
+        "node": "n1",
+        "pid": 12569,
+        "startup_replay_seconds": 0.014600625
+      },
+      {
+        "node": "n2",
+        "pid": 12570,
+        "startup_replay_seconds": 0.009486708
+      },
+      {
+        "node": "n3",
+        "pid": 12571,
+        "startup_replay_seconds": 0.007489958
+      },
+      {
+        "node": "n1",
+        "pid": 12572,
+        "startup_replay_seconds": 0.012298667
+      },
+      {
+        "node": "n2",
+        "pid": 12573,
+        "startup_replay_seconds": 0.010490833
+      },
+      {
+        "node": "n3",
+        "pid": 12574,
+        "startup_replay_seconds": 0.008421583
+      }
+    ],
+    "known_successes_preserved": true,
+    "materials": [
+      {
+        "current": {
+          "base_index": "2",
+          "base_term": "1",
+          "checksum": "33f80e1668a8b9fa16385a905c8845ecd8f8a4a5f3bd23b921906f5fd304213e",
+          "format_version": 1,
+          "generation": "gen-2",
+          "snapshot_sha256": "bb15b9509ef4ba0c65f6ac06ba1035bbcb8876783c96ea2b76968aa1a6d3fa9e"
+        },
+        "data_dir": "<TEMP_DIR>",
+        "node": "n1",
+        "sessions": 1,
+        "snapshot_index": 2,
+        "snapshot_term": 1
+      },
+      {
+        "current": {
+          "base_index": "2",
+          "base_term": "1",
+          "checksum": "33f80e1668a8b9fa16385a905c8845ecd8f8a4a5f3bd23b921906f5fd304213e",
+          "format_version": 1,
+          "generation": "gen-2",
+          "snapshot_sha256": "bb15b9509ef4ba0c65f6ac06ba1035bbcb8876783c96ea2b76968aa1a6d3fa9e"
+        },
+        "data_dir": "<TEMP_DIR>",
+        "node": "n2",
+        "sessions": 1,
+        "snapshot_index": 2,
+        "snapshot_term": 1
+      },
+      {
+        "current": {
+          "base_index": "2",
+          "base_term": "1",
+          "checksum": "33f80e1668a8b9fa16385a905c8845ecd8f8a4a5f3bd23b921906f5fd304213e",
+          "format_version": 1,
+          "generation": "gen-2",
+          "snapshot_sha256": "bb15b9509ef4ba0c65f6ac06ba1035bbcb8876783c96ea2b76968aa1a6d3fa9e"
+        },
+        "data_dir": "<TEMP_DIR>",
+        "node": "n3",
+        "sessions": 1,
+        "snapshot_index": 2,
+        "snapshot_term": 1
+      }
+    ],
+    "original_successful_and_failed_CAS": true,
+    "profile": "three owned native M13 snapshot-recovery test processes; prepublished valid v2 snapshot S2 and committed suffix; actual SIGKILL/restart; not managed CLI compaction",
+    "seed": 7,
+    "status": "PASS"
+  },
+  "replicas": {
+    "canonical_state_sha256": [
+      "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1",
+      "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1",
+      "1ef2ae6fa1781c5fe43f35f786b3a0431d25fb6b6ca5ca54d11d74d60c8f42d1"
+    ],
+    "checkpoint": [
+      3,
+      3,
+      3
+    ],
+    "experiment": "D-02",
+    "known_value": "A",
+    "profile": "validated recovery of actual stopped managed native roots under their existing lease/LOCK; complete WAL fixture",
+    "state_and_sessions_equal": true,
+    "status": "PASS"
+  },
+  "history": {
+    "attempts": [
+      {
+        "attempt_id": 1,
+        "node_id": "n3",
+        "operation": "cas",
+        "synthetic_command": {
+          "key": "x",
+          "expected": {
+            "exists": false
+          },
+          "new_value_b64": "QQ==",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "Invoke": 1050,
+        "Return": 1250,
+        "Deadline": 1250,
+        "Index": 2,
+        "Term": 1,
+        "OriginalIndex": 0,
+        "Outcome": "unknown",
+        "Code": "TIMEOUT",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": true,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 2,
+        "node_id": "n3",
+        "operation": "cas",
+        "synthetic_command": {
+          "client_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "expected": {
+            "exists": false
+          },
+          "key": "x",
+          "new_value_b64": "Qg==",
+          "sequence": 1
+        },
+        "Invoke": 1100,
+        "Return": 1102,
+        "Deadline": 1300,
+        "Index": 3,
+        "Term": 1,
+        "OriginalIndex": 3,
+        "Outcome": "completed",
+        "Code": "COMPARE_FAILED",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 3,
+        "node_id": "n2",
+        "operation": "cas",
+        "synthetic_command": {
+          "key": "x",
+          "expected": {
+            "exists": false
+          },
+          "new_value_b64": "QQ==",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "Invoke": 2300,
+        "Return": 2302,
+        "Deadline": 2600,
+        "Index": 5,
+        "Term": 2,
+        "OriginalIndex": 2,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": true,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 4,
+        "node_id": "n2",
+        "operation": "read",
+        "synthetic_command": {
+          "key": "x"
+        },
+        "Invoke": 2700,
+        "Return": 2702,
+        "Deadline": 2900,
+        "Index": 6,
+        "Term": 2,
+        "OriginalIndex": 6,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": true,
+        "synthetic_result": "QQ==",
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 5,
+        "node_id": "n2",
+        "operation": "put",
+        "synthetic_command": {
+          "key": "y",
+          "value_b64": "",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 2
+        },
+        "Invoke": 2800,
+        "Return": 2802,
+        "Deadline": 3100,
+        "Index": 7,
+        "Term": 2,
+        "OriginalIndex": 7,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": true,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 6,
+        "node_id": "n2",
+        "operation": "delete",
+        "synthetic_command": {
+          "key": "x",
+          "client_id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "sequence": 2
+        },
+        "Invoke": 2900,
+        "Return": 2902,
+        "Deadline": 3200,
+        "Index": 8,
+        "Term": 2,
+        "OriginalIndex": 8,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": false,
+        "Deleted": true,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 7,
+        "node_id": "n2",
+        "operation": "read",
+        "synthetic_command": {
+          "key": "x"
+        },
+        "Invoke": 3000,
+        "Return": 3002,
+        "Deadline": 3200,
+        "Index": 9,
+        "Term": 2,
+        "OriginalIndex": 9,
+        "Outcome": "completed",
+        "Code": "KEY_NOT_FOUND",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 1
+      },
+      {
+        "attempt_id": 8,
+        "node_id": "n2",
+        "operation": "read",
+        "synthetic_command": {
+          "key": "y"
+        },
+        "Invoke": 3150,
+        "Return": 3152,
+        "Deadline": 3350,
+        "Index": 10,
+        "Term": 2,
+        "OriginalIndex": 10,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": true,
+        "lose_response": false,
+        "Incarnation": 1
+      }
+    ],
+    "experiment": "D-09",
+    "first_divergence": {
+      "attempt": 2,
+      "expected": "completed PUT visible; value1",
+      "index": 2,
+      "node": "n1",
+      "observed": "KEY_NOT_FOUND",
+      "term": 1
+    },
+    "impossible": {
+      "Status": "FAIL",
+      "ReplayID": "m16-known-impossible",
+      "Reason": "no legal order respects real time, original responses and session semantics",
+      "Witness": null,
+      "Counterexample": [
+        1,
+        2,
+        3
+      ],
+      "Explored": 2
+    },
+    "impossible_attempts": [
+      {
+        "attempt_id": 1,
+        "node_id": "n1",
+        "operation": "put",
+        "synthetic_command": {
+          "key": "x",
+          "value_b64": "MQ==",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "Invoke": 10,
+        "Return": 20,
+        "Deadline": 0,
+        "Index": 1,
+        "Term": 1,
+        "OriginalIndex": 1,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": true,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 0
+      },
+      {
+        "attempt_id": 2,
+        "node_id": "n1",
+        "operation": "read",
+        "synthetic_command": {
+          "key": "x"
+        },
+        "Invoke": 21,
+        "Return": 25,
+        "Deadline": 0,
+        "Index": 2,
+        "Term": 1,
+        "OriginalIndex": 2,
+        "Outcome": "completed",
+        "Code": "KEY_NOT_FOUND",
+        "Applied": false,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 0
+      },
+      {
+        "attempt_id": 3,
+        "node_id": "n2",
+        "operation": "put",
+        "synthetic_command": {
+          "key": "x",
+          "value_b64": "MQ==",
+          "client_id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "sequence": 1
+        },
+        "Invoke": 30,
+        "Return": 35,
+        "Deadline": 0,
+        "Index": 3,
+        "Term": 2,
+        "OriginalIndex": 1,
+        "Outcome": "completed",
+        "Code": "OK",
+        "Applied": true,
+        "Deleted": false,
+        "Exists": false,
+        "lose_response": false,
+        "Incarnation": 0
+      }
+    ],
+    "incomplete": {
+      "Status": "INCONCLUSIVE",
+      "ReplayID": "m16-unproven-baseline",
+      "Reason": "missing verified initial state, bounded history or budget",
+      "Witness": null,
+      "Counterexample": null,
+      "Explored": 0
+    },
+    "legal": {
+      "Status": "PASS",
+      "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa",
+      "Reason": "",
+      "Witness": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Counterexample": null,
+      "Explored": 8
+    },
+    "profile": "M12 real-core deterministic ProcessCrash model, not socket latency",
+    "reduced": {
+      "Status": "FAIL",
+      "ReplayID": "m16-known-impossible",
+      "Reason": "no legal order respects real time, original responses and session semantics",
+      "Witness": null,
+      "Counterexample": [
+        1,
+        2
+      ],
+      "Explored": 2
+    },
+    "replay_identical": true,
+    "replay_scope": "checksum-validated saved history and independent search; full real-core replay exercised separately by CLI",
+    "seed": 7,
+    "status": "PASS"
+  },
+  "core_replay": {
+    "ExecutionEvents": 354,
+    "History": {
+      "Status": "PASS",
+      "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa",
+      "Reason": "",
+      "Witness": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "Counterexample": null,
+      "Explored": 8
+    },
+    "Provenance": "replay-derived",
+    "Status": "INCONCLUSIVE",
+    "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa",
+    "Observations": 569,
+    "Findings": [
+      {
+        "Property": "INV-01",
+        "Status": "PASS",
+        "Scope": "leader uniqueness in observed terms",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-02",
+        "Status": "PASS",
+        "Scope": "log matching at observed boundaries; compacted prefixes require evidence",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-03",
+        "Status": "PASS",
+        "Scope": "previously observed committed ghost entries in leaders newer than their observation term",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-04/prefix",
+        "Status": "PASS",
+        "Scope": "immutable observed committed commands; not KV result equivalence",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-04/cursors",
+        "Status": "PASS",
+        "Scope": "base <= applied <= scheduled <= commit <= last at observed boundaries",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-05",
+        "Status": "PASS",
+        "Scope": "persistent term/vote/commit; live apply within one incarnation and epoch; not matchIndex",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "INV-06",
+        "Status": "PASS",
+        "Scope": "execution-v1 ordered events within declared model; APPLY bounds require COMMIT proof; not a universal Raft proof",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "KV/dedup",
+        "Status": "PASS",
+        "Scope": "execution-v1 ordered events within declared model; APPLY bounds require COMMIT proof; not a universal Raft proof",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "APPLY",
+        "Status": "PASS",
+        "Scope": "execution-v1 ordered events within declared model; APPLY bounds require COMMIT proof; not a universal Raft proof",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "PREFIX",
+        "Status": "INCONCLUSIVE",
+        "Scope": "execution-v1 ordered events within declared model; APPLY bounds require COMMIT proof; not a universal Raft proof",
+        "Nodes": [
+          ""
+        ],
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "property-relevant events",
+        "Observed": "no qualifying events",
+        "FirstDivergence": "stream=execution-v1 event=0 index=0 source=replay-derived incarnation=0",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      },
+      {
+        "Property": "COMMIT",
+        "Status": "PASS",
+        "Scope": "execution-v1 ordered events within declared model; APPLY bounds require COMMIT proof; not a universal Raft proof",
+        "Event": 0,
+        "Index": 0,
+        "Term": 0,
+        "Expected": "",
+        "Observed": "",
+        "FirstDivergence": "",
+        "ReplayID": "dffed4754f4465fb485b113a7e39bb0ea9da549e72e4e59ec4804f111d1290fa"
+      }
+    ]
+  },
+  "full_suite": {
+    "command": "go test -p=2 ./... -count=1 -timeout=120s",
+    "seconds": 92.38730170798954,
+    "exit_code": 0
+  },
+  "final_rerun": {
+    "status": "PASS",
+    "output_directory": "/private/tmp/quorumkv-m16-resumed-final",
+    "latest_launcher": true,
+    "previous_attempt": "NOT RUN: automatic approval review temporarily unavailable due to usage limit; subsequently approved and executed without bypass"
+  },
+  "lifecycle": {
+    "status": "PASS",
+    "method": "successful ps census filtered by actual server/checker/test executable and demo launcher",
+    "residual_owned_profile_processes": []
+  },
+  "bilingual_review": {
+    "version": 1,
+    "test": "T-027",
+    "language_pairs": 97,
+    "relative_links": 3025,
+    "non_mermaid_block_pairs": 57,
+    "diagram_pairs_structural_only": 9,
+    "historical_placeholder_equivalences": [
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 0,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      },
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 1,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      },
+      {
+        "file": "milestone-m13-operational-closure.md",
+        "block": 2,
+        "reason": "translated illustrative path/session placeholders only; source unchanged"
+      }
+    ],
+    "errors": [],
+    "result": "PASS",
+    "limits": "Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately."
+  },
+  "delivery_negative_fixtures": [
+    {
+      "fixture": "matching",
+      "expected": "PASS",
+      "actual": "PASS"
+    },
+    {
+      "fixture": "missing-counterpart",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "kinds": [
+        "language-files"
+      ]
+    },
+    {
+      "fixture": "broken-link",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "kinds": [
+        "relative-link"
+      ]
+    },
+    {
+      "fixture": "id-drift",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "kinds": [
+        "identifier-parity"
+      ]
+    },
+    {
+      "fixture": "command-drift",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "kinds": [
+        "technical-block"
+      ]
+    },
+    {
+      "fixture": "unexpected-external-module",
+      "expected": "REFUSED",
+      "actual": "REFUSED"
+    }
+  ],
+  "regression_evidence": {
+    "quorumkv-m16-full.log": {
+      "sha256": "00923e63e9b8ef03823a61cc4f418224f7f84d0f94d983cbd88afb22df2ccab6",
+      "bytes": 1805,
+      "local_path": "/tmp/quorumkv-m16-full.log"
+    },
+    "quorumkv-m16-race.log": {
+      "sha256": "1a8665d145066a9abb65fefab0bed8c14f7614a4233f75359f4272ec44f39104",
+      "bytes": 260,
+      "local_path": "/tmp/quorumkv-m16-race.log"
+    },
+    "quorumkv-m16-history-race-final.log": {
+      "sha256": "5acd5ab8d0ba2926e99e71b5fc907dd9a7bc7728b91d64cfc3ae073f01f5a51e",
+      "bytes": 5200,
+      "local_path": "/tmp/quorumkv-m16-history-race-final.log"
+    },
+    "quorumkv-m16-history-native-final.log": {
+      "sha256": "d219b75ea1afc0cee0b360062702cf0556472cc6458b9e80a675670d0bab7a69",
+      "bytes": 76,
+      "local_path": "/tmp/quorumkv-m16-history-native-final.log"
+    },
+    "quorumkv-m16-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "local_path": "/tmp/quorumkv-m16-vet.log"
+    },
+    "quorumkv-m16-build.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "local_path": "/tmp/quorumkv-m16-build.log"
+    }
+  }
+}

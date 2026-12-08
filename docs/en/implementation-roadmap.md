@@ -2,13 +2,13 @@
 
 [Index](README.md) · [Italiano](../it/implementation-roadmap.md)
 
-**Updated: 8 December 2026 — M01–M15 completed within documented scopes; M16 not started.**
+**Updated: 8 December 2026 — M01–M16 completed within documented scopes.**
 
 ## Capacity and dependencies
 
 Indicative 24-week (~6-month) plan, 6–8 hours/week for one part-time student, providing 144–192 available hours, which is not a validated estimate of required effort; this is an uncertain estimate, not a commitment. Four months requires more hours or cutting optional goals, never removing correctness gates. Recover delays by dropping optimizations first, then extending the calendar. No completion date is guaranteed.
 
-M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14 is **COMPLETED**: [final acceptance](milestone-m14-final-acceptance.md). M15 is **COMPLETED**: [measurements/resources](milestone-m15-acceptance.md). M16 is **Not started**. Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
+M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [report and evidence](milestone-m01.md). M02 is **COMPLETED**: [report and evidence](milestone-m02.md). M03 is **COMPLETED** within the local storage scope: [WAL/recovery report](milestone-m03.md). M04 is **COMPLETED**: [RPC/configuration report](milestone-m04.md). M05 is **COMPLETED**: [leader election report](milestone-m05.md). M06 is **COMPLETED**: [replication report](milestone-m06.md). M07 is **COMPLETED**: [commit/application report](milestone-m07.md). M08 is **COMPLETED**: [API subset and evidence](milestone-m08.md). M09 is **COMPLETED**: [process recovery/MVP evidence](milestone-m09.md). M10 is **COMPLETED**: [logged GET and evidence](milestone-m10.md). M11 is **COMPLETED** in the explicit v2 session profile: [CAS/dedup evidence](milestone-m11.md). M12 is **COMPLETED**: [fault/replay and diagnostics](milestone-m12.md). M13 is **COMPLETED** within managed v2/offline OP-M13-01/02 scope: [operational acceptance](milestone-m13-operational-closure.md). M14 is **COMPLETED**: [final acceptance](milestone-m14-final-acceptance.md). M15 is **COMPLETED**: [measurements/resources](milestone-m15-acceptance.md). M16 is **COMPLETED**: [demo and delivery](milestone-m16-acceptance.md). Design activities in the table mean reviewing the corresponding contract before writing its module; deliverable means a future artifact.
 
 | ID / objective | Prerequisites | Weeks | Design, implementation and deliverable | Tests / completion | Risk | Complexity |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ M01 is **COMPLETED** as of 19 November 2026 after explicit authorization: [repor
 | M13 — Snapshots and compaction (**COMPLETED**) | M12 | 19–20 | Atomic generations and install; snapshot crash fixtures. | T-015/T-016/T-026 within the phase subset defined below; evidence saved. | peak space and lost dedup | High |
 | M14 — Property verification (**COMPLETED**) | M13 | 21–22 | Independent checker and safety suite; AC report. | T-021/T-022/T-024/T-030/T-031 within the phase subset defined below; evidence saved. | incomplete checker | High |
 | M15 — Bounded measurements (**COMPLETED**) | M14 | 23 | Latency/resource baseline; sample and limitations report. | T-025/T-026 within the phase subset defined below; evidence saved. | premature optimization | Medium |
-| M16 — Demo and delivery | M15 | 24 | Experiments, bilingual review and portfolio; evidence package. | T-027/T-032 within the phase subset defined below; evidence saved. | claims beyond evidence | Medium |
+| M16 — Demo and delivery (**COMPLETED**) | M15 | 24 | Experiments, bilingual review and portfolio; evidence package. | T-027/T-032 within the phase subset defined below; evidence saved. | claims beyond evidence | Medium |
 
 ## Gates
 
@@ -173,3 +173,7 @@ The [L gap matrix](milestone-m13-completion-gap-matrix.md) reconstructs original
 ## M15 — Measurement acceptance, 8 December 2026
 
 **M15 COMPLETED — ACCEPTANCE VERIFIED**. [Report and samples](milestone-m15-acceptance.md): NFR-005/AC-025/T-025 and NFR-006/AC-026/T-026 verified through nine actual managed windows, mean/p95/p99, CPU/RSS/heap/disk, original quota errors and separately measured compaction/InstallSnapshot/failover/recovery/offline-GC cycle. No arbitrary threshold or saturation capacity inferred from bounded offered load; sampled peaks and fencing-certificate cost explicit. Complete suite90.372s, targeted race, vet/build/fixtures/parity PASS. M13/M14 preserved; M16 not started. Production/ADRs/formats unchanged, no commit, cost €0.
+
+## M16 — Demo and delivery acceptance, 8 December 2026
+
+**M16 COMPLETED — ACCEPTANCE VERIFIED**. [Final package](milestone-m16-acceptance.md): local D-01–D-09 demonstration with external network denial PASS, replay and scoped independent classifications, bilingual review T-027 and dependency/license/cost inventory T-032. Final NFR-011/AC-031/T-031 presentation verified. Latest launcher completed in 14.475s; complete suite, targeted race, vet/build/fixtures and process census PASS within their scopes. Initial corrected wrapper race result and historical TIMEOUT retained. M13/M14/M15 preserved; no runtime GC or new physical guarantee. No commit, additional cost €0.

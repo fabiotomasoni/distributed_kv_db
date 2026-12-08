@@ -2,7 +2,7 @@
 
 [Indice](README.md) · [English](../en/README.md)
 
-**Stato corrente — 8 dicembre 2026: M15 COMPLETED — ACCEPTANCE VERIFIED.** [Misure, risorse e limiti](milestone-m15-acceptance.md). M13 e M14 conservano l’accettazione documentata. M16 non iniziata; GC runtime disabilitata. Le descrizioni datate seguenti conservano gli esiti storici.
+**Stato corrente — 8 dicembre 2026: M16 COMPLETED — ACCEPTANCE VERIFIED.** [Demo, revisione bilingue e consegna](milestone-m16-acceptance.md). M13, M14 e M15 conservano l’accettazione documentata; GC runtime disabilitata. Le descrizioni datate seguenti conservano gli esiti storici.
 
 **Aggiornamento: 23 novembre 2026 — M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 locali implementate e verificate; le specifiche distribuite restano progettuali.**
 
@@ -14,6 +14,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M16: demo, revisione bilingue e accettazione finale](milestone-m16-acceptance.md)
 - [M15: accettazione di misure e risorse](milestone-m15-acceptance.md)
 - [M14: accettazione finale, leader compattati e ack managed verificati](milestone-m14-final-acceptance.md)
 - [M14: integrazione apply/prefissi/KV/ack, obblighi residui esatti](milestone-m14-invariant-checker-integration.md)

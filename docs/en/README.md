@@ -2,7 +2,7 @@
 
 [Index](README.md) · [Italiano](../it/README.md)
 
-**Current state — 8 December 2026: M15 COMPLETED — ACCEPTANCE VERIFIED.** [Measurements, resources and limits](milestone-m15-acceptance.md). M13 and M14 retain documented acceptance. M16 not started; runtime GC disabled. Dated descriptions below retain historical outcomes.
+**Current state — 8 December 2026: M16 COMPLETED — ACCEPTANCE VERIFIED.** [Demo, bilingual review and delivery](milestone-m16-acceptance.md). M13, M14 and M15 retain documented acceptance; runtime GC disabled. Dated descriptions below retain historical outcomes.
 
 **Updated: 23 November 2026 — local M01/M02/M03/M04/M05/M06/M07/M08/M09/M10/M11/M12 implemented and checked; distributed specifications remain design work.**
 
@@ -14,6 +14,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M16: demo, bilingual review and final acceptance](milestone-m16-acceptance.md)
 - [M15: measurement and resource acceptance](milestone-m15-acceptance.md)
 - [M14: final acceptance, verified compacted leaders and managed acknowledgments](milestone-m14-final-acceptance.md)
 - [M14: apply/prefix/KV/ack integration and exact remaining obligations](milestone-m14-invariant-checker-integration.md)

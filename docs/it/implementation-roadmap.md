@@ -2,13 +2,13 @@
 
 [Indice](README.md) · [English](../en/implementation-roadmap.md)
 
-**Aggiornamento: 8 dicembre 2026 — M01–M15 completate nei perimetri documentati; M16 non iniziata.**
+**Aggiornamento: 8 dicembre 2026 — M01–M16 completate nei perimetri documentati.**
 
 ## Capacità e dipendenze
 
 Piano indicativo 24 settimane (~6 mesi), 6–8 ore/settimana per uno studente individuale, capacità disponibile di 144–192 ore, che non è una stima validata dello sforzo necessario; è una stima incerta, non un impegno. Quattro mesi richiedono più ore o riduzione degli obiettivi opzionali, mai eliminazione dei gate di correttezza. Recuperare ritardi prima tagliando ottimizzazioni, poi estendendo calendario. Nessuna data di completamento è garantita.
 
-M01 è **COMPLETED** dal 19 novembre 2026, dopo autorizzazione esplicita: [relazione ed evidenze](milestone-m01.md). M02 è **COMPLETED**: [relazione ed evidenze](milestone-m02.md). M03 è **COMPLETED** nel perimetro storage locale: [relazione WAL/recovery](milestone-m03.md). M04 è **COMPLETED**: [relazione RPC/configurazione](milestone-m04.md). M05 è **COMPLETED**: [relazione leader election](milestone-m05.md). M06 è **COMPLETED**: [relazione replica](milestone-m06.md). M07 è **COMPLETED**: [relazione commit/applicazione](milestone-m07.md). M08 è **COMPLETATA**: [sottoinsieme API ed evidenze](milestone-m08.md). M09 è **COMPLETATA**: [evidenze recovery processi/MVP](milestone-m09.md). M10 è **COMPLETATA**: [GET nel log ed evidenze](milestone-m10.md). M11 è **COMPLETATA** nel profilo sessioni v2 esplicito: [evidenze CAS/dedup](milestone-m11.md). M12 è **COMPLETATA**: [fault/replay e diagnostica](milestone-m12.md). M13 è **COMPLETED** nel perimetro v2 gestito e manutenzione offline OP-M13-01/02: [accettazione operativa](milestone-m13-operational-closure.md). M14 è **COMPLETED**: [accettazione finale](milestone-m14-final-acceptance.md). M15 è **COMPLETED**: [misure e risorse](milestone-m15-acceptance.md). M16 è **Non iniziata**. Nella tabella attività progettuali significano rivedere il relativo contratto prima di scrivere il modulo; deliverable significa artefatto futuro.
+M01 è **COMPLETED** dal 19 novembre 2026, dopo autorizzazione esplicita: [relazione ed evidenze](milestone-m01.md). M02 è **COMPLETED**: [relazione ed evidenze](milestone-m02.md). M03 è **COMPLETED** nel perimetro storage locale: [relazione WAL/recovery](milestone-m03.md). M04 è **COMPLETED**: [relazione RPC/configurazione](milestone-m04.md). M05 è **COMPLETED**: [relazione leader election](milestone-m05.md). M06 è **COMPLETED**: [relazione replica](milestone-m06.md). M07 è **COMPLETED**: [relazione commit/applicazione](milestone-m07.md). M08 è **COMPLETATA**: [sottoinsieme API ed evidenze](milestone-m08.md). M09 è **COMPLETATA**: [evidenze recovery processi/MVP](milestone-m09.md). M10 è **COMPLETATA**: [GET nel log ed evidenze](milestone-m10.md). M11 è **COMPLETATA** nel profilo sessioni v2 esplicito: [evidenze CAS/dedup](milestone-m11.md). M12 è **COMPLETATA**: [fault/replay e diagnostica](milestone-m12.md). M13 è **COMPLETED** nel perimetro v2 gestito e manutenzione offline OP-M13-01/02: [accettazione operativa](milestone-m13-operational-closure.md). M14 è **COMPLETED**: [accettazione finale](milestone-m14-final-acceptance.md). M15 è **COMPLETED**: [misure e risorse](milestone-m15-acceptance.md). M16 è **COMPLETED**: [demo e consegna](milestone-m16-acceptance.md). Nella tabella attività progettuali significano rivedere il relativo contratto prima di scrivere il modulo; deliverable significa artefatto futuro.
 
 | ID / obiettivo | Prerequisiti | Settimane | Progettazione, implementazione e deliverable | Test / completamento | Rischio | Complessità |
 |---|---|---|---|---|---|---|
@@ -27,7 +27,7 @@ M01 è **COMPLETED** dal 19 novembre 2026, dopo autorizzazione esplicita: [relaz
 | M13 — Snapshot e compaction (**COMPLETED**) | M12 | 19–20 | Generazioni atomiche e install; fixture crash snapshot. | T-015/T-016/T-026 nel sottoinsieme di fase sotto definito; evidenze salvate. | Picco spazio e dedup persa | Alta |
 | M14 — Verifica delle proprietà (**COMPLETED**) | M13 | 21–22 | Checker indipendente e suite safety; report AC. | T-021/T-022/T-024/T-030/T-031 nel sottoinsieme di fase sotto definito; evidenze salvate. | Checker incompleto | Alta |
 | M15 — Misure limitate (**COMPLETED**) | M14 | 23 | Baseline latenza/risorse; report campioni e limiti. | T-025/T-026 nel sottoinsieme di fase sotto definito; evidenze salvate. | Ottimizzazione prematura | Media |
-| M16 — Demo e consegna | M15 | 24 | Esperimenti, revisione bilingue e portfolio; pacchetto evidenze. | T-027/T-032 nel sottoinsieme di fase sotto definito; evidenze salvate. | Promesse oltre evidenze | Media |
+| M16 — Demo e consegna (**COMPLETED**) | M15 | 24 | Esperimenti, revisione bilingue e portfolio; pacchetto evidenze. | T-027/T-032 nel sottoinsieme di fase sotto definito; evidenze salvate. | Promesse oltre evidenze | Media |
 
 ## Gate
 
@@ -173,3 +173,7 @@ La [matrice residui L](milestone-m13-completion-gap-matrix.md) ricostruisce requ
 ## M15 — Accettazione delle misure, 8 dicembre 2026
 
 **M15 COMPLETED — ACCEPTANCE VERIFIED**. [Relazione e campioni](milestone-m15-acceptance.md): NFR-005/AC-025/T-025 e NFR-006/AC-026/T-026 verificati con nove finestre managed reali, mean/p95/p99, CPU/RSS/heap/disco, errori quota originali e ciclo compaction/InstallSnapshot/failover/recovery/GC offline misurato separatamente. Nessuna soglia arbitraria o capacità di saturazione dedotta dal carico limitato; dichiarati picchi campionati e certificato di fencing. Suite completa90.372s, race mirato, vet/build/fixture/parità PASS. M13/M14 conservate; M16 non iniziata. Produzione/ADR/formati invariati, nessun commit, costo €0.
+
+## M16 — Accettazione demo e consegna, 8 dicembre 2026
+
+**M16 COMPLETED — ACCEPTANCE VERIFIED**. [Pacchetto finale](milestone-m16-acceptance.md): demo D-01–D-09 locale con rete esterna negata PASS, replay e classificazioni indipendenti circoscritte, revisione bilingue T-027 e inventario dipendenze/licenze/costi T-032. Presentazione finale NFR-011/AC-031/T-031 verificata. Ultimo launcher completato in 14.475s; suite completa, race mirato, vet/build/fixture e controllo processi PASS nei rispettivi perimetri. Esito iniziale race del wrapper corretto e TIMEOUT storico conservati. M13/M14/M15 preservate; nessuna GC runtime o nuova garanzia fisica. Nessun commit, costo aggiuntivo €0.
