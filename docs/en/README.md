@@ -14,6 +14,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [Final audit: project organization and completion](final-project-organization-review.md)
 - [M16: demo, bilingual review and final acceptance](milestone-m16-acceptance.md)
 - [M15: measurement and resource acceptance](milestone-m15-acceptance.md)
 - [M14: final acceptance, verified compacted leaders and managed acknowledgments](milestone-m14-final-acceptance.md)

@@ -2,6 +2,8 @@
 
 [Indice](../README.md) · [English](../../en/adr/README.md)
 
+**Nota corrente al registro — 8 dicembre 2026:** tabella e proposte datate seguenti sono storiche. Le appendici effettive ADR-005/ADR-010 registrano accettazione H.1 in H.3, ratifica J in K e accettazione operativa OP-M13-01/02. Le distinte proposte I sulla GC runtime restano PROPOSED. Design sessioni ADR-010 Accepted M11; ADR-008 Accepted M12. La correzione dell’indice non ratifica gli ADR originari ancora Proposed né cambia policy accettate. [Audit finale](../final-project-organization-review.md).
+
 **Stato: progetto pre-implementativo, revisione 0.1 — 18 novembre 2026. Nessuna funzionalità o misura è verificata.**
 
 ## Registro delle decisioni

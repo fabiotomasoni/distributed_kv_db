@@ -1,2 +1,7 @@
 /.local/
 /quorumkv
+
+# Finder metadata and Python bytecode; already tracked files remain tracked.
+.DS_Store
+__pycache__/
+*.py[cod]

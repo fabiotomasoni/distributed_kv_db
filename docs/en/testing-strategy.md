@@ -2,6 +2,8 @@
 
 [Index](README.md) · [Italiano](../it/testing-strategy.md)
 
+**Current reading — 8 December 2026:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
+
 **Updated: 20 November 2026 — local M01/M02/M03 implemented and checked; distributed specifications remain design work.**
 
 ## Layers and reference model

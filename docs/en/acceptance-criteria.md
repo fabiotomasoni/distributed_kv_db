@@ -2,6 +2,8 @@
 
 [Index](README.md) · [Italiano](../it/acceptance-criteria.md)
 
+**Current reading — 8 December 2026:** M01–M16 are accepted within their documented scopes. [Final audit and complete requirement/evidence register](final-project-organization-review.md). Dated statements below record their original design/phase, not current implementation status. Use [managed v2 operation](milestone-m13-operational-closure.md) and [M16 demonstration](milestone-m16-acceptance.md) for current commands; original contracts and historical outcomes are preserved.
+
 **Updated: 19 November 2026 — local M01 implemented and checked; distributed specifications remain design work.**
 
 ## Acceptance rule

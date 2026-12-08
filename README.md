@@ -4,6 +4,27 @@ A distributed key-value database project in Go. Its deterministic local state ma
 
 Un progetto di database key-value distribuito in Go. Sono implementati macchina a stati locale deterministica, applier ordinato, WAL/recovery log locale e RPC loopback/configurazione validati. Leader election, replica log, commit distribuito e applicazione committed ordinata implementati. Disponibili PUT/DELETE e GET linearizzabile; il profilo sessioni v2 esplicito aggiunge CAS HTTP e deduplicazione replicata limitata.
 
+## Quick start / Avvio rapido
+
+On the validated macOS ARM64 host, use installed Go 1.27.4, Python 3 standard library and local Git. No paid account or external service. Run from the repository root. / Sul sistema macOS ARM64 verificato servono Go 1.27.4, Python 3 standard library e Git locali. Nessun account a pagamento o servizio esterno. Eseguire dalla root del repository.
+
+```sh
+export GOTOOLCHAIN=local GOPROXY=off GOSUMDB=off GOMAXPROCS=2
+export GOCACHE=/tmp/quorumkv-go-cache
+# Compile / Compilazione
+go build -p=1 -o /tmp/quorumkv ./cmd/quorumkv
+# Nine experiments; choose a NEW output path / Nove esperimenti; scegliere un output NUOVO
+python3 scripts/demo-m16.py --output /tmp/my-quorumkv-demo
+```
+
+The demo builds its own temporary executables, starts at most three nodes at a time, denies external network access, prints D-01–D-09 results and saves `demo.json` plus evidence in the selected directory. It stops/waits for its owned children automatically. Inspect `result`, per-experiment profiles, unknown outcomes and scoped checker findings; INCONCLUSIVE is not PASS. A failure returns a nonzero exit and retains diagnostics. Do not reuse/delete an existing data directory to resolve failure. / La demo compila eseguibili temporanei propri, avvia al massimo tre nodi per volta, nega la rete esterna, stampa D-01–D-09 e salva `demo.json` ed evidenze nell’output scelto. Ferma e attende automaticamente i figli posseduti. Leggere `result`, profili, esiti incerti e risultati circoscritti del checker; INCONCLUSIVE non è PASS. Un errore produce exit nonzero e conserva la diagnostica. Non riusare/eliminare directory dati esistenti per risolverlo.
+
+For an interactive cluster, configuration preparation, private restart permission, separate terminals, shutdown/restart and offline maintenance, follow [managed v2 instructions EN](docs/en/milestone-m13-operational-closure.md#operational-v2-usage) / [istruzioni managed v2 IT](docs/it/milestone-m13-operational-closure.md#utilizzo-operativo-v2). Keep configurations outside the new cluster home; never copy/adopt existing roots. Use the actual elected leader for [HTTP API EN](docs/en/api-specification.md) / [API HTTP IT](docs/it/api-specification.md); `/v1/status` identifies its role, and v2 mutations require `X-QuorumKV-Application-Version: 2` with client ID/sequence. [Development/troubleshooting EN](docs/en/development-guide.md) / [sviluppo/diagnostica IT](docs/it/development-guide.md).
+
+[Final project audit EN](docs/en/final-project-organization-review.md) · [Audit finale IT](docs/it/final-project-organization-review.md). Tests are below; bounded performance methodology and limitations are in M15. All nodes share one Mac/SSD; trusted loopback prototype, no production certification or physical power-loss guarantee.
+
+Test più sotto; metodo e limiti delle misure controllate in M15. I nodi condividono Mac/SSD: prototipo su loopback fidato, nessuna certificazione produttiva o garanzia su interruzioni fisiche dell’alimentazione.
+
 **Status / Stato — 8 December / dicembre 2026:** **M01 COMPLETED**. Local PUT/GET/DELETE/CAS and quota tests pass / operazioni locali e test quote superati. **M02 COMPLETED**: ordered applier, bounded queue and worker lifecycle verified / applier ordinato, coda limitata e lifecycle worker verificati. **M03 COMPLETED**: local WAL and log recovery verified / WAL e recovery log locali verificati. **M04 COMPLETED**: validated peer RPC/configuration and storage-first startup / RPC peer, configurazione e avvio dopo validazione storage verificati. **M05 COMPLETED**: persistent voting, election and empty heartbeats verified / voto persistente, elezione e heartbeat vuoti verificati. **M06 COMPLETED**: durable log replication, conflict resolution and progress tracking / replica log durevole, risoluzione conflitti e tracking. **M07 COMPLETED**: current-term quorum commit and ordered application/replay / commit quorum del termine corrente e applicazione/replay ordinati. **M08 COMPLETED**: PUT/DELETE HTTP, explicit uncertain outcomes, single-attempt test client and OpenAPI subset / HTTP PUT/DELETE, esiti incerti espliciti, test client a singolo tentativo e sottoinsieme OpenAPI. **M09 COMPLETED**: executable process-recovery MVP / MVP eseguibile con recovery processi. **M10 COMPLETED**: logged linearizable GET / GET linearizzabile nel log. **M11 COMPLETED**: CAS HTTP and replicated bounded sessions / CAS HTTP e sessioni replicate limitate. **M12 COMPLETED**: reproducible fault scenarios/replay and local diagnostics / scenari fault/replay riproducibili e diagnostica locale. **M13 COMPLETED — OPERATIONAL ACCEPTANCE VERIFIED**: explicit managed v2 startup, snapshot/compaction/InstallSnapshot and fenced offline maintenance / avvio managed v2, snapshot/compaction/InstallSnapshot e manutenzione offline con fencing. [Usage/evidence EN](docs/en/milestone-m13-operational-closure.md) · [Utilizzo/evidenze IT](docs/it/milestone-m13-operational-closure.md). Runtime GC disabled / GC runtime disabilitata; **M14 COMPLETED — ACCEPTANCE VERIFIED**: [final acceptance EN](docs/en/milestone-m14-final-acceptance.md) · [accettazione finale IT](docs/it/milestone-m14-final-acceptance.md). **M15 COMPLETED — ACCEPTANCE VERIFIED**: [measurements EN](docs/en/milestone-m15-acceptance.md) · [misure IT](docs/it/milestone-m15-acceptance.md). **M16 COMPLETED — ACCEPTANCE VERIFIED**: [demo and delivery EN](docs/en/milestone-m16-acceptance.md) · [demo e consegna IT](docs/it/milestone-m16-acceptance.md). Earlier reports retain historical scope and outcomes / le relazioni precedenti mantengono perimetri ed esiti storici.
 
 Distributed architecture / Architettura distribuita:
@@ -80,7 +101,7 @@ M01 offre un package sequenziale in memoria senza dipendenze esterne. Passano 12
 Go 1.27.4; no running cluster is required / non serve un cluster avviato.
 
 ```sh
-go test -timeout=30s ./...
+go test -p=2 ./... -count=1 -timeout=120s
 go vet ./...
 go test -race -timeout=30s ./internal/wal ./internal/storagefs ./internal/applier
 ```

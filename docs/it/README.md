@@ -14,6 +14,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [Audit finale: organizzazione e chiusura del progetto](final-project-organization-review.md)
 - [M16: demo, revisione bilingue e accettazione finale](milestone-m16-acceptance.md)
 - [M15: accettazione di misure e risorse](milestone-m15-acceptance.md)
 - [M14: accettazione finale, leader compattati e ack managed verificati](milestone-m14-final-acceptance.md)

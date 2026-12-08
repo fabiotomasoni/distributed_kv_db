@@ -1,0 +1,231 @@
+{
+  "version": 1,
+  "date_local": "2026-12-08",
+  "branch": "main",
+  "head": "56b3dd738c36837f8876da4de7aeed33de377007",
+  "initial_git_status": "clean",
+  "m16_manually_committed": true,
+  "additional_euros": 0,
+  "scope": "organizational audit only; no code/policy/test/fixture changes",
+  "baseline_counts": {
+    "tracked_files": 461,
+    "go_files": 221,
+    "go_test_files": 126,
+    "internal_packages": 22,
+    "commands": 3
+  },
+  "quality_gates": {
+    "full_go_suite": {
+      "status": "PASS",
+      "command": "go test -p=2 ./... -count=1 -timeout=120s",
+      "log": "?   \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv\t[no test files]\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-check\t0.924s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-sim\t0.868s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/applier\t0.200s\n?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/checktrace\t[no test files]\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/clientapi\t0.314s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/committed\t0.238s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/config\t0.200s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/diagnostics\t0.179s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/faultsim\t15.533s\n?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/managedfs\t[no test files]\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/node\t91.950s\n?   \tgithub.com/fabiotomasoni/distributed_kv_db/internal/peerprotocol\t[no test files]\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/raft\t3.787s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/safetycheck\t12.603s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/server\t10.559s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/snapshot\t39.426s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/snapshotinstall\t2.375s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/statemachine\t0.219s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/storageformat\t0.295s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/storagefs\t0.357s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/strictjson\t0.196s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/transport\t0.615s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/wal\t1.210s\n",
+      "sha256": "65767d2ebd6e796e93d1212ebf7d1e2db48d5b1c42dc0556a3e930632bf4491d"
+    },
+    "targeted_race": {
+      "status": "PASS",
+      "command": "go test -race -p=1 ./internal/node ./internal/safetycheck ./cmd/quorumkv-check -run '^(TestM16.*|TestM14ManagedFinalClosure|TestM15ManagedLifecycleResources|TestExecution.*|TestHistoryFirstCompletedUnknownAndReduction|TestHistoryUnknownMayBeRequiredByLaterRead|TestDetailedAndExecutionDiagnosticInputs|TestSavedManifestReadOnlyAndInconclusiveExit|TestInvalidCheckerInput)$' -count=1 -timeout=75s",
+      "log": "ok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/node\t26.292s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/internal/safetycheck\t30.710s\nok  \tgithub.com/fabiotomasoni/distributed_kv_db/cmd/quorumkv-check\t10.756s\n",
+      "sha256": "0513f48226a229d3e526d4dee731590ba40f7b346616101e49d24c844ff4dd81"
+    },
+    "vet": {
+      "status": "PASS",
+      "exit_code": 0
+    },
+    "darwin_arm64_build": {
+      "status": "PASS",
+      "exit_code": 0,
+      "note": "initial denied module stat-cache write warning with exit0; repeated without warning using explicit temporary GOMODCACHE"
+    },
+    "gofmt": {
+      "status": "PASS",
+      "files": []
+    },
+    "fixtures": {
+      "status": "PASS",
+      "scope": "canonical arithmetic; actual parser/recovery tested by full Go suite"
+    },
+    "m15_samples": {
+      "status": "PASS",
+      "scope": "nine original windows recomputed; no benchmark repeated"
+    },
+    "clean_checkout": {
+      "status": "PASS",
+      "path": "<TEMP_DIR>",
+      "verification": {
+        "baseline": "56b3dd738c36837f8876da4de7aeed33de377007",
+        "steps": [
+          {
+            "command": [
+              "git",
+              "clone",
+              "--quiet",
+              "--no-hardlinks",
+              "--single-branch",
+              "<PROJECT_ROOT>",
+              "<TEMP_DIR>/checkout"
+            ],
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "git",
+              "status",
+              "--porcelain"
+            ],
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "go",
+              "build",
+              "-p=1",
+              "./..."
+            ],
+            "exit_code": 0,
+            "stdout": "",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "python3",
+              "scripts/verify-m16-docs.py"
+            ],
+            "exit_code": 0,
+            "stdout": "{\n  \"version\": 1,\n  \"test\": \"T-027\",\n  \"language_pairs\": 97,\n  \"relative_links\": 3025,\n  \"non_mermaid_block_pairs\": 57,\n  \"diagram_pairs_structural_only\": 9,\n  \"historical_placeholder_equivalences\": [\n    {\n      \"file\": \"milestone-m13-operational-closure.md\",\n      \"block\": 0,\n      \"reason\": \"translated illustrative path/session placeholders only; source unchanged\"\n    },\n    {\n      \"file\": \"milestone-m13-operational-closure.md\",\n      \"block\": 1,\n      \"reason\": \"translated illustrative path/session placeholders only; source unchanged\"\n    },\n    {\n      \"file\": \"milestone-m13-operational-closure.md\",\n      \"block\": 2,\n      \"reason\": \"translated illustrative path/session placeholders only; source unchanged\"\n    }\n  ],\n  \"errors\": [],\n  \"result\": \"PASS\",\n  \"limits\": \"Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately.\"\n}\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "python3",
+              "docs/fixtures/verify_canonical_v1.py"
+            ],
+            "exit_code": 0,
+            "stdout": "PASS: 6 command/digests, 6 results, 2 WAL frames, 2 snapshots, 2 manifests, max-CAS length and selected fixture mutations.\n18 recovery expectations and 6 invalid-JSON expectations are specifications; no recovery/parser implementation was tested.\n",
+            "stderr": ""
+          },
+          {
+            "command": [
+              "go",
+              "list",
+              "-m",
+              "all"
+            ],
+            "exit_code": 0,
+            "stdout": "github.com/fabiotomasoni/distributed_kv_db\n",
+            "stderr": ""
+          }
+        ]
+      }
+    },
+    "process_census": {
+      "status": "PASS",
+      "residual_server_test_processes": []
+    },
+    "m16_demo": {
+      "status": "PASS",
+      "execution": "recent existing evidence, not rerun",
+      "source": "m16-demo-v1.json",
+      "seconds": 14.474827707977965
+    },
+    "historical_namespace_race": {
+      "status": "TIMEOUT",
+      "seconds": 90,
+      "execution": "historical; not rerun"
+    },
+    "model_cli": {
+      "status": "INCONCLUSIVE",
+      "execution": "historical scoped evidence",
+      "scope": "PREFIX unexercised; independent History PASS retained"
+    },
+    "bilingual_review": {
+      "version": 1,
+      "test": "T-027",
+      "language_pairs": 98,
+      "relative_links": 3303,
+      "non_mermaid_block_pairs": 58,
+      "diagram_pairs_structural_only": 9,
+      "historical_placeholder_equivalences": [
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 0,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        },
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 1,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        },
+        {
+          "file": "milestone-m13-operational-closure.md",
+          "block": 2,
+          "reason": "translated illustrative path/session placeholders only; source unchanged"
+        }
+      ],
+      "errors": [],
+      "result": "PASS",
+      "limits": "Source/identifier/link/technical-example/edge checks; no external translation certification or Mermaid rendering. Narrative semantics reviewed separately."
+    }
+  },
+  "security_scan": {
+    "common_private_key_token_patterns": [],
+    "sensitive_measurement_keys": [],
+    "absolute_local_markdown_links": [],
+    "required_home_paths_in_scripts_configs": [],
+    "limits": "heuristic source/evidence review, not a general secret or vulnerability certification"
+  },
+  "tracked_finder_metadata": [
+    ".DS_Store",
+    "docs/.DS_Store",
+    "docs/it/.DS_Store",
+    "internal/.DS_Store"
+  ],
+  "external_go_modules": [],
+  "project_license": "unselected; owner decision required before public distribution, no publication performed",
+  "remaining": {
+    "p0": [],
+    "p1": [
+      "owner review and manual final audit commit"
+    ],
+    "p2": [
+      "license choice conditional on future public distribution",
+      "optional manual removal of four tracked Finder metadata files"
+    ]
+  },
+  "verdict": {
+    "technical": "READY",
+    "organizational": "READY WITH MINOR ACTIONS",
+    "delivery": "READY WITH MINOR ACTIONS"
+  },
+  "final_changes": [
+    " M .gitignore",
+    " M README.md",
+    " M docs/README.md",
+    " M docs/en/README.md",
+    " M docs/en/acceptance-criteria.md",
+    " M docs/en/adr/README.md",
+    " M docs/en/architecture.md",
+    " M docs/en/demo-and-evaluation.md",
+    " M docs/en/development-guide.md",
+    " M docs/en/overview.md",
+    " M docs/en/requirements.md",
+    " M docs/en/testing-strategy.md",
+    " M docs/en/traceability.md",
+    " M docs/it/README.md",
+    " M docs/it/acceptance-criteria.md",
+    " M docs/it/adr/README.md",
+    " M docs/it/architecture.md",
+    " M docs/it/demo-and-evaluation.md",
+    " M docs/it/development-guide.md",
+    " M docs/it/overview.md",
+    " M docs/it/requirements.md",
+    " M docs/it/testing-strategy.md",
+    " M docs/it/traceability.md",
+    "?? docs/en/final-project-organization-review.md",
+    "?? docs/it/final-project-organization-review.md",
+    "?? docs/measurements/final-project-organization-v1.json"
+  ]
+}

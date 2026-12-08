@@ -60,3 +60,5 @@ POLICY PROPOSAL READY FOR APPROVAL; ADR amendments PROPOSED / emendamenti ADR PR
 **Phase / Fase I — RUNTIME GC READINESS PHASE COMPLETED:** [Italiano](it/milestone-m13-gc-runtime-readiness.md) · [English](en/milestone-m13-gc-runtime-readiness.md). Diagnostic only; runtime deletion BLOCKED, M13 PARTIALLY COMPLETED. / Solo diagnostica; eliminazione runtime BLOCKED, M13 PARTIALLY COMPLETED.
 
 **Phase / Fase J — OFFLINE GC PROPOSAL READY FOR APPROVAL:** [Italiano](it/pre-m13-offline-gc-review.md) · [English](en/pre-m13-offline-gc-review.md). OFFLINE PARTIALLY COMPATIBLE; new decisions PROPOSED / decisioni nuove PROPOSED. No implementation / nessuna implementazione; M13 PARTIALLY COMPLETED.
+
+[Audit finale IT](it/final-project-organization-review.md) · [Final audit EN](en/final-project-organization-review.md).
