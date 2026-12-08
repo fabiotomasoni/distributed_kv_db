@@ -14,6 +14,7 @@ Percorso rapido: panoramica → requisiti → architettura → API. Revisione sa
 
 ## Specifiche complete
 
+- [M14: integrazione apply/prefissi/KV/ack, obblighi residui esatti](milestone-m14-invariant-checker-integration.md)
 - [M13 Fase L.3: trigger controllato completato; M13 parziale](milestone-m13-compaction-trigger-implementation.md)
 - [M13 Fase L: matrice residui](milestone-m13-completion-gap-matrix.md) · [contratto trigger ACCEPTED in L.3](milestone-m13-compaction-trigger.md)
 - [M13 Fase K: integrazione controllata GC offline](milestone-m13-offline-gc-integration.md)

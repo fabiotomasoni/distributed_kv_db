@@ -1,0 +1,5 @@
+(version 1)
+(import "system.sb")
+(allow default)
+; Restrict only this acceptance process. No host-wide network setting changes.
+(deny network-outbound (require-not (remote ip "localhost:*")))

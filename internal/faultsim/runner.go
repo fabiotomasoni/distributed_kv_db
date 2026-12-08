@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/applier"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/committed"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/peerprotocol"
@@ -34,6 +35,7 @@ type simNode struct {
 	results     map[uint64]result
 	incarnation int
 	fault, cut  string
+	capture     *captureMachine
 }
 type event struct {
 	at, id            uint64
@@ -58,10 +60,13 @@ type runner struct {
 	leaders                       map[uint64]string
 	votes                         map[string]string
 	failure                       error
+	detailed                      *checktrace.Trace
+	detailedBytes                 int
+	lost                          map[int]bool
 }
 
 func index(id string) int                                   { return int(id[1] - '1') }
-func Run(ctx context.Context, s Scenario) (Manifest, error) { return execute(ctx, s, nil, nil) }
+func Run(ctx context.Context, s Scenario) (Manifest, error) { return execute(ctx, s, nil, nil, nil) }
 func Replay(ctx context.Context, m Manifest) (Manifest, error) {
 	raw, e := json.Marshal(m)
 	if e != nil {
@@ -71,13 +76,15 @@ func Replay(ctx context.Context, m Manifest) (Manifest, error) {
 	if e != nil {
 		return Manifest{}, e
 	}
-	return execute(ctx, checked.Scenario, &checked, nil)
+	return execute(ctx, checked.Scenario, &checked, nil, nil)
 }
-func execute(ctx context.Context, s Scenario, replay *Manifest, observe Observer) (out Manifest, err error) {
+func execute(ctx context.Context, s Scenario, replay *Manifest, observe Observer, detailed *checktrace.Trace) (out Manifest, err error) {
 	if ctx == nil || validate(s) != nil {
 		return out, ErrInput
 	}
 	r := &runner{ctx: ctx, replay: replay, randomState: s.Seed, blocked: map[string]bool{}, ghost: map[uint64]storageformat.LogEntry{}, applied: map[uint64]result{}, leaders: map[uint64]string{}, votes: map[string]string{}}
+	r.detailed = detailed
+	r.lost = map[int]bool{}
 	revision, modified := sourceVersion()
 	c, _ := config.Parse(s.Configs[0])
 	r.m = Manifest{CoreVersion: "raft-m11", SourceRevision: revision, SourceModified: modified, Version: 1, Harness: Version, Runtime: runtime.Version(), Platform: runtime.GOOS + "/" + runtime.GOARCH, PRNG: PRNG, ConfigHash: c.Hash(), Scenario: s, Outcome: "passed"}
@@ -259,11 +266,18 @@ func (r *runner) restart(id string) error {
 	if e = n.core.EnableCommit(); e != nil {
 		return e
 	}
-	n.applier, e = applier.New(committed.Wrap(committed.NewSessions(statemachine.New())), applier.Config{Capacity: 1})
+	kv := statemachine.New()
+	var machine applier.Machine = committed.Wrap(committed.NewSessions(kv))
+	if r.detailed != nil {
+		n.capture = &captureMachine{delegate: machine, kv: kv}
+		machine = n.capture
+	}
+	n.applier, e = applier.New(machine, applier.Config{Capacity: 1})
 	if e != nil {
 		return e
 	}
 	n.results = map[uint64]result{}
+	r.emit(checktrace.Event{Kind: "boot", Node: id, State: &n.state, Index: 0, Epoch: 1})
 	return r.apply(id)
 }
 func (r *runner) apply(id string) error {
@@ -282,6 +296,10 @@ func (r *runner) apply(id string) error {
 		if err != nil {
 			return err
 		}
+		if n.capture != nil {
+			n.capture.started = false
+		}
+		start := checktrace.Event{Kind: "apply-start", Node: id, Entry: &e, Index: i, Term: e.Term, Commit: n.core.Status().CommitIndex, Scheduled: i, Applied: n.core.Status().LastApplied, Epoch: 1}
 		f, err := n.applier.TrySubmit(applier.Entry{Index: i, Command: cmd})
 		if err != nil {
 			return err
@@ -293,6 +311,11 @@ func (r *runner) apply(id string) error {
 		if err != nil {
 			return err
 		}
+		// The model scheduler is blocked during Wait. The worker's start flag
+		// is actual observed execution, consumed through the future's HB edge.
+		if n.capture != nil && n.capture.started {
+			r.emit(start)
+		}
 		v, original, err := committed.DecodeSessionResult(o.Result, i)
 		if err != nil {
 			return err
@@ -301,6 +324,10 @@ func (r *runner) apply(id string) error {
 			return err
 		}
 		current := result{v, original}
+		if n.capture != nil {
+			state := n.capture.image
+			r.emit(checktrace.Event{Kind: "apply-done", Node: id, Entry: &e, Index: i, Term: e.Term, Commit: n.core.Status().CommitIndex, Scheduled: n.core.Status().ScheduledApplyIndex, Applied: i, Epoch: 1, Result: &checktrace.Result{Original: original, Value: v}, KV: &state, KVCalls: &n.capture.calls})
+		}
 		if old, ok := r.applied[i]; ok && digest(old) != digest(current) {
 			return fmt.Errorf("state machine result invariant at %d", i)
 		}
@@ -360,6 +387,9 @@ func (r *runner) drive(id string, e raft.Effects, err error, request *peerprotoc
 		token := wal.Token{Generation: "gen-1", Sequence: n.state.Sequence}
 		e, err = n.core.Durable(p.ID, token, ioErr)
 		if ioErr == nil {
+			r.emit(checktrace.Event{Kind: "persist", Node: id, State: &n.state, Barrier: "model-sync"})
+		}
+		if ioErr == nil {
 			r.record("disk_sync", id, fmt.Sprint(n.state.Sequence))
 		}
 		if err != nil {
@@ -394,7 +424,11 @@ func (r *runner) send(req, res peerprotocol.Message) {
 		kind = "response"
 	}
 	env := msg.Envelope()
+	if kind == "response" {
+		r.emit(checktrace.Event{Kind: "peer-response", Node: env.From, Peer: env.To, RPC: env.RPCID, Term: env.Term, Wire: res.Bytes(), Request: req.Bytes()})
+	}
 	if kind == "request" {
+		r.emit(checktrace.Event{Kind: "rpc-request", Node: env.From, Peer: env.To, RPC: env.RPCID, Term: env.Term, Request: req.Bytes()})
 		r.add(event{at: r.now + 250, kind: "rpc_timeout", node: env.From, request: req, incarnation: r.nodes[index(env.From)].incarnation})
 	}
 	r.networkOrdinal++
@@ -447,9 +481,13 @@ func (r *runner) step(ev event) error {
 		return nil
 	}
 	if ev.kind == "request" {
+		env := ev.request.Envelope()
+		r.emit(checktrace.Event{Kind: "rpc-deliver", Node: ev.node, Peer: env.From, RPC: env.RPCID, Term: env.Term, Request: ev.request.Bytes()})
 		e, err := n.core.Request(r.now, ev.request)
 		return r.drive(ev.node, e, err, &ev.request)
 	}
+	env := ev.response.Envelope()
+	r.emit(checktrace.Event{Kind: "peer-received", Node: ev.node, Peer: env.From, RPC: env.RPCID, Term: env.Term, Wire: ev.response.Bytes(), Request: ev.request.Bytes()})
 	e, err := n.core.Response(r.now, ev.request, ev.response)
 	return r.drive(ev.node, e, err, nil)
 }
@@ -506,6 +544,9 @@ func (r *runner) action(a Action) error {
 		h := Attempt{ID: len(r.m.History) + 1, Node: id, Kind: a.Kind, Command: bytes.Clone(a.Command), Invoke: r.now, Deadline: r.now + a.Timeout, LoseResponse: a.LoseResponse, Outcome: "not_admitted", Code: "NO_LEADER"}
 		if id != "" {
 			n := r.nodes[index(id)]
+			if n.core != nil {
+				r.emit(checktrace.Event{Kind: "received", Node: id, Attempt: h.ID})
+			}
 			if n.core != nil && n.core.Status().Role == raft.Leader && n.core.Status().Failure == nil {
 				e, err := n.core.AppendLocal(r.now, a.Kind, a.Command)
 				var receipt raft.LocalAppend
@@ -522,6 +563,15 @@ func (r *runner) action(a Action) error {
 					h.Outcome = "not_admitted"
 					h.Code = "INVALID_ARGUMENT"
 				} else {
+					var proposed *storageformat.LogEntry
+					if e.Persist != nil {
+						tx, decodeErr := storageformat.DecodeTransaction(e.Persist.Bytes)
+						if decodeErr == nil && tx.Replace != nil && len(tx.Replace.Entries) > 0 {
+							entry := tx.Replace.Entries[len(tx.Replace.Entries)-1]
+							proposed = &entry
+						}
+					}
+					r.emit(checktrace.Event{Kind: "proposal", Node: id, Index: h.Index, Term: h.Term, Attempt: h.ID, Entry: proposed})
 					if er := r.drive(id, e, nil, nil); er != nil {
 						return er
 					}
@@ -539,12 +589,21 @@ func (r *runner) action(a Action) error {
 			h.Return = r.now
 		}
 		r.m.History = append(r.m.History, h)
+		if h.Node != "" {
+			r.emit(checktrace.Event{Kind: "admission", Node: h.Node, Index: h.Index, Term: h.Term, Attempt: h.ID, Outcome: h.Outcome})
+		}
 	}
 	return nil
 }
 func (r *runner) complete() {
 	for i := range r.m.History {
 		h := &r.m.History[i]
+		defer func(h *Attempt) {
+			if h.Outcome != "pending" && !r.lost[-h.ID] && h.Node != "" {
+				r.lost[-h.ID] = true
+				r.emit(checktrace.Event{Kind: "client", Node: h.Node, Index: h.Index, Term: h.Term, Attempt: h.ID, Outcome: h.Outcome, Acknowledged: h.Outcome == "completed", Result: &checktrace.Result{Original: h.OriginalIndex, Value: statemachine.Result{Code: statemachine.Code(h.Code), Value: h.Value, Applied: h.Applied, Deleted: h.Deleted, Exists: h.Exists}}})
+			}
+		}(h)
 		if h.Outcome != "pending" {
 			continue
 		}
@@ -560,6 +619,10 @@ func (r *runner) complete() {
 			h.Code = "TIMEOUT"
 			h.Return = r.now
 			continue
+		}
+		if value, ok := n.results[h.Index]; ok && h.LoseResponse && !r.lost[h.ID] {
+			r.lost[h.ID] = true
+			r.emit(checktrace.Event{Kind: "response-lost", Node: h.Node, Index: h.Index, Term: h.Term, Attempt: h.ID, Outcome: "unknown", Result: &checktrace.Result{Original: value.Original, Value: value.Result}})
 		}
 		if result, ok := n.results[h.Index]; ok && !h.LoseResponse && n.core.Status().CommitIndex >= h.Index {
 			h.Outcome = "completed"

@@ -188,3 +188,11 @@ func Restore(c config.Config, image []byte, currentTerm uint64) (*Machine, Point
 	point := Point{state.Index, state.Term}
 	return &Machine{cfg: c, kv: kv, sessions: sessions, delegate: committed.Wrap(sessions), base: point, applied: point.Index, knownTerm: point.Term}, point, nil
 }
+
+// CallsForDiagnostics is volatile metadata, read only inside the worker or
+// after the single pending apply has drained; it never enters a snapshot.
+func (m *Machine) CallsForDiagnostics() uint64 { return m.kv.CallsForDiagnostics() }
+
+// KVForDiagnostics returns detached state only while owned by the worker or a
+// parked-worker inspection. It is not a concurrent state-read API.
+func (m *Machine) KVForDiagnostics() statemachine.StateImage { return m.kv.CopyState() }

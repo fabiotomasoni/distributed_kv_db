@@ -36,11 +36,13 @@ type Finding struct {
 	ReplayID           string
 }
 type Report struct {
-	Provenance   string
-	Status       Status
-	ReplayID     string
-	Observations int
-	Findings     []Finding
+	ExecutionEvents int            `json:",omitempty"`
+	History         *HistoryResult `json:",omitempty"`
+	Provenance      string
+	Status          Status
+	ReplayID        string
+	Observations    int
+	Findings        []Finding
 }
 type Evidence struct {
 	ReplayID string

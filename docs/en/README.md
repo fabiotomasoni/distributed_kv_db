@@ -14,6 +14,7 @@ Quick path: overview → requirements → architecture → API. Safety review: R
 
 ## Complete specifications
 
+- [M14: apply/prefix/KV/ack integration and exact remaining obligations](milestone-m14-invariant-checker-integration.md)
 - [M13 Phase L.3: controlled trigger completed; M13 partial](milestone-m13-compaction-trigger-implementation.md)
 - [M13 Phase L: remaining-requirements matrix](milestone-m13-completion-gap-matrix.md) · [trigger contract ACCEPTED in L.3](milestone-m13-compaction-trigger.md)
 - [M13 Phase K: controlled offline GC integration](milestone-m13-offline-gc-integration.md)

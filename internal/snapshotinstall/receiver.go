@@ -15,8 +15,10 @@ import (
 	"math"
 	"strconv"
 	"sync"
+	"time"
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/applier"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/committed"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/peerprotocol"
@@ -37,6 +39,7 @@ type stream struct {
 	data                                          []byte
 }
 type pendingApply struct {
+	calls       uint64
 	future      *applier.Future
 	index, term uint64
 }
@@ -62,19 +65,23 @@ type View struct {
 // Time is explicit monotonic milliseconds. Partial chunk ACKs are memory-only;
 // they prove neither durability nor replication. Close/expiry discard buffering.
 type Receiver struct {
-	mu         sync.Mutex
-	cfg        config.Config
-	store      *wal.Store
-	core       *raft.Core
-	app        *applier.Applier
-	pending    *pendingApply
-	chunks     snapshot.Chunks
-	stage      *stream
-	epoch, now uint64
-	last       Applied
-	closed     bool
-	failure    error
-	cut        func(string) error // private deterministic tests only
+	applyObserver     *observedApplyMachine
+	diagnosticMachine *snapshot.Machine
+	observe           func(checktrace.Event)
+	incarnation       uint64
+	mu                sync.Mutex
+	cfg               config.Config
+	store             *wal.Store
+	core              *raft.Core
+	app               *applier.Applier
+	pending           *pendingApply
+	chunks            snapshot.Chunks
+	stage             *stream
+	epoch, now        uint64
+	last              Applied
+	closed            bool
+	failure           error
+	cut               func(string) error // private deterministic tests only
 }
 
 func epochID() (string, error) {
@@ -84,6 +91,19 @@ func epochID() (string, error) {
 }
 func Open(root string, c config.Config) (*Receiver, error) { return open(root, c, nil) }
 func open(root string, c config.Config, wrap func(applier.Machine) applier.Machine) (*Receiver, error) {
+	return openObserved(root, c, wrap, 0, nil)
+}
+
+// OpenObserved is an explicit isolated diagnostic profile, not a client API.
+// Incarnation is assigned by the test/process coordinator; callbacks must be
+// bounded and nonblocking. Normal Open and service factory paths remain nil.
+func OpenObserved(root string, c config.Config, incarnation uint64, observe func(checktrace.Event)) (*Receiver, error) {
+	if incarnation == 0 || observe == nil {
+		return nil, ErrInput
+	}
+	return openObserved(root, c, nil, incarnation, observe)
+}
+func openObserved(root string, c config.Config, wrap func(applier.Machine) applier.Machine, incarnation uint64, observe func(checktrace.Event)) (*Receiver, error) {
 	if !c.Valid() || !c.Sessions() {
 		return nil, snapshot.ErrProfile
 	}
@@ -91,8 +111,13 @@ func open(root string, c config.Config, wrap func(applier.Machine) applier.Machi
 	if e != nil {
 		return nil, e
 	}
-	r := &Receiver{cfg: c, store: s, epoch: 1}
-	recovered, e := snapshot.RecoverCommitted(context.Background(), c, s.SnapshotImage(), s.State(), 1)
+	r := &Receiver{cfg: c, store: s, epoch: 1, observe: observe, incarnation: incarnation}
+	var recovered snapshot.CombinedRecovery
+	if observe == nil {
+		recovered, e = snapshot.RecoverCommitted(context.Background(), c, s.SnapshotImage(), s.State(), 1)
+	} else {
+		recovered, e = snapshot.RecoverCommittedObserved(context.Background(), c, s.SnapshotImage(), s.State(), 1, r.diagnostic)
+	}
 	if e != nil {
 		return nil, errors.Join(e, s.Close())
 	}
@@ -117,12 +142,19 @@ func (r *Receiver) activate(machine *snapshot.Machine, applied uint64, wrap func
 		return e
 	}
 	var owned applier.Machine = machine
+	if r.observe != nil {
+		r.applyObserver = &observedApplyMachine{machine: machine, observe: r.observe}
+		owned = r.applyObserver
+	}
 	if wrap != nil {
 		owned = wrap(owned)
 	}
 	app, e := applier.New(owned, applier.Config{Capacity: 1, InitialIndex: applied})
 	if e != nil {
 		return e
+	}
+	if r.observe != nil {
+		r.diagnosticMachine = machine
 	}
 	r.core = core
 	r.app = app
@@ -174,6 +206,10 @@ func (r *Receiver) drive(out raft.Effects, e error) (raft.Effects, error) {
 		} else {
 			token, e = r.store.Append(effect.Bytes)
 		}
+		if e == nil && r.observe != nil {
+			state := r.store.State()
+			r.diagnostic(checktrace.Event{Kind: "persist", State: &state, Barrier: "file-sync"})
+		}
 		out, e = r.core.Durable(effect.ID, token, e)
 		if e != nil {
 			return out, r.failed(e)
@@ -205,6 +241,15 @@ func (r *Receiver) scheduleOne() error {
 	if e != nil {
 		return r.failed(e)
 	}
+	if r.observe != nil {
+		copy := entry
+		copy.Raw = bytes.Clone(entry.Raw)
+		r.applyObserver.start = r.diagnosticContext(checktrace.Event{Kind: "apply-start", Entry: &copy, Index: index, Term: entry.Term, Commit: st.CommitIndex, Applied: st.LastApplied, Scheduled: index, Epoch: r.epoch})
+	}
+	calls := uint64(0)
+	if r.observe != nil {
+		calls = r.diagnosticMachine.CallsForDiagnostics()
+	}
 	f, e := r.app.TrySubmit(applier.Entry{Index: index, Command: command})
 	if e != nil {
 		return r.failed(e)
@@ -212,7 +257,7 @@ func (r *Receiver) scheduleOne() error {
 	if e = r.core.Scheduled(index); e != nil {
 		return r.failed(e)
 	}
-	r.pending = &pendingApply{f, index, entry.Term}
+	r.pending = &pendingApply{future: f, index: index, term: entry.Term, calls: calls}
 	return nil
 }
 func (r *Receiver) settle() error {
@@ -233,6 +278,12 @@ func (r *Receiver) settle() error {
 		return r.failed(e)
 	}
 	r.last = Applied{p.index, original, result}
+	if r.observe != nil {
+		state := r.store.State()
+		calls := r.diagnosticMachine.CallsForDiagnostics() - p.calls
+		entry := state.Entries[p.index-state.BaseIndex-1]
+		r.diagnostic(checktrace.Event{Kind: "apply-done", Entry: &entry, Index: p.index, Term: p.term, Commit: r.core.Status().CommitIndex, Scheduled: r.core.Status().ScheduledApplyIndex, Applied: p.index, Epoch: r.epoch, Result: &checktrace.Result{Original: original, Value: result}, KVCalls: &calls, KV: r.diagnosticKV(p.index)})
+	}
 	r.pending = nil
 	return nil
 }
@@ -393,6 +444,8 @@ func (r *Receiver) install(ctx context.Context, req peerprotocol.Message, s *str
 	if e = r.activate(machine, point.Index, nil); e != nil {
 		return peerprotocol.Message{}, r.failed(e)
 	}
+	state := r.store.State()
+	r.diagnostic(checktrace.Event{Kind: "install", State: &state, Snapshot: r.store.SnapshotImage(), Index: point.Index, Term: point.Term, Commit: state.CommitIndex, Applied: point.Index, Epoch: r.epoch, Peer: req.Envelope().From})
 	if e = r.hook("memory.installed"); e != nil {
 		return peerprotocol.Message{}, r.failed(e)
 	}
@@ -458,3 +511,81 @@ func (r *Receiver) Close() error {
 }
 
 func parseUint(s string) (uint64, error) { return strconv.ParseUint(s, 10, 64) }
+
+func (r *Receiver) diagnostic(event checktrace.Event) {
+	if r.observe == nil {
+		return
+	}
+	event = r.diagnosticContext(event)
+	raw, err := json.Marshal(event)
+	if err != nil {
+		return
+	}
+	var detached checktrace.Event
+	if json.Unmarshal(raw, &detached) == nil {
+		r.observe(detached)
+	}
+}
+
+// diagnosticKV is used only by the explicit observed profile. Diagnostic
+// inspection failure loses evidence, never changes a database outcome.
+func (r *Receiver) diagnosticKV(index uint64) *statemachine.StateImage {
+	ctx, cancel := context.WithTimeout(context.Background(), 250*time.Millisecond)
+	defer cancel()
+	b, err := r.app.Park(ctx)
+	if err != nil {
+		return nil
+	}
+	defer b.Release(context.Background())
+	if b.Index() != index {
+		return nil
+	}
+	value, err := b.Inspect(ctx, func(machine applier.Machine) (any, error) {
+		m, ok := machine.(*snapshot.Machine)
+		if !ok {
+			if wrapper, yes := machine.(interface{ SnapshotMachine() *snapshot.Machine }); yes {
+				m = wrapper.SnapshotMachine()
+				ok = m != nil
+			}
+		}
+		if !ok {
+			return nil, ErrInput
+		}
+		return m.KVForDiagnostics(), nil
+	})
+	if err != nil {
+		return nil
+	}
+	state, ok := value.(statemachine.StateImage)
+	if !ok {
+		return nil
+	}
+	return &state
+}
+
+// Called by the serialized owner before submit, never by the worker.
+func (r *Receiver) diagnosticContext(event checktrace.Event) checktrace.Event {
+	event.Node = r.cfg.NodeID()
+	event.ClusterID = r.cfg.ClusterID()
+	event.Incarnation = r.incarnation
+	event.Generation = r.store.Status().Generation
+	// Receiver time restarts with incarnation; the coordinator supplies a global
+	// event ordinal/time. The event itself does not assert wall-clock ordering.
+	event.At = r.now
+	if event.Kind == "install" || event.Kind == "restore" {
+		event.Attestation = checktrace.Attest(event, r.cfg.Hash(), "observed")
+	}
+	return event
+}
+
+type observedApplyMachine struct {
+	machine *snapshot.Machine
+	start   checktrace.Event
+	observe func(checktrace.Event)
+}
+
+func (m *observedApplyMachine) Apply(command statemachine.Command) statemachine.Result {
+	m.observe(m.start)
+	return m.machine.Apply(command)
+}
+func (m *observedApplyMachine) SnapshotMachine() *snapshot.Machine { return m.machine }

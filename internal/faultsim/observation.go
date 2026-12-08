@@ -33,7 +33,7 @@ func RunObserved(ctx context.Context, s Scenario, observe Observer) (Manifest, e
 	if observe == nil {
 		return Manifest{}, ErrInput
 	}
-	return execute(ctx, s, nil, observe)
+	return execute(ctx, s, nil, observe, nil)
 }
 func ReplayObserved(ctx context.Context, m Manifest, observe Observer) (Manifest, error) {
 	if observe == nil {
@@ -47,7 +47,7 @@ func ReplayObserved(ctx context.Context, m Manifest, observe Observer) (Manifest
 	if err != nil {
 		return Manifest{}, err
 	}
-	return execute(ctx, checked.Scenario, &checked, observe)
+	return execute(ctx, checked.Scenario, &checked, observe, nil)
 }
 func (r *runner) observe(observer Observer, event uint64) error {
 	o := Observation{Event: event, At: r.now, Provenance: "observed"}

@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/faultsim"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/safetycheck"
 	"io"
@@ -20,11 +21,17 @@ func run(args []string, out, errOut io.Writer) int {
 	fs := flag.NewFlagSet("quorumkv-check", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
 	path := fs.String("replay", "", "saved synthetic M12 manifest")
-	if fs.Parse(args) != nil || fs.NArg() != 0 || *path == "" {
+	execution := fs.String("execution", "", "versioned diagnostic event trace")
+	detailed := fs.Bool("detailed", false, "regenerate diagnostic events during M12 replay")
+	if fs.Parse(args) != nil || fs.NArg() != 0 || (*path == "") == (*execution == "") || *execution != "" && *detailed {
 		fmt.Fprintln(errOut, "invalid_checker_arguments")
 		return 2
 	}
-	f, err := os.Open(*path)
+	input := *path
+	if *execution != "" {
+		input = *execution
+	}
+	f, err := os.Open(input)
 	if err != nil {
 		fmt.Fprintln(errOut, "input_failed")
 		return 2
@@ -35,6 +42,27 @@ func run(args []string, out, errOut io.Writer) int {
 		fmt.Fprintln(errOut, "input_limit")
 		return 2
 	}
+	if *execution != "" {
+		trace, err := checktrace.Read(raw)
+		if err != nil {
+			fmt.Fprintln(errOut, "invalid_execution_trace")
+			return 2
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		report := safetycheck.CheckExecution(ctx, trace)
+		if json.NewEncoder(out).Encode(report) != nil {
+			return 2
+		}
+		switch report.Status {
+		case safetycheck.Pass:
+			return 0
+		case safetycheck.Fail:
+			return 1
+		default:
+			return 3
+		}
+	}
 	m, err := faultsim.ReadManifest(raw)
 	if err != nil {
 		fmt.Fprintln(errOut, "invalid_manifest")
@@ -42,7 +70,13 @@ func run(args []string, out, errOut io.Writer) int {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
-	report, replayErr := safetycheck.Replay(ctx, m)
+	var report safetycheck.Report
+	var replayErr error
+	if *detailed {
+		report, replayErr = safetycheck.ReplayDetailed(ctx, m)
+	} else {
+		report, replayErr = safetycheck.Replay(ctx, m)
+	}
 	if err = json.NewEncoder(out).Encode(report); err != nil {
 		return 2
 	}

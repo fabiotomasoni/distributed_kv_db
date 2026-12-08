@@ -8,8 +8,10 @@ import (
 	"strconv"
 
 	"github.com/fabiotomasoni/distributed_kv_db/internal/applier"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/checktrace"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/committed"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/config"
+	"github.com/fabiotomasoni/distributed_kv_db/internal/statemachine"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/storageformat"
 	"github.com/fabiotomasoni/distributed_kv_db/internal/wal"
 )
@@ -28,6 +30,15 @@ type CombinedRecovery struct {
 // term agreement at S; entries through S are validated but NEVER applied. The
 // layout remains the approved base-S WAL; no alternate disk format is added.
 func RecoverCommitted(ctx context.Context, c config.Config, image []byte, state wal.State, capacity int) (CombinedRecovery, error) {
+	return recoverCommitted(ctx, c, image, state, capacity, nil)
+}
+
+// RecoverCommittedObserved adds bounded diagnostic callbacks around the SAME
+// recovery worker. Callbacks must not mutate the node or perform blocking I/O.
+func RecoverCommittedObserved(ctx context.Context, c config.Config, image []byte, state wal.State, capacity int, observe func(checktrace.Event)) (CombinedRecovery, error) {
+	return recoverCommitted(ctx, c, image, state, capacity, observe)
+}
+func recoverCommitted(ctx context.Context, c config.Config, image []byte, state wal.State, capacity int, observe func(checktrace.Event)) (CombinedRecovery, error) {
 	bad := func(err error) (CombinedRecovery, error) { return CombinedRecovery{}, err }
 	if ctx == nil {
 		return bad(applier.ErrContext)
@@ -77,7 +88,15 @@ func RecoverCommitted(ctx context.Context, c config.Config, image []byte, state 
 	if err != nil {
 		return bad(err)
 	}
-	a, err := applier.New(machine, applier.Config{Capacity: capacity, InitialIndex: s.Index})
+	var owned applier.Machine = machine
+	if observe != nil {
+		observe(checktrace.Event{Kind: "boot", Node: c.NodeID(), ClusterID: c.ClusterID(), State: &state, Epoch: 1})
+		if s.Index > 0 {
+			observe(checktrace.Event{Kind: "restore", Node: c.NodeID(), ClusterID: c.ClusterID(), State: &state, Snapshot: image, Index: s.Index, Term: s.Term, Commit: state.CommitIndex, Applied: s.Index, Epoch: 1})
+		}
+		owned = &observedRecovery{machine: machine, state: state, next: s.Index, observe: observe}
+	}
+	a, err := applier.New(owned, applier.Config{Capacity: capacity, InitialIndex: s.Index})
 	if err != nil {
 		return bad(err)
 	}
@@ -115,4 +134,33 @@ func RecoverCommitted(ctx context.Context, c config.Config, image []byte, state 
 		return bad(err)
 	}
 	return CombinedRecovery{Machine: machine, Snapshot: point, LastApplied: last, ScheduledApplyIndex: last}, nil
+}
+
+type observedRecovery struct {
+	machine *Machine
+	state   wal.State
+	next    uint64
+	observe func(checktrace.Event)
+}
+
+func (o *observedRecovery) Apply(c statemachine.Command) statemachine.Result {
+	index := o.next + 1
+	entry := o.state.Entries[index-o.state.BaseIndex-1]
+	event := checktrace.Event{Kind: "apply-start", Entry: &entry, Index: index, Term: entry.Term, Commit: o.state.CommitIndex, Scheduled: index, Applied: o.next, Epoch: 1}
+	o.observe(event)
+	before := o.machine.kv.CallsForDiagnostics()
+	actual := o.machine.Apply(c)
+	calls := o.machine.kv.CallsForDiagnostics() - before
+	result, original, err := committed.DecodeSessionResult(actual, index)
+	if err == nil {
+		image := o.machine.kv.CopyState()
+		event.Kind = "apply-done"
+		event.Applied = index
+		event.Result = &checktrace.Result{Original: original, Value: result}
+		event.KV = &image
+		event.KVCalls = &calls
+		o.observe(event)
+	}
+	o.next = index
+	return actual
 }
